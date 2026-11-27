@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>L.K. Yasmith Geesara | Creative on Air — Video Editor & Cinematographer</title>
-    <meta name="description" content="Portfolio of L.K. Yasmith Geesara (Creative on Air) — Video Editor, Cinematographer, and Multimedia Designer based in Sri Lanka.">
+    <meta name="description" content="Portfolio of L.K. Yasmith Geesara (Creative on Air) — Video Editor, Cinematographer, Photographer, and Multimedia Designer based in Sri Lanka.">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,18 +130,74 @@
             transform: translateY(0);
         }
 
+        /* Single-Page Compact A4 Print Styling */
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
         @media print {
-            body * { visibility: hidden; }
-            #cv-printable-area, #cv-printable-area * { visibility: visible; }
-            #cv-printable-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                max-height: none !important;
+            html, body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                height: auto !important;
                 overflow: visible !important;
-                background: white !important;
-                color: black !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #cv-modal, #cv-modal * {
+                visibility: visible;
+            }
+            #cv-modal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                overflow: visible !important;
+            }
+            #cv-modal-card {
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: #ffffff !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            #cv-modal-header {
+                display: none !important;
+            }
+            #cv-printable-area {
+                max-height: none !important;
+                height: auto !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 11px !important;
+                line-height: 1.4 !important;
+            }
+            #cv-printable-area h2 {
+                color: #000000 !important;
+                font-size: 18px !important;
+            }
+            #cv-printable-area h4 {
+                color: #b45309 !important;
+                margin-bottom: 4px !important;
+            }
+            #cv-printable-area p, #cv-printable-area span, #cv-printable-area strong {
+                color: #1f2937 !important;
+            }
+            #cv-printable-area li {
+                background: #f9fafb !important;
+                border: 1px solid #e5e7eb !important;
+                padding: 6px 10px !important;
+                break-inside: avoid;
+            }
+            #cv-printable-area .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 10px !important;
             }
         }
     </style>
@@ -179,9 +235,10 @@
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
                 <a href="#services" class="hover:text-white transition-colors">Services</a>
-                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#work" class="hover:text-white transition-colors">Videos</a>
+                <a href="#photography" class="hover:text-white transition-colors">Photo Albums</a>
                 <a href="#about" class="hover:text-white transition-colors">About & Gear</a>
                 <a href="#education" class="hover:text-white transition-colors">Education</a>
                 <a href="#contact" class="hover:text-white transition-colors">Contact</a>
@@ -204,7 +261,8 @@
 
         <div id="mobile-menu" class="hidden md:hidden bg-zinc-950/95 border-b border-zinc-800/80 px-6 py-5 space-y-4">
             <a href="#services" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Services</a>
-            <a href="#work" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Selected Work</a>
+            <a href="#work" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Selected Videos</a>
+            <a href="#photography" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Photo Albums</a>
             <a href="#about" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">About & Production Gear</a>
             <a href="#education" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Education & Qualifications</a>
             <a href="#contact" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Contact</a>
@@ -241,11 +299,11 @@
                     </h1>
 
                     <p class="font-display font-semibold text-base sm:text-lg text-amber-400/95 tracking-wide mb-5">
-                        Video Editor <span class="text-zinc-600 mx-1.5">|</span> Cinematographer <span class="text-zinc-600 mx-1.5">|</span> Visual Storyteller
+                        Video Editor <span class="text-zinc-600 mx-1.5">|</span> Cinematographer <span class="text-zinc-600 mx-1.5">|</span> Photographer
                     </p>
 
                     <p class="max-w-xl mx-auto lg:mx-0 text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
-                        Operating under <strong class="text-zinc-200 font-semibold">Creative on Air</strong> — crafting cinematic wedding films, high-retention social media reels, and commercial edits that elevate brands and tell unforgettable stories.
+                        Operating under <strong class="text-zinc-200 font-semibold">Creative on Air</strong> — crafting cinematic wedding films, high-retention social media reels, and expressive photography albums that elevate brands and tell unforgettable stories.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10">
@@ -319,19 +377,21 @@
                 <span class="text-amber-400">•</span>
                 <span>Cinematography</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Color Grading</span>
+                <span class="text-white">Photography</span>
                 <span class="text-amber-400">•</span>
-                <span>Commercial Reels</span>
+                <span>Color Grading</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Wedding Films</span>
+                <span class="text-white">Commercial Reels</span>
                 <span class="text-amber-400">•</span>
-                <span>Motion Graphics</span>
+                <span>Wedding Films</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Premiere Pro</span>
+                <span class="text-white">Motion Graphics</span>
                 <span class="text-amber-400">•</span>
-                <span>After Effects</span>
+                <span>Premiere Pro</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">DaVinci Resolve</span>
+                <span class="text-white">After Effects</span>
+                <span class="text-amber-400">•</span>
+                <span>DaVinci Resolve</span>
                 <span class="text-amber-400">•</span>
                 <span class="text-amber-400">Creative on Air</span>
                 <span class="text-amber-400">•</span>
@@ -341,19 +401,21 @@
                 <span class="text-amber-400">•</span>
                 <span>Cinematography</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Color Grading</span>
+                <span class="text-white">Photography</span>
                 <span class="text-amber-400">•</span>
-                <span>Commercial Reels</span>
+                <span>Color Grading</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Wedding Films</span>
+                <span class="text-white">Commercial Reels</span>
                 <span class="text-amber-400">•</span>
-                <span>Motion Graphics</span>
+                <span>Wedding Films</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">Premiere Pro</span>
+                <span class="text-white">Motion Graphics</span>
+                <span class="text-amber-400">•</span>
+                <span>Premiere Pro</span>
                 <span class="text-amber-400">•</span>
                 <span>After Effects</span>
                 <span class="text-amber-400">•</span>
-                <span class="text-white">DaVinci Resolve</span>
+                <span>DaVinci Resolve</span>
                 <span class="text-amber-400">•</span>
                 <span class="text-amber-400">Creative on Air</span>
                 <span class="text-amber-400">•</span>
@@ -383,8 +445,8 @@
                     <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-video"></i>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-white mb-2">Cinematography & Events</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">4K stabilized event coverage, wedding pre-shoots, and brand promo shoots captured on Sony Cinema Line gear.</p>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Cinematography & Photography</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">4K stabilized video coverage, RAW event & street photography, and brand shoots captured on Sony Cinema Line gear.</p>
                 </div>
 
                 <div class="glass-card rounded-2xl p-7">
@@ -392,23 +454,23 @@
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
                     <h3 class="font-display font-bold text-lg text-white mb-2">Motion Graphics & Branding</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Custom stage openers, animated lower thirds, logos, and social media visual campaigns in After Effects & Illustrator.</p>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Custom stage openers, animated lower thirds, logos, and social media visual campaigns in After Effects.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Selected Work Section -->
+    <!-- Selected Video Work Section -->
     <section id="work" class="py-20 sm:py-28 border-t border-zinc-900">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-2">Portfolio Showcase</span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Selected Work</h2>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-2">Video Production</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Selected Video Work</h2>
                 </div>
 
                 <div class="flex flex-wrap gap-2">
-                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Work</button>
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Videos</button>
                     <button data-filter="commercial" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Commercial & Ads</button>
                     <button data-filter="wedding" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Weddings & Events</button>
                     <button data-filter="motion" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Motion & Design</button>
@@ -417,6 +479,30 @@
 
             <!-- Projects Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- Photography Albums Section (Google Drive Linked Albums) -->
+    <section id="photography" class="py-20 sm:py-28 border-t border-zinc-900 bg-dark-900/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-2">Through The Lens • Curated Collections</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Photography Albums</h2>
+                    <p class="text-zinc-400 text-xs sm:text-sm mt-2">Click any album to browse full photo collections • Shot on Sony ZV-E10 & Sigma 18-50mm f/2.8 • Sony 70-200mm f/2.8 </p>
+                </div>
+
+                <!-- Album Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button data-photo-filter="all" class="photo-filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Albums</button>
+                    <button data-photo-filter="street" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Street & Architecture</button>
+                    <button data-photo-filter="events" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Events & Portraits</button>
+                    <button data-photo-filter="night" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Night & Moody</button>
+                </div>
+            </div>
+
+            <!-- Photo Albums Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="albums-grid"></div>
         </div>
     </section>
 
@@ -431,13 +517,13 @@
                     </h2>
                     <div class="space-y-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
                         <p>
-                            I am <strong class="text-white">L.K. Yasmith Geesara</strong>, a multidisciplinary Video Editor, Cinematographer, and Multimedia Designer based in <strong class="text-zinc-200">Akuressa, Sri Lanka</strong>, operating under my creative studio banner <strong class="text-amber-400">Creative on Air</strong>.
+                            I am <strong class="text-white">L.K. Yasmith Geesara</strong>, a multidisciplinary Video Editor, Cinematographer, and Photographer based in <strong class="text-zinc-200">Akuressa, Sri Lanka</strong>, operating under my creative studio banner <strong class="text-amber-400">Creative on Air</strong>.
                         </p>
                         <p>
-                            Backed by formal academic training in <strong class="text-zinc-200">Mass Communication (University of Kelaniya)</strong>, <strong class="text-zinc-200">Television Program Production (Sri Dalada Maligawa Media Unit)</strong>, and <strong class="text-zinc-200">Multimedia Design</strong>, I approach every edit with strong narrative structure, rhythmic pacing, and visual discipline.
+                            Backed by formal academic training in <strong class="text-zinc-200">Mass Communication (University of Kelaniya)</strong>, <strong class="text-zinc-200">Television Program Production (Sri Dalada Maligawa Media Unit)</strong>, and <strong class="text-zinc-200">Multimedia Design</strong>, I approach every frame with strong narrative structure, rhythmic pacing, and visual discipline.
                         </p>
                         <p>
-                            Whether shooting on location with cinema-grade stabilization or crafting high-impact motion graphics in post-production, my goal is to turn raw footage into memorable visual experiences.
+                            Whether shooting on location with cinema-grade stabilization or crafting high-impact motion graphics in post-production, my goal is to turn raw footage and stills into memorable visual experiences.
                         </p>
                     </div>
 
@@ -518,6 +604,12 @@
                                     <i class="fa-solid fa-circle-dot text-amber-400 text-xs"></i> DJI RS 4 Mini Gimbal
                                 </span>
                                 <span class="text-[11px] text-zinc-500">3-Axis Stabilization</span>
+                            </li>
+                            <li class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-950/60 border border-zinc-800/60">
+                                <span class="text-zinc-200 font-medium flex items-center gap-2.5">
+                                    <i class="fa-solid fa-circle-dot text-amber-400 text-xs"></i> Lark M2S
+                                </span>
+                                <span class="text-[11px] text-zinc-500">Audio Recording</span>
                             </li>
                         </ul>
                     </div>
@@ -609,7 +701,7 @@
                     Let’s create something people remember.
                 </h2>
                 <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-9">
-                    Available for commercial shoots, social media editing retainers, wedding films, and graphic design projects across Sri Lanka & worldwide.
+                    Available for commercial shoots, photography sessions, social media editing retainers, and wedding films across Sri Lanka & worldwide.
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
@@ -626,7 +718,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-zinc-800/80 text-xs text-zinc-400">
                     <div class="flex items-center justify-center gap-2">
                         <i class="fa-solid fa-phone text-amber-400"></i>
-                        <span>Mobile: <a href="tel:+94778087169" class="text-zinc-200 hover:text-amber-400">+94 77 808 7169</a></span>
+                        <span>Mobile: <a href="tel:+94777981690" class="text-zinc-200 hover:text-amber-400">+94 777 98 1690</a></span>
                     </div>
                     <div class="flex items-center justify-center gap-2">
                         <i class="fa-solid fa-location-dot text-amber-400"></i>
@@ -638,6 +730,9 @@
                         </a>
                         <a href="https://www.instagram.com/yasmith.geesara?avpt=bzFjNG1qcjhwb3R6&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-pink-400 transition-colors">
                             <i class="fa-brands fa-instagram"></i>
+                        </a>
+                         <a href="https://www.tiktok.com/@yasmiig" target="_blank" rel="noopener noreferrer" aria-label="Tiktok" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-pink-400 transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
                         </a>
                         <a href="https://www.facebook.com/yasmith.geesara" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-blue-400 transition-colors">
                             <i class="fa-brands fa-facebook-f"></i>
@@ -651,7 +746,6 @@
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
                 <p>© 2026 L.K. Yasmith Geesara | <span class="text-zinc-300 font-medium">Creative on Air</span>. All rights reserved.</p>
-                <p>Designed & Engineered for Visual Storytelling.</p>
             </div>
         </div>
     </footer>
@@ -688,17 +782,75 @@
         </div>
     </div>
 
-    <!-- Interactive Printable CV Modal -->
+    <!-- Photo Album Collection Modal (Opens all photos inside an Album) -->
+    <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-lg">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Album Modal Header -->
+            <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="album-modal-category" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Category</span>
+                        <span class="text-zinc-600">•</span>
+                        <span id="album-modal-count" class="text-[11px] text-zinc-400 font-medium">0 Photos</span>
+                    </div>
+                    <h3 id="album-modal-title" class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">Album Title</h3>
+                </div>
+                <button onclick="closeAlbumModal()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Album Description & Photos Grid -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <p id="album-modal-desc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed"></p>
+                
+                <div id="album-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <!-- Individual photos in the album injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Single Photo Lightbox (With Next/Prev Arrows inside the Album) -->
+    <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
+        <button onclick="closePhotoLightbox()" class="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors" aria-label="Close">
+            <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+
+        <button onclick="navigatePhoto(-1)" class="absolute left-3 sm:left-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zinc-900/90 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/10 flex items-center justify-center transition-all" aria-label="Previous Photo">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button onclick="navigatePhoto(1)" class="absolute right-3 sm:right-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zinc-900/90 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/10 flex items-center justify-center transition-all" aria-label="Next Photo">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="relative max-h-[78vh] w-auto overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-zinc-950">
+                <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[78vh] w-auto object-contain">
+            </div>
+            <div class="mt-4 text-center max-w-xl px-4">
+                <span id="lightbox-counter" class="text-[11px] font-bold uppercase tracking-widest text-amber-400">1 / 5</span>
+                <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Photo Caption</h3>
+                <p id="lightbox-meta" class="text-xs text-zinc-400 mt-0.5">Album Title</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive CV Modal (Supports Both Google Drive PDF & Single-Page Printable CV) -->
     <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-3xl w-full my-8 overflow-hidden shadow-2xl">
-            <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between">
+        <div id="cv-modal-card" class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-4xl w-full my-6 overflow-hidden shadow-2xl">
+            <div id="cv-modal-header" class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-file-lines text-amber-400"></i>
                     <span class="font-display font-bold text-sm text-white">Curriculum Vitae — L.K. Yasmith Geesara</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs flex items-center gap-1.5 transition-colors">
-                        <i class="fa-solid fa-print"></i> Print / Save PDF
+                    <a id="cv-drive-download-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-download"></i> Download CV PDF
+                    </a>
+                    <button id="cv-print-btn" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-print"></i> Save Single-Page PDF
                     </button>
                     <button onclick="closeCVModal()" class="w-8 h-8 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
@@ -706,8 +858,10 @@
                 </div>
             </div>
 
+            <div id="cv-drive-viewer" class="hidden w-full h-[78vh] bg-zinc-950"></div>
+
             <div id="cv-printable-area" class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-6 text-sm text-zinc-300">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-800">
                     <div class="flex items-center gap-4">
                         <img 
                             id="cv-portrait-img"
@@ -719,7 +873,7 @@
                         >
                         <div>
                             <h2 class="font-display font-extrabold text-2xl text-white">L. K. YASMITH GEESARA</h2>
-                            <p class="text-amber-400 font-semibold text-xs uppercase tracking-wider mt-1">Video Editor • Cinematographer • Multimedia Designer (Creative on Air)</p>
+                            <p class="text-amber-400 font-semibold text-xs uppercase tracking-wider mt-1">Video Editor • Cinematographer • Photographer (Creative on Air)</p>
                         </div>
                     </div>
                     <div class="text-xs text-zinc-400 space-y-1 sm:text-right">
@@ -732,14 +886,14 @@
                 <div>
                     <h4 class="font-display font-bold text-xs uppercase tracking-widest text-amber-400 mb-2">Profile Summary</h4>
                     <p class="leading-relaxed text-zinc-300">
-                        Creative media professional with diplomas in Mass Communication, Multimedia, and Television Program Production & Technology. Skilled in content creation, video editing (100+ completed projects), multimedia design, and media production techniques. Possesses strong technical knowledge from A/L studies in ICT and Engineering Technology.
+                        Creative media professional with diplomas in Mass Communication, Multimedia, and Television Program Production & Technology. Skilled in content creation, video editing (100+ completed projects), photography, multimedia design, and media production techniques. Possesses strong technical knowledge from A/L studies in ICT and Engineering Technology.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                        <h4 class="font-display font-bold text-xs uppercase tracking-widest text-amber-400 mb-3">Education & Diplomas</h4>
-                        <ul class="space-y-3 text-xs">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-widest text-amber-400 mb-2.5">Education & Diplomas</h4>
+                        <ul class="space-y-2.5 text-xs">
                             <li class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800">
                                 <strong class="text-white block">Diploma in Mass Communication (2026)</strong>
                                 <span class="text-zinc-400">University of Kelaniya</span>
@@ -759,7 +913,7 @@
                         </ul>
                     </div>
 
-                    <div class="space-y-5">
+                    <div class="space-y-4">
                         <div>
                             <h4 class="font-display font-bold text-xs uppercase tracking-widest text-amber-400 mb-2">Technical & Soft Skills</h4>
                             <div class="flex flex-wrap gap-1.5 text-xs">
@@ -767,9 +921,9 @@
                                 <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">After Effects</span>
                                 <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">DaVinci Resolve</span>
                                 <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">Photoshop</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">Photography</span>
                                 <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">Cinematography</span>
                                 <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">Leadership</span>
-                                <span class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200">Teamwork</span>
                             </div>
                         </div>
 
@@ -789,70 +943,78 @@
     <!-- JavaScript Logic -->
     <script>
         // =========================================================================
-        // 1. Portrait Photo Link (Google Drive)
+        // 1. Google Drive CV PDF & Portrait Photo Links
         // =========================================================================
+        const CV_DRIVE_LINK = "https://drive.google.com/file/d/1-N4g5rFEy6atVK5i5tgctakgSXcB_hAG/view?usp=drive_link";
         const PORTRAIT_DRIVE_LINK = "https://drive.google.com/file/d/1eGe-cgs_4uxwYpBCUD6asMQgu2H3rH-_/view?usp=drive_link";
+
+        function extractDriveFileID(url) {
+            if (!url) return null;
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        function getDriveImageUrls(driveUrl, size = 1200) {
+            const fileId = extractDriveFileID(driveUrl);
+            if (fileId) {
+                return {
+                    primary: `https://lh3.googleusercontent.com/d/${fileId}=w${size}`,
+                    fallback: `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`
+                };
+            }
+            return { primary: driveUrl, fallback: driveUrl };
+        }
 
         function setupPortraitImage(driveUrl) {
             const heroImg = document.getElementById('hero-portrait-img');
             const cvImg = document.getElementById('cv-portrait-img');
-            
-            const idMatch = driveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || driveUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            
-            if (idMatch && idMatch[1]) {
-                const fileId = idMatch[1];
-                const primaryUrl = `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
-                const fallbackUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+            const urls = getDriveImageUrls(driveUrl, 1000);
 
-                heroImg.onerror = function() {
+            heroImg.onerror = function() {
+                this.onerror = null;
+                this.src = urls.fallback;
+            };
+            heroImg.src = urls.primary;
+
+            if (cvImg) {
+                cvImg.onerror = function() {
                     this.onerror = null;
-                    this.src = fallbackUrl;
+                    this.src = urls.fallback;
                 };
-                heroImg.src = primaryUrl;
-
-                if (cvImg) {
-                    cvImg.onerror = function() {
-                        this.onerror = null;
-                        this.src = fallbackUrl;
-                    };
-                    cvImg.src = primaryUrl;
-                }
-            } else {
-                heroImg.src = driveUrl;
-                if (cvImg) cvImg.src = driveUrl;
+                cvImg.src = urls.primary;
             }
         }
 
         setupPortraitImage(PORTRAIT_DRIVE_LINK);
 
         // =========================================================================
-        // 2. ඔයාගේ YouTube Video Links පහත "youtubeUrl" තැන් වලට Paste කරන්න!
+        // 2. Selected Video Work Data (YouTube Links)
         // =========================================================================
         const projectsData = [
             {
                 id: 1,
-                title: "Class — Cinematic highlight video",
-                category: "Event",
+                title: "Class — Cinematic Highlight Video",
+                category: "commercial",
                 categoryLabel: "Commercial & Ads",
-                duration: "2:08 •24fps Cinema",
+                duration: "2:08 • 24fps Cinema",
                 tools: ["Premiere Pro", "Sony ZV-E10"],
                 gradient: "from-amber-900/60 via-zinc-900 to-zinc-950",
                 icon: "fa-utensils",
-                description: "High-energy culinary commercial shot with dynamic gimbal transitions, crisp foley sound effects, and warm appetizing color grading designed to drive social media footfall.",
-                youtubeUrl: "https://youtu.be/_K5rS5TyHZg", // <-- මෙතනට YouTube link එක දාන්න (උදා: "https://youtu.be/VIDEO_ID")
-                whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20would%20like%20a%20commercial%20promo%20reel%20like%20Minchi%20Restaurant."
+                description: "Energetic event recap of the 2026 Grade 5 Scholarship Exam Prize-Giving Ceremony, capturing trophy displays, stage speeches, student award presentations, traditional cultural dance performances, proud parent reactions, and celebratory crowd moments.",
+                youtubeUrl: "https://youtu.be/_K5rS5TyHZg",
+                whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20would%20like%20a%20cinematic%20highlight%20video%20like%20your%20Class%20promo."
             },
             {
                 id: 2,
-                title: "Galle Fort — Cinematic Visual Story",
-                category: "wedding",
-                categoryLabel: "Weddings & Events",
-                duration: "2:15 • S-Log3 Grade",
+                title: "Shop — Safras Shop promotion",
+                category: "commercial",
+                categoryLabel: "Commercial & Ads",
+                duration: "6:50 • Vertical",
                 tools: ["DaVinci Resolve", "DJI RS 4 Mini", "Cinema LUTs"],
                 gradient: "from-blue-900/60 via-zinc-900 to-zinc-950",
                 icon: "fa-landmark",
-                description: "Golden-hour architectural and lifestyle visual piece captured at Galle Fort, blending smooth gimbal tracking shots with atmospheric ambient audio and film emulation.",
-                youtubeUrl: "", // <-- මෙතනට YouTube link එක දාන්න
+                description: "Dynamic commercial feature capturing the grand opening of Safras Machinery in Weligama—blending detailed product walkthroughs, multi-brand tool showcases, on-camera leadership insights, and sleek lower-third titles.",
+                youtubeUrl: "https://youtu.be/jiSioHckhJo",
                 whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20would%20like%20to%20inquire%20about%20cinematic%20videography."
             },
             {
@@ -860,12 +1022,12 @@
                 title: "Dance Academy — Stage Show Intro & Breakdown",
                 category: "motion",
                 categoryLabel: "Motion & Design",
-                duration: "1:10 • Multi-Layer Edit",
+                duration: "2:01 • Multi-Layer Edit",
                 tools: ["After Effects", "Premiere Pro", "Beat Sync"],
                 gradient: "from-purple-900/60 via-zinc-900 to-zinc-950",
                 icon: "fa-bolt",
-                description: "High-impact stage opener featuring custom 3D text reveals, speed-ramped choreography cuts, and tight beat-synced visual transitions for live audience hype.",
-                youtubeUrl: "", // <-- මෙතනට YouTube link එක දාන්න
+                description: "Cinematic event intro capturing the spirit of Narthanale 2026—blending dramatic slow-motion traditional rituals, rhythmic drum sequences, energetic dance rehearsals, and bespoke 3D logo reveals.",
+                youtubeUrl: "https://youtu.be/lQ7WZuD3UEo",
                 whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20would%20like%20a%20stage%20show%20intro%20video."
             },
             {
@@ -878,7 +1040,7 @@
                 gradient: "from-rose-900/50 via-zinc-900 to-zinc-950",
                 icon: "fa-heart",
                 description: "Story-driven couple pre-shoot combining natural candid moments, slow-motion portraits, and emotional music pacing.",
-                youtubeUrl: "https://youtu.be/xf4mdfLZZag", // <-- මෙතනට YouTube link එක දාන්න
+                youtubeUrl: "https://youtu.be/xf4mdfLZZag",
                 whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20would%20like%20to%20book%20a%20Wedding%20Pre-Shoot."
             },
             {
@@ -886,29 +1048,227 @@
                 title: "Grand Shop Opening — Brand Launch Recap",
                 category: "commercial",
                 categoryLabel: "Commercial & Ads",
-                duration: "1:00 • Social Recap",
+                duration: "1:00 • Vertical",
                 tools: ["Premiere Pro", "DJI RS 4 Mini", "Motion Titles"],
                 gradient: "from-emerald-900/50 via-zinc-900 to-zinc-950",
                 icon: "fa-store",
                 description: "Fast-paced event recap capturing ribbon-cutting highlights, customer reactions, product showcases, and branded lower-third graphics.",
-                youtubeUrl: "https://www.youtube.com/watch?v=UuAsclP8yYQ", // <-- මෙතනට YouTube link එක දාන්න
+                youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share",
                 whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20need%20event%20coverage%20for%20a%20Shop%20Opening."
             },
             {
                 id: 6,
-                title: "Brand Identity & Product Packaging Suite",
+                title: "Tuition class Ads",
                 category: "motion",
                 categoryLabel: "Motion & Design",
-                duration: "Print & Digital",
-                tools: ["Photoshop", "Illustrator", "Brand Design"],
+                duration: "1:00",
+                tools: ["Photoshop", "Premiere Pro", "After Effects"],
                 gradient: "from-cyan-900/50 via-zinc-900 to-zinc-950",
                 icon: "fa-bezier-curve",
-                description: "Complete commercial visual identity including logo design, product packaging layout, and promotional social media campaign templates.",
-                youtubeUrl: "", // <-- මෙතනට YouTube link එක දාන්න
+                description: "Engaging promotional video for an island-wide Grade 4 & 5 Online Maths class, showcasing teacher achievements, session timings, and clean call-to-action titles.",
+                youtubeUrl: "https://youtu.be/rPJIYHYFyBs",
                 whatsappUrl: "https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20need%20Graphic%20Design%20and%20Branding%20work."
             }
         ];
 
+        // =========================================================================
+        // 3. Photo Albums Data — එක Album එකක් ඇතුළට Google Drive Photo Links ගොඩක් දාන්න!
+        // (Google Drive එකෙන් "Anyone with the link" කරලා Copy link දීලා පහත links array එකට දාන්න)
+        // =========================================================================
+        const photoAlbumsData = [
+            {
+                id: 1,
+                title: "Galle Fort — Street & Architecture",
+                category: "street",
+                categoryLabel: "Street & Architecture",
+                location: "Galle Fort • Sony ZV-E10",
+                description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
+                photos: [
+                   
+                                      { 
+                        url: "https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link", 
+                        
+                    },
+                ]
+            },
+            {
+                id: 2,
+                title: " Street Photograpy",
+                category: "street",
+                categoryLabel: "Street ",
+                location: "Train • Sony ZV-E10",
+                description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
+                photos: [
+                   
+                                      { 
+                        url: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link", 
+                        
+                    },
+                     { 
+                        url: "https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link", 
+                        
+                    },
+                     
+                ]
+            },
+            {
+                id: 3,
+                title: "Stage Show & Cultural ",
+                category: "events",
+                categoryLabel: "Events & Portraits",
+                location: "Live Stage  • 70-200mm f/2.8",
+                description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
+                photos: [
+                    { 
+                        url: "https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link", 
+                        
+                    },
+                                      { 
+                        url: "https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link", 
+                        
+                    },
+                    
+                                      { 
+                        url: "https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link", 
+                        
+                    },
+                    
+                                      { 
+                        url: "https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link", 
+                        
+                    },
+                    { 
+                        url: "https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link", 
+                        
+                    },
+                    
+                    // තව Photos මේ Album එකට එකතු කරන්න පහත පේළිය වගේ තව links දාන්න:
+                    // { url: "https://drive.google.com/file/d/YOUR_NEXT_PHOTO_ID/view?usp=sharing", caption: "Stage Performance" },
+                ]
+            },
+            {
+                id: 4,
+                title: "Monochrome",
+                category: "Moment",
+                categoryLabel: "Night & Moody",
+                location: " Long Exposure",
+                description: "Slow-shutter , light trails, and low-key RGB studio experiments.",
+                photos: [
+                
+                                      { 
+                        url: "https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link", 
+                        
+                    },
+                    
+                                      { 
+                        url: "https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link", 
+                        
+                    },
+                    
+                                      { 
+                        url: "https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link", 
+                        
+                    },
+                    
+                                      { 
+                        url: "https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link", 
+                        
+                    },
+                    // මේ Album එකේ තියෙන Photos වල Google Drive links මෙතනට දාන්න:
+                ]
+                
+            }
+            
+            
+        ];
+
+        // =========================================================================
+        // Render Video Projects
+        // =========================================================================
         function extractYouTubeID(url) {
             if (!url) return null;
             const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
@@ -985,7 +1345,205 @@
         });
 
         // =========================================================================
-        // 3. GitHub Pages Direct YouTube Video Player Modal
+        // Render Photo Albums & Album Modal + Lightbox
+        // =========================================================================
+        const albumsGrid = document.getElementById('albums-grid');
+        let activeAlbumPhotos = [];
+        let activeAlbumTitle = '';
+        let currentLightboxIndex = 0;
+
+        function renderPhotoAlbums(filter = 'all') {
+            albumsGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? photoAlbumsData 
+                : photoAlbumsData.filter(a => a.category === filter);
+
+            filtered.forEach(album => {
+                const validPhotos = (album.photos || []).filter(p => p.url && p.url.trim() !== '');
+                const photoCount = validPhotos.length;
+                const coverPhoto = photoCount > 0 ? validPhotos[0] : null;
+                const coverUrls = coverPhoto ? getDriveImageUrls(coverPhoto.url, 900) : null;
+
+                const card = document.createElement('div');
+                card.className = 'group cursor-pointer';
+                card.onclick = () => openAlbumModal(album);
+
+                const coverHtml = coverUrls 
+                    ? `<img 
+                            src="${coverUrls.primary}" 
+                            onerror="this.onerror=null; this.src='${coverUrls.fallback}';"
+                            alt="${album.title}" 
+                            referrerpolicy="no-referrer"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                       >`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-zinc-900 to-zinc-950 p-6 text-center">
+                            <i class="fa-regular fa-images text-3xl text-amber-400/70 mb-2"></i>
+                            <span class="text-[11px] text-zinc-500">Add Google Drive photo links to this album</span>
+                       </div>`;
+
+                card.innerHTML = `
+                    <!-- Stacked Album Folder Visual Effect -->
+                    <div class="relative pt-2.5">
+                        <!-- Back Stacked Layer 2 -->
+                        <div class="absolute top-0 inset-x-5 h-6 rounded-t-2xl bg-zinc-800/40 border border-white/5 transition-transform duration-300 group-hover:-translate-y-1"></div>
+                        <!-- Back Stacked Layer 1 -->
+                        <div class="absolute top-1.5 inset-x-2.5 h-6 rounded-t-2xl bg-zinc-800/70 border border-white/10 transition-transform duration-300 group-hover:-translate-y-0.5"></div>
+
+                        <!-- Main Album Cover Card -->
+                        <div class="relative glass-card rounded-2xl overflow-hidden">
+                            <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden border-b border-zinc-800/80">
+                                ${coverHtml}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+
+                                <!-- Top Badges -->
+                                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                                        ${album.categoryLabel}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white flex items-center gap-1.5">
+                                        <i class="fa-regular fa-images text-amber-400 text-xs"></i>
+                                        <span>${photoCount} ${photoCount === 1 ? 'Photo' : 'Photos'}</span>
+                                    </span>
+                                </div>
+
+                                <!-- Bottom Album Title Overlay -->
+                                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg text-white group-hover:text-amber-400 transition-colors leading-snug">
+                                            ${album.title}
+                                        </h3>
+                                        <p class="text-[11px] text-zinc-300 mt-0.5">${album.location}</p>
+                                    </div>
+                                    <span class="w-9 h-9 rounded-xl bg-white/10 group-hover:bg-amber-500 backdrop-blur-md border border-white/15 text-white group-hover:text-zinc-950 flex items-center justify-center transition-all shrink-0">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 flex items-center justify-between text-xs text-zinc-400">
+                                <span class="line-clamp-1">${album.description}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                albumsGrid.appendChild(card);
+            });
+        }
+
+        renderPhotoAlbums('all');
+
+        document.querySelectorAll('.photo-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.photo-filter-btn').forEach(b => {
+                    b.classList.remove('bg-amber-500', 'text-zinc-950');
+                    b.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                });
+                btn.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                btn.classList.add('bg-amber-500', 'text-zinc-950');
+                renderPhotoAlbums(btn.dataset.photoFilter);
+            });
+        });
+
+        // Open Album Modal
+        const albumModal = document.getElementById('album-modal');
+        const albumPhotosGrid = document.getElementById('album-photos-grid');
+
+        function openAlbumModal(album) {
+            activeAlbumPhotos = (album.photos || []).filter(p => p.url && p.url.trim() !== '');
+            activeAlbumTitle = album.title;
+
+            document.getElementById('album-modal-category').textContent = album.categoryLabel;
+            document.getElementById('album-modal-title').textContent = album.title;
+            document.getElementById('album-modal-count').textContent = `${activeAlbumPhotos.length} ${activeAlbumPhotos.length === 1 ? 'Photo' : 'Photos'}`;
+            document.getElementById('album-modal-desc').textContent = album.description;
+
+            albumPhotosGrid.innerHTML = '';
+
+            if (activeAlbumPhotos.length === 0) {
+                albumPhotosGrid.innerHTML = `
+                    <div class="col-span-full py-14 text-center rounded-2xl bg-zinc-950/70 border border-dashed border-zinc-800">
+                        <i class="fa-regular fa-images text-3xl text-amber-400 mb-3"></i>
+                        <p class="text-sm font-semibold text-white">No photos added to this album yet</p>
+                        <p class="text-xs text-zinc-400 mt-1">Paste your Google Drive image links into <code class="text-amber-400">photoAlbumsData</code> in the code.</p>
+                    </div>
+                `;
+            } else {
+                activeAlbumPhotos.forEach((photo, idx) => {
+                    const urls = getDriveImageUrls(photo.url, 800);
+                    const item = document.createElement('div');
+                    item.className = 'relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-950 border border-white/10 group cursor-pointer';
+                    item.onclick = () => openPhotoLightbox(idx);
+
+                    item.innerHTML = `
+                        <img 
+                            src="${urls.primary}" 
+                            onerror="this.onerror=null; this.src='${urls.fallback}';"
+                            alt="${photo.caption || album.title}" 
+                            referrerpolicy="no-referrer"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3">
+                            <span class="text-xs font-medium text-white line-clamp-1">${photo.caption || `Photo ${idx + 1}`}</span>
+                            <span class="w-7 h-7 rounded-lg bg-amber-500 text-zinc-950 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-expand text-[11px]"></i>
+                            </span>
+                        </div>
+                    `;
+                    albumPhotosGrid.appendChild(item);
+                });
+            }
+
+            albumModal.classList.remove('hidden');
+            albumModal.classList.add('flex');
+        }
+
+        function closeAlbumModal() {
+            albumModal.classList.add('hidden');
+            albumModal.classList.remove('flex');
+        }
+
+        // Photo Lightbox Functions (Inside Active Album)
+        const photoLightbox = document.getElementById('photo-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openPhotoLightbox(index) {
+            if (!activeAlbumPhotos.length) return;
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            photoLightbox.classList.remove('hidden');
+            photoLightbox.classList.add('flex');
+        }
+
+        function updateLightboxContent() {
+            const photo = activeAlbumPhotos[currentLightboxIndex];
+            const urls = getDriveImageUrls(photo.url, 1600);
+            lightboxImg.onerror = function() {
+                this.onerror = null;
+                this.src = urls.fallback;
+            };
+            lightboxImg.src = urls.primary;
+            lightboxImg.alt = photo.caption || activeAlbumTitle;
+            document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activeAlbumPhotos.length}`;
+            document.getElementById('lightbox-title').textContent = photo.caption || `${activeAlbumTitle} — Shot #${currentLightboxIndex + 1}`;
+            document.getElementById('lightbox-meta').textContent = activeAlbumTitle;
+        }
+
+        function navigatePhoto(step) {
+            if (!activeAlbumPhotos.length) return;
+            currentLightboxIndex = (currentLightboxIndex + step + activeAlbumPhotos.length) % activeAlbumPhotos.length;
+            updateLightboxContent();
+        }
+
+        function closePhotoLightbox() {
+            photoLightbox.classList.add('hidden');
+            photoLightbox.classList.remove('flex');
+            lightboxImg.src = '';
+        }
+
+        // =========================================================================
+        // YouTube Embedded Video Player Modal
         // =========================================================================
         const projectModal = document.getElementById('project-modal');
         const modalMediaContainer = document.getElementById('modal-media-container');
@@ -1008,7 +1566,6 @@
                 modalYoutubeDirectBtn.href = directYtLink;
                 modalYoutubeDirectBtn.classList.remove('hidden');
 
-                // GitHub Pages (HTTPS) සඳහා origin parameter එක සමඟ කෙලින්ම Play වෙන Player එක
                 const originParam = window.location.origin && window.location.origin.startsWith('http') 
                     ? `&origin=${encodeURIComponent(window.location.origin)}` 
                     : '';
@@ -1044,29 +1601,77 @@
         function closeProjectModal() {
             projectModal.classList.add('hidden');
             projectModal.classList.remove('flex');
-            // Modal එක Close කළාම Video Audio නවත්තන්න iframe එක clear කිරීම
             modalMediaContainer.innerHTML = '';
         }
 
+        // =========================================================================
+        // CV Modal (Google Drive PDF Viewer + Single-Page Printable CV)
+        // =========================================================================
         const cvModal = document.getElementById('cv-modal');
+        const cvDriveViewer = document.getElementById('cv-drive-viewer');
+        const cvPrintableArea = document.getElementById('cv-printable-area');
+        const cvDriveDownloadBtn = document.getElementById('cv-drive-download-btn');
+        const cvPrintBtn = document.getElementById('cv-print-btn');
+
         function openCVModal() {
+            const driveFileId = extractDriveFileID(CV_DRIVE_LINK);
+
+            if (driveFileId) {
+                cvPrintableArea.classList.add('hidden');
+                cvPrintBtn.classList.add('hidden');
+                
+                cvDriveViewer.classList.remove('hidden');
+                cvDriveViewer.innerHTML = `
+                    <iframe 
+                        src="https://drive.google.com/file/d/${driveFileId}/preview" 
+                        class="w-full h-full border-0" 
+                        allow="autoplay">
+                    </iframe>
+                `;
+
+                cvDriveDownloadBtn.href = `https://drive.google.com/uc?export=download&id=${driveFileId}`;
+                cvDriveDownloadBtn.classList.remove('hidden');
+                cvDriveDownloadBtn.classList.add('inline-flex');
+            } else {
+                cvDriveViewer.classList.add('hidden');
+                cvDriveViewer.innerHTML = '';
+                cvDriveDownloadBtn.classList.add('hidden');
+                cvDriveDownloadBtn.classList.remove('inline-flex');
+
+                cvPrintableArea.classList.remove('hidden');
+                cvPrintBtn.classList.remove('hidden');
+            }
+
             cvModal.classList.remove('hidden');
             cvModal.classList.add('flex');
         }
+
         function closeCVModal() {
             cvModal.classList.add('hidden');
             cvModal.classList.remove('flex');
+            cvDriveViewer.innerHTML = '';
         }
 
         window.addEventListener('click', (e) => {
             if (e.target === projectModal) closeProjectModal();
             if (e.target === cvModal) closeCVModal();
+            if (e.target === albumModal) closeAlbumModal();
+            if (e.target === photoLightbox) closePhotoLightbox();
         });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closeProjectModal();
-                closeCVModal();
+                if (!photoLightbox.classList.contains('hidden')) {
+                    closePhotoLightbox();
+                } else {
+                    closeProjectModal();
+                    closeCVModal();
+                    closeAlbumModal();
+                }
+            }
+            if (!photoLightbox.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') navigatePhoto(1);
+                if (e.key === 'ArrowLeft') navigatePhoto(-1);
             }
         });
 
