@@ -5,6 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>L.K. Yasmith Geesara | Creative on Air — Video Editor & Cinematographer</title>
     <meta name="description" content="Portfolio of L.K. Yasmith Geesara (Creative on Air) — Video Editor, Cinematographer, Photographer, and Multimedia Designer based in Sri Lanka.">
+    <meta name="keywords" content="L.K. Yasmith Geesara, Yasmith Geesara, Creative on Air, Video Editor Sri Lanka, Cinematographer, Photographer, Akuressa">
+    <meta name="author" content="L.K. Yasmith Geesara">
+    <link rel="canonical" href="https://yasmithgee.github.io/Yasmith_-Geesara/">
+
+    <!-- Favicon ("YG" Logo for Browser Tab & Google Search Result Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f59e0b'/><text x='50' y='67' font-family='sans-serif' font-weight='800' font-size='48' fill='%2309090b' text-anchor='middle'>YG</text></svg>">
+
+    <!-- Open Graph / Social & Search Metadata -->
+    <meta property="og:site_name" content="L.K. Yasmith Geesara" />
+    <meta property="og:title" content="L.K. Yasmith Geesara | Creative on Air — Video Editor & Cinematographer" />
+    <meta property="og:description" content="Portfolio of L.K. Yasmith Geesara (Creative on Air) — Video Editor, Cinematographer, Photographer, and Multimedia Designer based in Sri Lanka." />
+    <meta property="og:url" content="https://yasmithgee.github.io/Yasmith_-Geesara/" />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Site Name & Profile Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "L.K. Yasmith Geesara",
+          "alternateName": ["Yasmith Geesara", "Creative on Air"],
+          "url": "https://yasmithgee.github.io/Yasmith_-Geesara/"
+        },
+        {
+          "@type": "Person",
+          "name": "L.K. Yasmith Geesara",
+          "alternateName": "Yasmith Geesara",
+          "jobTitle": "Video Editor, Cinematographer & Photographer",
+          "url": "https://yasmithgee.github.io/Yasmith_-Geesara/",
+          "sameAs": [
+            "https://www.instagram.com/yasmith.geesara",
+            "https://www.tiktok.com/@yasmiig",
+            "https://www.facebook.com/yasmith.geesara",
+            "https://www.behance.net/yasmithgeesara"
+          ]
+        }
+      ]
+    }
+    </script>
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -785,7 +826,6 @@
     <!-- Photo Album Collection Modal (Opens all photos inside an Album) -->
     <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-lg">
         <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-            <!-- Album Modal Header -->
             <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
                 <div>
                     <div class="flex items-center gap-2">
@@ -800,18 +840,16 @@
                 </button>
             </div>
 
-            <!-- Album Description & Photos Grid -->
             <div class="p-6 overflow-y-auto space-y-6">
                 <p id="album-modal-desc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed"></p>
                 
                 <div id="album-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    <!-- Individual photos in the album injected via JS -->
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Full-Screen Single Photo Lightbox (With Next/Prev Arrows inside the Album) -->
+    <!-- Full-Screen Single Photo Lightbox -->
     <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
         <button onclick="closePhotoLightbox()" class="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors" aria-label="Close">
             <i class="fa-solid fa-xmark text-base"></i>
@@ -837,7 +875,7 @@
         </div>
     </div>
 
-    <!-- Interactive CV Modal (Supports Both Google Drive PDF & Single-Page Printable CV) -->
+    <!-- Interactive CV Modal -->
     <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
         <div id="cv-modal-card" class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-4xl w-full my-6 overflow-hidden shadow-2xl">
             <div id="cv-modal-header" class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-3">
@@ -942,9 +980,6 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // =========================================================================
-        // 1. Google Drive CV PDF & Portrait Photo Links
-        // =========================================================================
         const CV_DRIVE_LINK = "https://drive.google.com/file/d/1-N4g5rFEy6atVK5i5tgctakgSXcB_hAG/view?usp=drive_link";
         const PORTRAIT_DRIVE_LINK = "https://drive.google.com/file/d/1eGe-cgs_4uxwYpBCUD6asMQgu2H3rH-_/view?usp=drive_link";
 
@@ -987,9 +1022,6 @@
 
         setupPortraitImage(PORTRAIT_DRIVE_LINK);
 
-        // =========================================================================
-        // 2. Selected Video Work Data (YouTube Links)
-        // =========================================================================
         const projectsData = [
             {
                 id: 1,
@@ -1071,10 +1103,6 @@
             }
         ];
 
-        // =========================================================================
-        // 3. Photo Albums Data — එක Album එකක් ඇතුළට Google Drive Photo Links ගොඩක් දාන්න!
-        // (Google Drive එකෙන් "Anyone with the link" කරලා Copy link දීලා පහත links array එකට දාන්න)
-        // =========================================================================
         const photoAlbumsData = [
             {
                 id: 1,
@@ -1084,191 +1112,73 @@
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
                 photos: [
-                   
-                                      { 
-                        url: "https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link", 
-                        
-                    },
+                    { url: "https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link" }
                 ]
             },
             {
                 id: 2,
-                title: " Street Photograpy",
+                title: "Street Photography",
                 category: "street",
-                categoryLabel: "Street ",
+                categoryLabel: "Street",
                 location: "Train • Sony ZV-E10",
                 description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
                 photos: [
-                   
-                                      { 
-                        url: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link", 
-                        
-                    },
-                     { 
-                        url: "https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link", 
-                        
-                    },
-                     
+                    { url: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link" }
                 ]
             },
             {
                 id: 3,
-                title: "Stage Show & Cultural ",
+                title: "Stage Show & Cultural",
                 category: "events",
                 categoryLabel: "Events & Portraits",
-                location: "Live Stage  • 70-200mm f/2.8",
+                location: "Live Stage • 70-200mm f/2.8",
                 description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
                 photos: [
-                    { 
-                        url: "https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link", 
-                        
-                    },
-                                      { 
-                        url: "https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link", 
-                        
-                    },
-                    
-                                      { 
-                        url: "https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link", 
-                        
-                    },
-                    
-                                      { 
-                        url: "https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link", 
-                        
-                    },
-                    { 
-                        url: "https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link", 
-                        
-                    },
-                    
-                    // තව Photos මේ Album එකට එකතු කරන්න පහත පේළිය වගේ තව links දාන්න:
-                    // { url: "https://drive.google.com/file/d/YOUR_NEXT_PHOTO_ID/view?usp=sharing", caption: "Stage Performance" },
+                    { url: "https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link" }
                 ]
             },
             {
                 id: 4,
                 title: "Monochrome",
-                category: "Moment",
+                category: "night",
                 categoryLabel: "Night & Moody",
-                location: " Long Exposure",
-                description: "Slow-shutter , light trails, and low-key RGB studio experiments.",
+                location: "Long Exposure",
+                description: "Slow-shutter, light trails, and low-key monochrome photography experiments.",
                 photos: [
-                
-                                      { 
-                        url: "https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link", 
-                        
-                    },
-                    
-                                      { 
-                        url: "https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link", 
-                        
-                    },
-                    
-                                      { 
-                        url: "https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link", 
-                        
-                    },
-                    
-                                      { 
-                        url: "https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link", 
-                        
-                    },
-                    // මේ Album එකේ තියෙන Photos වල Google Drive links මෙතනට දාන්න:
+                    { url: "https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link" },
+                    { url: "https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link" }
                 ]
-                
             }
-            
-            
         ];
 
-        // =========================================================================
-        // Render Video Projects
-        // =========================================================================
         function extractYouTubeID(url) {
             if (!url) return null;
             const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
@@ -1344,9 +1254,6 @@
             });
         });
 
-        // =========================================================================
-        // Render Photo Albums & Album Modal + Lightbox
-        // =========================================================================
         const albumsGrid = document.getElementById('albums-grid');
         let activeAlbumPhotos = [];
         let activeAlbumTitle = '';
@@ -1383,20 +1290,15 @@
                        </div>`;
 
                 card.innerHTML = `
-                    <!-- Stacked Album Folder Visual Effect -->
                     <div class="relative pt-2.5">
-                        <!-- Back Stacked Layer 2 -->
                         <div class="absolute top-0 inset-x-5 h-6 rounded-t-2xl bg-zinc-800/40 border border-white/5 transition-transform duration-300 group-hover:-translate-y-1"></div>
-                        <!-- Back Stacked Layer 1 -->
                         <div class="absolute top-1.5 inset-x-2.5 h-6 rounded-t-2xl bg-zinc-800/70 border border-white/10 transition-transform duration-300 group-hover:-translate-y-0.5"></div>
 
-                        <!-- Main Album Cover Card -->
                         <div class="relative glass-card rounded-2xl overflow-hidden">
                             <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden border-b border-zinc-800/80">
                                 ${coverHtml}
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
 
-                                <!-- Top Badges -->
                                 <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                                     <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-amber-400">
                                         ${album.categoryLabel}
@@ -1407,7 +1309,6 @@
                                     </span>
                                 </div>
 
-                                <!-- Bottom Album Title Overlay -->
                                 <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
                                     <div>
                                         <h3 class="font-display font-bold text-lg text-white group-hover:text-amber-400 transition-colors leading-snug">
@@ -1445,7 +1346,6 @@
             });
         });
 
-        // Open Album Modal
         const albumModal = document.getElementById('album-modal');
         const albumPhotosGrid = document.getElementById('album-photos-grid');
 
@@ -1504,7 +1404,6 @@
             albumModal.classList.remove('flex');
         }
 
-        // Photo Lightbox Functions (Inside Active Album)
         const photoLightbox = document.getElementById('photo-lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
 
@@ -1542,9 +1441,6 @@
             lightboxImg.src = '';
         }
 
-        // =========================================================================
-        // YouTube Embedded Video Player Modal
-        // =========================================================================
         const projectModal = document.getElementById('project-modal');
         const modalMediaContainer = document.getElementById('modal-media-container');
         const modalYoutubeDirectBtn = document.getElementById('modal-youtube-direct');
@@ -1604,9 +1500,6 @@
             modalMediaContainer.innerHTML = '';
         }
 
-        // =========================================================================
-        // CV Modal (Google Drive PDF Viewer + Single-Page Printable CV)
-        // =========================================================================
         const cvModal = document.getElementById('cv-modal');
         const cvDriveViewer = document.getElementById('cv-drive-viewer');
         const cvPrintableArea = document.getElementById('cv-printable-area');
