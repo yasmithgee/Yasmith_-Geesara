@@ -977,7 +977,47 @@
             </div>
         </div>
     </div>
+<!-- Promotion Post Popup Modal -->
+    <div id="promo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div id="promo-modal-card" class="relative bg-zinc-900 border border-amber-500/30 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform scale-95 transition-all duration-300">
+            
+            <!-- Close Button -->
+            <button onclick="closePromoModal()" aria-label="Close Promotion" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/15 flex items-center justify-center transition-all shadow-lg">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
 
+            <!-- Badge -->
+            <div class="absolute top-3.5 left-3.5 z-20">
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-zinc-950 font-display font-bold text-[10px] uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-ping"></span>
+                    Special Offer
+                </span>
+            </div>
+
+            <!-- Promotion Image Container -->
+            <div class="relative bg-zinc-950 flex items-center justify-center overflow-hidden">
+                <img 
+                    id="promo-poster-img"
+                    src="" 
+                    alt="Creative on Air Promotion" 
+                    referrerpolicy="no-referrer"
+                    class="w-full max-h-[65vh] object-contain"
+                >
+            </div>
+
+            <!-- Action Footer -->
+            <div class="p-4 bg-zinc-950/95 border-t border-zinc-800/80 flex items-center justify-between gap-3">
+                <div class="text-left">
+                    <p id="promo-title" class="font-display font-bold text-sm text-white leading-tight">Monthly Content Packages</p>
+                    <p id="promo-subtitle" class="text-[11px] text-zinc-400 mt-0.5">Creative on Air • Limited Slots</p>
+                </div>
+                <a id="promo-cta-btn" href="https://wa.me/94777981690?text=Hi%20Yasmith%2C%20I%20saw%20your%20promotion%20post%20on%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 shadow-lg shadow-amber-500/20">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Book Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
     <!-- JavaScript Logic -->
     <script>
         const CV_DRIVE_LINK = "https://drive.google.com/file/d/1-N4g5rFEy6atVK5i5tgctakgSXcB_hAG/view?usp=drive_link";
@@ -1621,6 +1661,313 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // ==========================================
+        // PROMOTION POPUP SETTINGS
+        // ==========================================
+        const PROMO_CONFIG = {
+            enabled: true, // Popup එක off කරන්න ඕන නම් false කරන්න
+            delayMs: 1200, // Website එක open වෙලා තත්පර 1.2 කින් පෙන්වයි
+            showOncePerSession: false, // එකම session එකේදී page refresh කළාම ආයෙ ආයෙ එන එක නවත්වන්න (නිතරම පේන්න ඕන නම් false කරන්න)
+            imageUrl: "https://drive.google.com/file/d/1vOGpjz2B9psf_i-rg9-G1HCPcig8E1_n/view?usp=sharing", // ඔයාගේ Promotion Post එකේ Google Drive link එක මෙතනට දාන්න
+            title: "Social Media Content Packages", // යටින් පේන Title එක
+            subtitle: "Starter & Pro Video Packages Available", // යටින් පේන Subtitle එක
+            whatsappMessage: "Hi Yasmith, I saw your promotion post on your website and would like to know more details!"
+        };
+
+        const promoModal = document.getElementById('promo-modal');
+        const promoCard = document.getElementById('promo-modal-card');
+        const promoImg = document.getElementById('promo-poster-img');
+
+        function initPromoPopup() {
+            if (!PROMO_CONFIG.enabled || !PROMO_CONFIG.imageUrl || PROMO_CONFIG.imageUrl === "YOUR_GOOGLE_DRIVE_IMAGE_LINK_HERE") return;
+
+            if (PROMO_CONFIG.showOncePerSession && sessionStorage.getItem('coa_promo_shown')) {
+                return;
+            }
+
+            // Set texts and WhatsApp link
+            document.getElementById('promo-title').textContent = PROMO_CONFIG.title;
+            document.getElementById('promo-subtitle').textContent = PROMO_CONFIG.subtitle;
+            document.getElementById('promo-cta-btn').href = `https://wa.me/94777981690?text=${encodeURIComponent(PROMO_CONFIG.whatsappMessage)}`;
+
+            // Load image using existing Drive helper
+            const urls = getDriveImageUrls(PROMO_CONFIG.imageUrl, 1200);
+            promoImg.onerror = function() {
+                this.onerror = null;
+                this.src = urls.fallback;
+            };
+            promoImg.src = urls.primary;
+
+            setTimeout(() => {
+                promoModal.classList.remove('hidden');
+                promoModal.classList.add('flex');
+                // Trigger smooth fade-in animation
+                requestAnimationFrame(() => {
+                    promoModal.classList.remove('opacity-0');
+                    promoCard.classList.remove('scale-95');
+                    promoCard.classList.add('scale-100');
+                });
+                if (PROMO_CONFIG.showOncePerSession) {
+                    sessionStorage.setItem('coa_promo_shown', 'true');
+                }
+            }, PROMO_CONFIG.delayMs);
+        }
+
+        function closePromoModal() {
+            promoModal.classList.add('opacity-0');
+            promoCard.classList.remove('scale-100');
+            promoCard.classList.add('scale-95');
+            setTimeout(() => {
+                promoModal.classList.add('hidden');
+                promoModal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Background click & Escape key close support
+        window.addEventListener('click', (e) => {
+            if (e.target === promoModal) closePromoModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !promoModal.classList.contains('hidden')) {
+                closePromoModal();
+            }
+        });
+
+        // Start Promo Popup
+        initPromoPopup();
     </script>
+    <!-- Snowfall Effect Start -->
+<style>
+  #snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* මේක නිසා website එකේ buttons click කරන්න බාධාවක් වෙන්නේ නෑ */
+    z-index: 9999;
+  }
+</style>
+
+<canvas id="snow-canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  // හිම කැට ප්‍රමාණය (වැඩි කරන්න හෝ අඩු කරන්න පුළුවන්)
+  const flakeCount = 70; 
+  const flakes = [];
+
+  for (let i = 0; i < flakeCount; i++) {
+    flakes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2.5 + 1, // හිම කැටයේ ප්‍රමාණය
+      speedY: Math.random() * 1 + 0.5, // වැටෙන වේගය
+      speedX: Math.random() * 0.6 - 0.3, // පැත්තට පාවෙන ගතිය
+      opacity: Math.random() * 0.5 + 0.3 // විනිවිද පෙනෙන ගතිය
+    });
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let flake of flakes) {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+      ctx.fill();
+
+      flake.y += flake.speedY;
+      flake.x += flake.speedX;
+
+      // පහළටම ආවම ආපහු උඩින් පටන් ගන්න
+      if (flake.y > height) {
+        flake.y = -5;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x > width) flake.x = 0;
+      if (flake.x < 0) flake.x = width;
+    }
+
+    requestAnimationFrame(drawSnow);
+  }
+
+  drawSnow();
+</script>
+<!-- Snowfall Effect End >
+ <!-- ========================================== -->
+<!-- IMAGE PROTECTION & WATERMARK SYSTEM START  -->
+<!-- ========================================== -->
+<style>
+    /* Photo drag කරන එක සහ select කරන එක නවත්වයි */
+    img {
+        -webkit-user-drag: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    /* Photo උඩින් වැටෙන Watermark style එක */
+    .coa-watermark-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .coa-watermark-text {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: clamp(14px, 2.5vw, 24px);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.22);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+        transform: rotate(-22deg);
+        white-space: nowrap;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        padding: 4px 14px;
+        border-radius: 8px;
+    }
+
+    /* Screenshot / Inspect කරන්න හදද්දී Screen එක Blur කරන class එක */
+    body.security-blur > *:not(#security-warning-modal):not(#toast) {
+        filter: blur(22px) brightness(0.35) !important;
+        transition: filter 0.15s ease;
+    }
+</style>
+
+<!-- Security Warning Popup Modal -->
+<div id="security-warning-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-zinc-900 border-2 border-red-500/60 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl transform scale-100">
+        <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-[11px] font-bold uppercase tracking-widest">
+            Copyright Protected
+        </span>
+        <h3 class="font-display font-extrabold text-xl text-white mt-3 mb-2">
+            Downloading & Screenshots Restricted!
+        </h3>
+        <p id="security-warning-msg" class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+            All photographs and visual works on this portfolio are the exclusive intellectual property of <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized saving, copying, or screenshotting is strictly prohibited.
+        </p>
+        <button onclick="dismissSecurityWarning()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+            I Understand
+        </button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const warningModal = document.getElementById('security-warning-modal');
+        const warningMsg = document.getElementById('security-warning-msg');
+
+        function triggerSecurityWarning(customReason) {
+            if (customReason) {
+                warningMsg.innerHTML = `<strong class="text-red-400 block mb-1.5">${customReason}</strong>All photographs and visual works are protected by copyright under <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized downloading or capturing is prohibited.`;
+            }
+            document.body.classList.add('security-blur');
+            warningModal.classList.remove('hidden');
+            warningModal.classList.add('flex');
+        }
+
+        window.dismissSecurityWarning = function() {
+            document.body.classList.remove('security-blur');
+            warningModal.classList.add('hidden');
+            warningModal.classList.remove('flex');
+        };
+
+        // 1. Right-Click (Save Image As) Block & Warning
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'IMG' || e.target.closest('#albums-grid') || e.target.closest('#album-modal') || e.target.closest('#photo-lightbox')) {
+                e.preventDefault();
+                triggerSecurityWarning("⚠️ Right-Click & Image Saving Disabled!");
+            }
+        });
+
+        // 2. Image Dragging Block
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+
+        // 3. Keyboard Shortcuts Block (PrintScreen, Ctrl+S, Ctrl+U, Ctrl+Shift+I, F12)
+        document.addEventListener('keydown', function(e) {
+            // PrintScreen key
+            if (e.key === 'PrintScreen') {
+                navigator.clipboard && navigator.clipboard.writeText('Protected Content - Creative on Air');
+                triggerSecurityWarning("⚠️ Screenshot Attempt Detected!");
+            }
+            // Ctrl+S (Save Page) or Ctrl+U (View Source)
+            if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
+                e.preventDefault();
+                triggerSecurityWarning("⚠️ Saving or Copying Source Code is Disabled!");
+            }
+            // DevTools (F12 or Ctrl+Shift+I / J / C)
+            if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+                e.preventDefault();
+                triggerSecurityWarning("⚠️ Developer Tools Restricted!");
+            }
+            // Windows Snipping Tool Shortcut (Win + Shift + S)
+            if (e.shiftKey && e.metaKey && e.key.toLowerCase() === 's') {
+                triggerSecurityWarning("⚠️ Screen Capture Attempt Detected!");
+            }
+        });
+
+        // 4. Snipping Tool / App Switch Blur Protection (Window loses focus while viewing photos)
+        window.addEventListener('blur', function() {
+            const isLightboxOpen = !document.getElementById('photo-lightbox').classList.contains('hidden');
+            const isAlbumOpen = !document.getElementById('album-modal').classList.contains('hidden');
+            if (isLightboxOpen || isAlbumOpen) {
+                document.body.classList.add('security-blur');
+            }
+        });
+
+        window.addEventListener('focus', function() {
+            // Warning modal එක open වෙලා නැත්නම් blur එක අයින් කරනවා
+            if (warningModal.classList.contains('hidden')) {
+                document.body.classList.remove('security-blur');
+            }
+        });
+
+        // 5. හැම Photo එකක් උඩම Auto Watermark එකක් දාන කොටස
+        function applyWatermarks() {
+            // Album cards, Album Grid photos, සහ Full-Screen Lightbox එකට watermark එකතු කරයි
+            const targets = document.querySelectorAll('#albums-grid .aspect-\\[4\\/3\\], #album-photos-grid > div, #photo-lightbox .relative');
+            targets.forEach(container => {
+                if (!container.querySelector('.coa-watermark-overlay')) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'coa-watermark-overlay';
+                    overlay.innerHTML = `<span class="coa-watermark-text">© Creative on Air</span>`;
+                    container.appendChild(overlay);
+                }
+            });
+        }
+
+        // Page load වෙද්දී සහ Album/Lightbox open වෙද්දී auto watermark දාන්න
+        applyWatermarks();
+        const observer = new MutationObserver(applyWatermarks);
+        observer.observe(document.body, { childList: true, subtree: true });
+    })();
+</script>
+<!-- ========================================== -->
+<!-- IMAGE PROTECTION & WATERMARK SYSTEM END    -->
+<!-- ========================================== -->
 </body>
 </html>
