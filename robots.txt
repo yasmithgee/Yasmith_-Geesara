@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yasmithgee.github.io/Yasmith_-Geesara/sitemap.xml
