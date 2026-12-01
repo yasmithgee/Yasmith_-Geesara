@@ -977,7 +977,8 @@
             </div>
         </div>
     </div>
-<!-- Promotion Post Popup Modal -->
+
+    <!-- Promotion Post Popup Modal -->
     <div id="promo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0">
         <div id="promo-modal-card" class="relative bg-zinc-900 border border-amber-500/30 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform scale-95 transition-all duration-300">
             
@@ -1018,6 +1019,7 @@
             </div>
         </div>
     </div>
+
     <!-- JavaScript Logic -->
     <script>
         const CV_DRIVE_LINK = "https://drive.google.com/file/d/1-N4g5rFEy6atVK5i5tgctakgSXcB_hAG/view?usp=drive_link";
@@ -1038,6 +1040,17 @@
                 };
             }
             return { primary: driveUrl, fallback: driveUrl };
+        }
+
+        // =========================================================================
+        // BULK DRIVE LINKS PARSER (Google Drive එකෙන් Copy කරපු links ඔක්කොම එකපාර ගනී)
+        // =========================================================================
+        function parseDriveLinks(rawLinks) {
+            if (!rawLinks) return [];
+            // Google Drive එකෙන් 'Copy links' කළාම comma (,) හෝ space/newline වලින් වෙන් වෙලා එන links ඔක්කොම auto වෙන් කරගනී
+            const matches = rawLinks.match(/https?:\/\/[^\s,"']+/g);
+            if (!matches) return [];
+            return matches.map(url => ({ url: url.trim() }));
         }
 
         function setupPortraitImage(driveUrl) {
@@ -1143,6 +1156,9 @@
             }
         ];
 
+        // =========================================================================
+        // PHOTO ALBUMS DATA (Google Drive එකෙන් Copy කරපු links ටික කෙලින්ම Paste කරන්න)
+        // =========================================================================
         const photoAlbumsData = [
             {
                 id: 1,
@@ -1151,20 +1167,20 @@
                 categoryLabel: "Street & Architecture",
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
-                photos: [
-                    { url: "https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link" }
-                ]
+                photos: parseDriveLinks(`
+                    https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link,
+                    https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link,
+                    https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link,
+                    https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link,
+                    https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link,
+                    https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link,
+                    https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link,
+                    https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link,
+                    https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link,
+                    https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link,
+                    https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link,
+                    https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link
+                `)
             },
             {
                 id: 2,
@@ -1173,13 +1189,13 @@
                 categoryLabel: "Street",
                 location: "Train • Sony ZV-E10",
                 description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
-                photos: [
-                    { url: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link" }
-                ]
+                photos: parseDriveLinks(`
+                    https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link,
+                    https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link,
+                    https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link,
+                    https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link,
+                    https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link
+                `)
             },
             {
                 id: 3,
@@ -1188,35 +1204,47 @@
                 categoryLabel: "Events & Portraits",
                 location: "Live Stage • 70-200mm f/2.8",
                 description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
-                photos: [
-                    { url: "https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link" }
-                ]
+                photos: parseDriveLinks(`
+                    https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link,
+                    https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link,
+                    https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link,
+                    https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link,
+                    https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link,
+                    https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link,
+                    https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link,
+                    https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link,
+                    https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link,
+                    https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link,
+                    https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link,
+                    https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link
+                `)
             },
             {
                 id: 4,
+                title: "Galle Fort —Morning Vibe",
+                category: "street",
+                categoryLabel: "Street & Architecture",
+                location: "Galle Fort • Sony ZV-E10",
+                description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
+                photos: parseDriveLinks(`
+                    https://drive.google.com/file/d/19VxYnUGfrYxSOG9L_oRRhL89Qm69528d/view?usp=drive_link, https://drive.google.com/file/d/1xL8yIxszcclpfuE6Yza4Jf14at-6wHD5/view?usp=drive_link, https://drive.google.com/file/d/1PnQQUNTsAKJNl7fG0PQdORhq_xPynns_/view?usp=drive_link, https://drive.google.com/file/d/16yYmWAVPrUKk01ju3AlkLaMUYoXx9UQI/view?usp=drive_link, https://drive.google.com/file/d/10AOD8U2d77aarNaFpEWBHGnPUKU445ur/view?usp=drive_link, https://drive.google.com/file/d/1C-GMu6_GaYeoV4wCwpvKJuBK5Sz1QkDZ/view?usp=drive_link, https://drive.google.com/file/d/1XTsSRBjANkb61rUr88OSgGxOR_lCw0yt/view?usp=drive_link, https://drive.google.com/file/d/1OSTEs7bKWQ45-a2GXj0d47epsEcJS1Ri/view?usp=drive_link, https://drive.google.com/file/d/1z4RxPOWgg7e8QuiuvDuBXHPUksaBTXaX/view?usp=drive_link, https://drive.google.com/file/d/1_VLu8uykJl03djEplFLQ5GY1iepILAJc/view?usp=drive_link, https://drive.google.com/file/d/1RVLURWt7ESx5gmzOrwVAGlm8MhGnaoHL/view?usp=drive_link, https://drive.google.com/file/d/17DUW7MdbS5cKEdE_f-4uNAM1_6lKHKZ5/view?usp=drive_link, https://drive.google.com/file/d/1uIsu-5hUo8wOBiTScxd8jgvLq6j8vaBh/view?usp=drive_link, https://drive.google.com/file/d/1WJYrmal6rkZ7hjmPMWkNB6JkK24_Pb-S/view?usp=drive_link, https://drive.google.com/file/d/12IoKmVa-rQ3kA4o8Fpt3Ap7npWTxQ2iT/view?usp=drive_link, https://drive.google.com/file/d/1FKX-QEqhjfDpiEgwnHKcAXGDbJ5hUhke/view?usp=drive_link, https://drive.google.com/file/d/1l379hJd9gQ3Lbg6xHPUOTOnSvoogGmFY/view?usp=drive_link, https://drive.google.com/file/d/1C_mui-wRcvHwEAtaw3XImabzStLw7DQV/view?usp=drive_link, https://drive.google.com/file/d/1uFFZ_OvwyORBVmdAQtxxMQJHCdOfbsSA/view?usp=drive_link, https://drive.google.com/file/d/1qfPLjIs-p2S9-iUhrJh4ZKy5lUUjD6fn/view?usp=drive_link, https://drive.google.com/file/d/1wnAIXH91rjx68V-PzDQm0uWtiTlsbV1Z/view?usp=drive_link, https://drive.google.com/file/d/1rgXXlzL71evOFgmS331Lc2uEWIvKmv7W/view?usp=drive_link, https://drive.google.com/file/d/1WLhaIuDBuGNroVvMBvkTxnGR_6ubTtu6/view?usp=drive_link, https://drive.google.com/file/d/1K_sSOZbYuwEVwPODPCmKelFvGh5V5oK7/view?usp=drive_link, https://drive.google.com/file/d/14j3qVupaO-HzZpdj-BsXIj14CXnCiHZL/view?usp=drive_link, https://drive.google.com/file/d/1IcFF0xJObCu7fwOhHfmmRJLMEWVswr1v/view?usp=drive_link, https://drive.google.com/file/d/1nf4AYtMpTibMrDsCwzU_bgz9wto7iRyr/view?usp=drive_link, https://drive.google.com/file/d/1y4ljd3cTVrOG79iWVocw5Nf6jZptbI8E/view?usp=drive_link, https://drive.google.com/file/d/1k0-h_0N4ooy6FT9GoxTnkDm0YVyeJL5G/view?usp=drive_link
+                `)
+            },
+            {
+                id: 5,
                 title: "Monochrome",
                 category: "night",
                 categoryLabel: "Night & Moody",
                 location: "Long Exposure",
                 description: "Slow-shutter, light trails, and low-key monochrome photography experiments.",
-                photos: [
-                    { url: "https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link" },
-                    { url: "https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link" }
-                ]
+                photos: parseDriveLinks(`
+                    https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link,
+                    https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link,
+                    https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link,
+                    https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link
+                `)
             }
+            
         ];
 
         function extractYouTubeID(url) {
@@ -1661,7 +1689,8 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    // ==========================================
+
+        // ==========================================
         // PROMOTION POPUP SETTINGS
         // ==========================================
         const PROMO_CONFIG = {
@@ -1736,238 +1765,223 @@
         // Start Promo Popup
         initPromoPopup();
     </script>
+
     <!-- Snowfall Effect Start -->
-<style>
-  #snow-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* මේක නිසා website එකේ buttons click කරන්න බාධාවක් වෙන්නේ නෑ */
-    z-index: 9999;
-  }
-</style>
-
-<canvas id="snow-canvas"></canvas>
-
-<script>
-  const canvas = document.getElementById('snow-canvas');
-  const ctx = canvas.getContext('2d');
-
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  // හිම කැට ප්‍රමාණය (වැඩි කරන්න හෝ අඩු කරන්න පුළුවන්)
-  const flakeCount = 70; 
-  const flakes = [];
-
-  for (let i = 0; i < flakeCount; i++) {
-    flakes.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 2.5 + 1, // හිම කැටයේ ප්‍රමාණය
-      speedY: Math.random() * 1 + 0.5, // වැටෙන වේගය
-      speedX: Math.random() * 0.6 - 0.3, // පැත්තට පාවෙන ගතිය
-      opacity: Math.random() * 0.5 + 0.3 // විනිවිද පෙනෙන ගතිය
-    });
-  }
-
-  function drawSnow() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let flake of flakes) {
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-      ctx.fill();
-
-      flake.y += flake.speedY;
-      flake.x += flake.speedX;
-
-      // පහළටම ආවම ආපහු උඩින් පටන් ගන්න
-      if (flake.y > height) {
-        flake.y = -5;
-        flake.x = Math.random() * width;
-      }
-      if (flake.x > width) flake.x = 0;
-      if (flake.x < 0) flake.x = width;
-    }
-
-    requestAnimationFrame(drawSnow);
-  }
-
-  drawSnow();
-</script>
-<!-- Snowfall Effect End >
- <!-- ========================================== -->
-<!-- IMAGE PROTECTION & WATERMARK SYSTEM START  -->
-<!-- ========================================== -->
-<style>
-    /* Photo drag කරන එක සහ select කරන එක නවත්වයි */
-    img {
-        -webkit-user-drag: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-    }
-
-    /* Photo උඩින් වැටෙන Watermark style එක */
-    .coa-watermark-overlay {
-        position: absolute;
-        inset: 0;
+    <style>
+      #snow-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
-        z-index: 15;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
+        z-index: 9999;
+      }
+    </style>
 
-    .coa-watermark-text {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-weight: 800;
-        font-size: clamp(14px, 2.5vw, 24px);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.22);
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-        transform: rotate(-22deg);
-        white-space: nowrap;
-        border: 1.5px solid rgba(255, 255, 255, 0.18);
-        padding: 4px 14px;
-        border-radius: 8px;
-    }
+    <canvas id="snow-canvas"></canvas>
 
-    /* Screenshot / Inspect කරන්න හදද්දී Screen එක Blur කරන class එක */
-    body.security-blur > *:not(#security-warning-modal):not(#toast) {
-        filter: blur(22px) brightness(0.35) !important;
-        transition: filter 0.15s ease;
-    }
-</style>
+    <script>
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
 
-<!-- Security Warning Popup Modal -->
-<div id="security-warning-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="bg-zinc-900 border-2 border-red-500/60 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl transform scale-100">
-        <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
-            <i class="fa-solid fa-shield-halved"></i>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-[11px] font-bold uppercase tracking-widest">
-            Copyright Protected
-        </span>
-        <h3 class="font-display font-extrabold text-xl text-white mt-3 mb-2">
-            Downloading & Screenshots Restricted!
-        </h3>
-        <p id="security-warning-msg" class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
-            All photographs and visual works on this portfolio are the exclusive intellectual property of <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized saving, copying, or screenshotting is strictly prohibited.
-        </p>
-        <button onclick="dismissSecurityWarning()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
-            I Understand
-        </button>
-    </div>
-</div>
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
 
-<script>
-    (function() {
-        const warningModal = document.getElementById('security-warning-modal');
-        const warningMsg = document.getElementById('security-warning-msg');
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
 
-        function triggerSecurityWarning(customReason) {
-            if (customReason) {
-                warningMsg.innerHTML = `<strong class="text-red-400 block mb-1.5">${customReason}</strong>All photographs and visual works are protected by copyright under <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized downloading or capturing is prohibited.`;
-            }
-            document.body.classList.add('security-blur');
-            warningModal.classList.remove('hidden');
-            warningModal.classList.add('flex');
+      const flakeCount = 70; 
+      const flakes = [];
+
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2.5 + 1,
+          speedY: Math.random() * 1 + 0.5,
+          speedX: Math.random() * 0.6 - 0.3,
+          opacity: Math.random() * 0.5 + 0.3
+        });
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let flake of flakes) {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+          ctx.fill();
+
+          flake.y += flake.speedY;
+          flake.x += flake.speedX;
+
+          if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width) flake.x = 0;
+          if (flake.x < 0) flake.x = width;
         }
 
-        window.dismissSecurityWarning = function() {
-            document.body.classList.remove('security-blur');
-            warningModal.classList.add('hidden');
-            warningModal.classList.remove('flex');
-        };
+        requestAnimationFrame(drawSnow);
+      }
 
-        // 1. Right-Click (Save Image As) Block & Warning
-        document.addEventListener('contextmenu', function(e) {
-            if (e.target.tagName === 'IMG' || e.target.closest('#albums-grid') || e.target.closest('#album-modal') || e.target.closest('#photo-lightbox')) {
-                e.preventDefault();
-                triggerSecurityWarning("⚠️ Right-Click & Image Saving Disabled!");
-            }
-        });
+      drawSnow();
+    </script>
+    <!-- Snowfall Effect End -->
 
-        // 2. Image Dragging Block
-        document.addEventListener('dragstart', function(e) {
-            if (e.target.tagName === 'IMG') {
-                e.preventDefault();
-            }
-        });
+    <!-- ========================================== -->
+    <!-- IMAGE PROTECTION & WATERMARK SYSTEM START  -->
+    <!-- ========================================== -->
+    <style>
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
 
-        // 3. Keyboard Shortcuts Block (PrintScreen, Ctrl+S, Ctrl+U, Ctrl+Shift+I, F12)
-        document.addEventListener('keydown', function(e) {
-            // PrintScreen key
-            if (e.key === 'PrintScreen') {
-                navigator.clipboard && navigator.clipboard.writeText('Protected Content - Creative on Air');
-                triggerSecurityWarning("⚠️ Screenshot Attempt Detected!");
-            }
-            // Ctrl+S (Save Page) or Ctrl+U (View Source)
-            if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
-                e.preventDefault();
-                triggerSecurityWarning("⚠️ Saving or Copying Source Code is Disabled!");
-            }
-            // DevTools (F12 or Ctrl+Shift+I / J / C)
-            if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
-                e.preventDefault();
-                triggerSecurityWarning("⚠️ Developer Tools Restricted!");
-            }
-            // Windows Snipping Tool Shortcut (Win + Shift + S)
-            if (e.shiftKey && e.metaKey && e.key.toLowerCase() === 's') {
-                triggerSecurityWarning("⚠️ Screen Capture Attempt Detected!");
-            }
-        });
+        .coa-watermark-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-        // 4. Snipping Tool / App Switch Blur Protection (Window loses focus while viewing photos)
-        window.addEventListener('blur', function() {
-            const isLightboxOpen = !document.getElementById('photo-lightbox').classList.contains('hidden');
-            const isAlbumOpen = !document.getElementById('album-modal').classList.contains('hidden');
-            if (isLightboxOpen || isAlbumOpen) {
+        .coa-watermark-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(14px, 2.5vw, 24px);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.22);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+            transform: rotate(-22deg);
+            white-space: nowrap;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            padding: 4px 14px;
+            border-radius: 8px;
+        }
+
+        body.security-blur > *:not(#security-warning-modal):not(#toast) {
+            filter: blur(22px) brightness(0.35) !important;
+            transition: filter 0.15s ease;
+        }
+    </style>
+
+    <!-- Security Warning Popup Modal -->
+    <div id="security-warning-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-zinc-900 border-2 border-red-500/60 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl transform scale-100">
+            <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-[11px] font-bold uppercase tracking-widest">
+                Copyright Protected
+            </span>
+            <h3 class="font-display font-extrabold text-xl text-white mt-3 mb-2">
+                Downloading & Screenshots Restricted!
+            </h3>
+            <p id="security-warning-msg" class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+                All photographs and visual works on this portfolio are the exclusive intellectual property of <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized saving, copying, or screenshotting is strictly prohibited.
+            </p>
+            <button onclick="dismissSecurityWarning()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+                I Understand
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const warningModal = document.getElementById('security-warning-modal');
+            const warningMsg = document.getElementById('security-warning-msg');
+
+            function triggerSecurityWarning(customReason) {
+                if (customReason) {
+                    warningMsg.innerHTML = `<strong class="text-red-400 block mb-1.5">${customReason}</strong>All photographs and visual works are protected by copyright under <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized downloading or capturing is prohibited.`;
+                }
                 document.body.classList.add('security-blur');
+                warningModal.classList.remove('hidden');
+                warningModal.classList.add('flex');
             }
-        });
 
-        window.addEventListener('focus', function() {
-            // Warning modal එක open වෙලා නැත්නම් blur එක අයින් කරනවා
-            if (warningModal.classList.contains('hidden')) {
+            window.dismissSecurityWarning = function() {
                 document.body.classList.remove('security-blur');
-            }
-        });
+                warningModal.classList.add('hidden');
+                warningModal.classList.remove('flex');
+            };
 
-        // 5. හැම Photo එකක් උඩම Auto Watermark එකක් දාන කොටස
-        function applyWatermarks() {
-            // Album cards, Album Grid photos, සහ Full-Screen Lightbox එකට watermark එකතු කරයි
-            const targets = document.querySelectorAll('#albums-grid .aspect-\\[4\\/3\\], #album-photos-grid > div, #photo-lightbox .relative');
-            targets.forEach(container => {
-                if (!container.querySelector('.coa-watermark-overlay')) {
-                    const overlay = document.createElement('div');
-                    overlay.className = 'coa-watermark-overlay';
-                    overlay.innerHTML = `<span class="coa-watermark-text">© Creative on Air</span>`;
-                    container.appendChild(overlay);
+            document.addEventListener('contextmenu', function(e) {
+                if (e.target.tagName === 'IMG' || e.target.closest('#albums-grid') || e.target.closest('#album-modal') || e.target.closest('#photo-lightbox')) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Right-Click & Image Saving Disabled!");
                 }
             });
-        }
 
-        // Page load වෙද්දී සහ Album/Lightbox open වෙද්දී auto watermark දාන්න
-        applyWatermarks();
-        const observer = new MutationObserver(applyWatermarks);
-        observer.observe(document.body, { childList: true, subtree: true });
-    })();
-</script>
-<!-- ========================================== -->
-<!-- IMAGE PROTECTION & WATERMARK SYSTEM END    -->
-<!-- ========================================== -->
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'PrintScreen') {
+                    navigator.clipboard && navigator.clipboard.writeText('Protected Content - Creative on Air');
+                    triggerSecurityWarning("⚠️ Screenshot Attempt Detected!");
+                }
+                if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Saving or Copying Source Code is Disabled!");
+                }
+                if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Developer Tools Restricted!");
+                }
+                if (e.shiftKey && e.metaKey && e.key.toLowerCase() === 's') {
+                    triggerSecurityWarning("⚠️ Screen Capture Attempt Detected!");
+                }
+            });
+
+            window.addEventListener('blur', function() {
+                const isLightboxOpen = !document.getElementById('photo-lightbox').classList.contains('hidden');
+                const isAlbumOpen = !document.getElementById('album-modal').classList.contains('hidden');
+                if (isLightboxOpen || isAlbumOpen) {
+                    document.body.classList.add('security-blur');
+                }
+            });
+
+            window.addEventListener('focus', function() {
+                if (warningModal.classList.contains('hidden')) {
+                    document.body.classList.remove('security-blur');
+                }
+            });
+
+            function applyWatermarks() {
+                const targets = document.querySelectorAll('#albums-grid .aspect-\\[4\\/3\\], #album-photos-grid > div, #photo-lightbox .relative');
+                targets.forEach(container => {
+                    if (!container.querySelector('.coa-watermark-overlay')) {
+                        const overlay = document.createElement('div');
+                        overlay.className = 'coa-watermark-overlay';
+                        overlay.innerHTML = `<span class="coa-watermark-text">© Creative on Air</span>`;
+                        container.appendChild(overlay);
+                    }
+                });
+            }
+
+            applyWatermarks();
+            const observer = new MutationObserver(applyWatermarks);
+            observer.observe(document.body, { childList: true, subtree: true });
+        })();
+    </script>
+    <!-- ========================================== -->
+    <!-- IMAGE PROTECTION & WATERMARK SYSTEM END    -->
+    <!-- ========================================== -->
 </body>
 </html>
