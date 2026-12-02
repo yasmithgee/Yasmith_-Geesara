@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative on Air — Billing & Quotation Studio (Private)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: #f4f4f5; }
+        .glass-card { background: #121216; border: 1px solid rgba(255, 255, 255, 0.08); }
+
+        @page { size: A4 portrait; margin: 12mm; }
+        @media print {
+            body { background: #ffffff !important; color: #111827 !important; }
+            .no-print { display: none !important; }
+            #invoice-preview-wrapper {
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #invoice-paper {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <!-- PASSWORD LOCK SCREEN -->
+    <div id="lock-screen" class="fixed inset-0 z-50 bg-zinc-950 flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden mx-auto mb-4 shadow-lg">
+                <img class="brand-logo-img hidden w-full h-full object-contain p-1.5" alt="Creative on Air Logo" referrerpolicy="no-referrer">
+                <span class="brand-logo-fallback font-display font-extrabold text-2xl text-zinc-950">YG</span>
+            </div>
+            <h1 class="font-display font-bold text-xl text-white">Creative on Air Admin</h1>
+            <p class="text-xs text-zinc-400 mt-1 mb-6">Quotation & Invoice Generator • Google Sheets Sync</p>
+            
+            <form onsubmit="unlockAdmin(event)" class="space-y-4">
+                <input type="password" id="admin-pass-input" placeholder="Enter Admin Password" required
+                    class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-amber-500 text-center">
+                <p id="pass-error" class="text-xs text-red-400 hidden">Incorrect password. Try again.</p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-all">
+                    <i class="fa-solid fa-lock-open mr-1.5"></i> Unlock Studio
+                </button>
+            </form>
+            <a href="index.html" class="inline-block mt-5 text-xs text-zinc-500 hover:text-zinc-300">← Back to Portfolio</a>
+        </div>
+    </div>
+
+    <!-- MAIN BILLING & QUOTATION STUDIO -->
+    <div id="admin-app" class="hidden">
+        
+        <!-- Top Bar -->
+        <header class="no-print sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+            <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
+                        <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Logo" referrerpolicy="no-referrer">
+                        <span class="brand-logo-fallback font-display font-extrabold text-sm text-zinc-950">YG</span>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-sm text-white block leading-none">Creative on Air</span>
+                        <span id="sheet-status-badge" class="text-[10px] text-emerald-400 uppercase tracking-wider flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Sheet Connected
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="syncFromGoogleSheet()" id="btn-sync-sheet" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span class="hidden sm:inline">Sync Sheet</span>
+                    </button>
+                    <button onclick="resetNewForm()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300">
+                        + New Doc
+                    </button>
+                    <button onclick="exportRecordsToExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span class="hidden sm:inline">Backup Excel (.CSV)</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-400 hover:text-white" title="Lock">
+                        <i class="fa-solid fa-lock"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- LEFT SIDE: DATA ENTRY FORM -->
+            <div class="no-print lg:col-span-5 space-y-6">
+                
+                <!-- Document Type Selector -->
+                <div class="glass-card rounded-2xl p-5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-3">1. Select Document Type</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-type-quote" onclick="setDocType('QUOTATION')" 
+                            class="py-3 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-lines"></i> Quotation (Estimate)
+                        </button>
+                        <button type="button" id="btn-type-paid" onclick="setDocType('FINAL INVOICE')" 
+                            class="py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-circle-check"></i> Final Bill (PAID)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Client & Project Details -->
+                <div class="glass-card rounded-2xl p-5 space-y-4">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Client & Project Info</h2>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Doc / Invoice No.</label>
+                            <input type="text" id="doc-number" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Date</label>
+                            <input type="date" id="doc-date" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] text-zinc-400 block mb-1">Client Name / Company</label>
+                        <input type="text" id="client-name" placeholder="e.g. Minchi Hotel / Keshala Priyankara" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Client Phone / WhatsApp</label>
+                            <input type="text" id="client-phone" placeholder="077 123 4567" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Project / Event Title</label>
+                            <input type="text" id="project-title" placeholder="e.g. Wedding Highlight & Reels" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services / Items List -->
+                <div class="glass-card rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Services & Prices (LKR)</h2>
+                        <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-zinc-950 text-xs font-semibold transition-all">
+                            + Add Item
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-2 px-2 text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                        <span class="col-span-6">Service Description</span>
+                        <span class="col-span-2 text-center">Qty</span>
+                        <span class="col-span-3 text-right">Price (LKR)</span>
+                        <span class="col-span-1"></span>
+                    </div>
+
+                    <div id="items-container" class="space-y-2.5"></div>
+
+                    <div class="pt-3 border-t border-zinc-800 grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Discount (LKR)</label>
+                            <input type="number" id="doc-discount" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Advance / Paid Amount (LKR)</label>
+                            <input type="number" id="doc-advance" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] text-zinc-400 block mb-1">Notes / Payment Terms</label>
+                        <textarea id="doc-notes" rows="2" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">50% advance required to confirm booking. Final 4K video files will be delivered via Google Drive upon full payment.</textarea>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btn-save-record" onclick="saveRecord(false)" class="py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save to Google Sheet
+                    </button>
+                    <button type="button" id="btn-save-pdf" onclick="saveRecord(true)" class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-file-pdf"></i> Save & Download PDF
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE: LIVE A4 DOCUMENT PREVIEW -->
+            <div id="invoice-preview-wrapper" class="lg:col-span-7">
+                <div id="invoice-paper" class="bg-white text-zinc-900 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                    
+                    <div id="paid-stamp" class="hidden absolute top-36 right-10 border-4 border-emerald-600 text-emerald-600 font-display font-extrabold text-2xl px-5 py-1.5 rounded-xl uppercase tracking-widest opacity-80 transform -rotate-12 pointer-events-none">
+                        PAID IN FULL
+                    </div>
+
+                    <!-- Header: White Background with Black Curved Border Only -->
+                    <div class="flex justify-between items-start border-b-2 border-zinc-200 pb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
+                                <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Creative on Air Logo" referrerpolicy="no-referrer">
+                                <span class="brand-logo-fallback font-display font-extrabold text-xl text-zinc-950">YG</span>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-extrabold text-xl text-zinc-950 tracking-tight">CREATIVE ON AIR</h2>
+                                <p class="text-xs font-semibold text-amber-600">L.K. Yasmith Geesara — Video Production & Photography</p>
+                                <p class="text-[11px] text-zinc-500 mt-0.5">Akuressa, Sri Lanka • +94 77 798 1690 • geesara209903@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="prev-doc-badge" class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs uppercase tracking-wider">
+                                QUOTATION
+                            </span>
+                            <p class="text-xs font-bold text-zinc-800 mt-2" id="prev-doc-number">#COA-2026-001</p>
+                            <p class="text-[11px] text-zinc-500" id="prev-doc-date">Date: 2026-12-02</p>
+                        </div>
+                    </div>
+
+                    <!-- Client Info -->
+                    <div class="grid grid-cols-2 gap-6 py-6 border-b border-zinc-200 text-xs">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Prepared For:</span>
+                            <p class="font-bold text-sm text-zinc-900" id="prev-client-name">Client Name</p>
+                            <p class="text-zinc-600 mt-0.5" id="prev-client-phone">Phone / WhatsApp</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Project / Event:</span>
+                            <p class="font-bold text-sm text-zinc-900" id="prev-project-title">Video Production Project</p>
+                            <p class="text-zinc-600 mt-0.5" id="prev-status-text">Status: Estimate / Pending Approval</p>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="py-6">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b-2 border-zinc-900 text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                                    <th class="py-2.5 w-10">#</th>
+                                    <th class="py-2.5">Service Description</th>
+                                    <th class="py-2.5 text-center w-20">Qty</th>
+                                    <th class="py-2.5 text-right w-36">Price (LKR)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prev-items-body" class="divide-y divide-zinc-200 text-xs text-zinc-800">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="flex justify-end pt-2 pb-6 border-b border-zinc-200">
+                        <div class="w-64 space-y-2 text-xs">
+                            <div class="flex justify-between text-zinc-600">
+                                <span>Subtotal:</span>
+                                <span class="font-semibold" id="prev-subtotal">Rs. 0.00</span>
+                            </div>
+                            <div class="flex justify-between text-zinc-600">
+                                <span>Discount:</span>
+                                <span class="font-semibold text-red-600" id="prev-discount">- Rs. 0.00</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-sm text-zinc-950 pt-2 border-t border-zinc-300">
+                                <span>Total Amount:</span>
+                                <span id="prev-total">Rs. 0.00</span>
+                            </div>
+                            <div class="flex justify-between text-emerald-700 font-semibold">
+                                <span>Amount Paid:</span>
+                                <span id="prev-advance">Rs. 0.00</span>
+                            </div>
+                            <div class="flex justify-between font-extrabold text-sm bg-zinc-100 p-2.5 rounded-lg text-zinc-950">
+                                <span>Balance Due:</span>
+                                <span id="prev-balance">Rs. 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Notes & Signature -->
+                    <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-[11px] text-zinc-500">
+                        <div class="max-w-md">
+                            <strong class="text-zinc-700 block mb-1">Terms & Notes:</strong>
+                            <p id="prev-notes" class="leading-relaxed"></p>
+                        </div>
+                        <div class="text-center shrink-0">
+                            <div class="w-36 border-b border-zinc-400 mb-1.5 pt-6"></div>
+                            <p class="font-bold text-zinc-800">L.K. Yasmith Geesara</p>
+                            <p class="text-[10px]">Founder — Creative on Air</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- SAVED RECORDS TABLE -->
+        <section class="no-print max-w-7xl mx-auto px-4 pb-16">
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Saved Quotations & Invoices Log</h3>
+                        <p class="text-xs text-zinc-400">Synced with Google Sheet • Click <strong class="text-emerald-400">PDF</strong> to re-download any document, or <strong class="text-amber-400">Edit</strong> to convert a Quotation into a Final Paid Bill.</p>
+                    </div>
+                    <button onclick="syncFromGoogleSheet()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-1.5 self-start sm:self-auto">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Refresh from Google Sheet
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase text-[10px]">
+                                <th class="py-3 px-3">Date</th>
+                                <th class="py-3 px-3">Doc No</th>
+                                <th class="py-3 px-3">Type</th>
+                                <th class="py-3 px-3">Client</th>
+                                <th class="py-3 px-3">Project</th>
+                                <th class="py-3 px-3 text-right">Total (LKR)</th>
+                                <th class="py-3 px-3 text-right">Paid (LKR)</th>
+                                <th class="py-3 px-3 text-right">Balance</th>
+                                <th class="py-3 px-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body" class="divide-y divide-zinc-800/70 text-zinc-300">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SETTINGS (LOGO, PASSWORD & GOOGLE SHEET)
+        // ==========================================
+        const ADMIN_PASSWORD = "coa2026";
+        
+        // ඔයාගේ 'cr logo.png' එකේ path එක හෝ Google Drive link එක:
+        const LOGO_DRIVE_LINK = "cr logo.png";
+
+        // Google Apps Script Web App URL:
+        const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
+
+        // ==========================================
+        // DIRECT LOGO LOADER
+        // ==========================================
+        function setupBrandLogos(driveUrl) {
+            if (!driveUrl) return;
+            const match = driveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || driveUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            const primarySrc = match ? `https://lh3.googleusercontent.com/d/${match[1]}=w400` : driveUrl;
+            const fallbackSrc = match ? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w400` : driveUrl;
+
+            document.querySelectorAll('.brand-logo-img').forEach(img => {
+                const fallbackText = img.parentElement.querySelector('.brand-logo-fallback');
+                img.onload = function() {
+                    img.classList.remove('hidden');
+                    if (fallbackText) fallbackText.classList.add('hidden');
+                };
+                img.onerror = function() {
+                    if (this.src !== fallbackSrc) {
+                        this.src = fallbackSrc;
+                    } else {
+                        img.classList.add('hidden');
+                        if (fallbackText) fallbackText.classList.remove('hidden');
+                    }
+                };
+                img.src = primarySrc;
+            });
+        }
+        setupBrandLogos(LOGO_DRIVE_LINK);
+
+        function unlockAdmin(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-pass-input').value;
+            if (val === ADMIN_PASSWORD) {
+                sessionStorage.setItem('coa_admin_unlocked', 'true');
+                document.getElementById('lock-screen').classList.add('hidden');
+                document.getElementById('admin-app').classList.remove('hidden');
+                syncFromGoogleSheet();
+            } else {
+                document.getElementById('pass-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('coa_admin_unlocked');
+            location.reload();
+        }
+
+        if (sessionStorage.getItem('coa_admin_unlocked') === 'true') {
+            document.getElementById('lock-screen').classList.add('hidden');
+            document.getElementById('admin-app').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 2. INITIALIZE FORM & ITEMS
+        // ==========================================
+        let currentDocType = 'QUOTATION';
+        let items = [
+            { desc: "Full Event / Commercial Videography (Sony ZV-E10 4K)", qty: 1, price: 25000 },
+            { desc: "Cinematic Highlight Video Editing & Color Grading", qty: 1, price: 15000 }
+        ];
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('doc-date').value = today;
+        const initialRecords = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+        document.getElementById('doc-number').value = `COA-2026-${String(initialRecords.length + 1).padStart(3, '0')}`;
+
+        function resetNewForm() {
+            const recs = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+            document.getElementById('doc-number').value = `COA-2026-${String(recs.length + 1).padStart(3, '0')}`;
+            document.getElementById('doc-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('client-name').value = '';
+            document.getElementById('client-phone').value = '';
+            document.getElementById('project-title').value = '';
+            document.getElementById('doc-discount').value = 0;
+            document.getElementById('doc-advance').value = 0;
+            items = [{ desc: "Video Production & Editing", qty: 1, price: 0 }];
+            setDocType('QUOTATION');
+            renderItemInputs();
+            updatePreview();
+        }
+
+        function setDocType(type) {
+            currentDocType = type;
+            const btnQuote = document.getElementById('btn-type-quote');
+            const btnPaid = document.getElementById('btn-type-paid');
+            const badge = document.getElementById('prev-doc-badge');
+            const stamp = document.getElementById('paid-stamp');
+
+            if (type === 'QUOTATION') {
+                btnQuote.className = "py-3 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+                btnPaid.className = "py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+                badge.textContent = "QUOTATION";
+                badge.className = "inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs uppercase tracking-wider";
+                stamp.classList.add('hidden');
+                document.getElementById('prev-status-text').textContent = "Status: Estimate / Pending Approval";
+            } else {
+                btnPaid.className = "py-3 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+                btnQuote.className = "py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+                badge.textContent = "FINAL INVOICE (PAID)";
+                badge.className = "inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-display font-extrabold text-xs uppercase tracking-wider";
+                stamp.classList.remove('hidden');
+                document.getElementById('prev-status-text').textContent = "Status: Completed & Paid in Full";
+                const totals = calculateTotals();
+                document.getElementById('doc-advance').value = totals.total;
+            }
+            updatePreview();
+        }
+
+        function renderItemInputs() {
+            const container = document.getElementById('items-container');
+            container.innerHTML = '';
+            items.forEach((item, index) => {
+                const itemPrice = item.price !== undefined ? item.price : (item.rate || 0);
+                const row = document.createElement('div');
+                row.className = 'grid grid-cols-12 gap-2 items-center bg-zinc-950/60 p-2.5 rounded-xl border border-zinc-800/80';
+                row.innerHTML = `
+                    <input type="text" value="${item.desc}" placeholder="Service description" oninput="updateItem(${index}, 'desc', this.value)"
+                        class="col-span-6 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    <input type="number" value="${item.qty}" min="1" placeholder="Qty" oninput="updateItem(${index}, 'qty', this.value)"
+                        class="col-span-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white text-center">
+                    <input type="number" value="${itemPrice}" min="0" placeholder="Price" oninput="updateItem(${index}, 'price', this.value)"
+                        class="col-span-3 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white text-right">
+                    <button type="button" onclick="removeItem(${index})" class="col-span-1 text-zinc-500 hover:text-red-400 text-center">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function addItemRow() {
+            items.push({ desc: "", qty: 1, price: 0 });
+            renderItemInputs();
+            updatePreview();
+        }
+
+        function removeItem(idx) {
+            if (items.length > 1) {
+                items.splice(idx, 1);
+                renderItemInputs();
+                updatePreview();
+            }
+        }
+
+        function updateItem(idx, field, val) {
+            if (field === 'desc') items[idx].desc = val;
+            else items[idx][field] = parseFloat(val) || 0;
+            updatePreview();
+        }
+
+        function formatLKR(num) {
+            return "Rs. " + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function calculateTotals() {
+            const subtotal = items.reduce((sum, item) => {
+                const p = item.price !== undefined ? item.price : (item.rate || 0);
+                return sum + p;
+            }, 0);
+            const discount = parseFloat(document.getElementById('doc-discount').value) || 0;
+            const total = Math.max(0, subtotal - discount);
+            const advance = parseFloat(document.getElementById('doc-advance').value) || 0;
+            const balance = Math.max(0, total - advance);
+            return { subtotal, discount, total, advance, balance };
+        }
+
+        function updatePreview() {
+            document.getElementById('prev-doc-number').textContent = "#" + (document.getElementById('doc-number').value || 'COA-001');
+            document.getElementById('prev-doc-date').textContent = "Date: " + document.getElementById('doc-date').value;
+            document.getElementById('prev-client-name').textContent = document.getElementById('client-name').value || "Valued Client";
+            document.getElementById('prev-client-phone').textContent = document.getElementById('client-phone').value || "";
+            document.getElementById('prev-project-title').textContent = document.getElementById('project-title').value || "Media Production Project";
+            document.getElementById('prev-notes').textContent = document.getElementById('doc-notes').value;
+
+            const tbody = document.getElementById('prev-items-body');
+            tbody.innerHTML = '';
+            items.forEach((item, idx) => {
+                const p = item.price !== undefined ? item.price : (item.rate || 0);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-3 text-zinc-500">${idx + 1}</td>
+                    <td class="py-3 font-medium text-zinc-900">${item.desc || 'Service Item'}</td>
+                    <td class="py-3 text-center">${item.qty}</td>
+                    <td class="py-3 text-right font-semibold text-zinc-900">${p.toLocaleString()}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const t = calculateTotals();
+            document.getElementById('prev-subtotal').textContent = formatLKR(t.subtotal);
+            document.getElementById('prev-discount').textContent = "- " + formatLKR(t.discount);
+            document.getElementById('prev-total').textContent = formatLKR(t.total);
+            document.getElementById('prev-advance').textContent = formatLKR(t.advance);
+            document.getElementById('prev-balance').textContent = formatLKR(t.balance);
+        }
+
+        // ==========================================
+        // 3. SYNC FROM GOOGLE SHEET (Loads all past records from Sheet)
+        // ==========================================
+        function parseServicesStringToItems(servicesStr, fallbackTotal) {
+            if (!servicesStr) return [{ desc: "Media Production Services", qty: 1, price: fallbackTotal || 0 }];
+            const parts = servicesStr.split("|").map(s => s.trim()).filter(Boolean);
+            const parsed = parts.map(part => {
+                // Format: "Service Name (x1) - Rs.25000"
+                const match = part.match(/^(.*?)\s*\(x(\d+)\)\s*-\s*Rs\.?\s*([\d,.]+)/i);
+                if (match) {
+                    return {
+                        desc: match[1].trim(),
+                        qty: parseInt(match[2], 10) || 1,
+                        price: parseFloat(match[3].replace(/,/g, '')) || 0
+                    };
+                }
+                return { desc: part, qty: 1, price: 0 };
+            });
+            return parsed.length > 0 ? parsed : [{ desc: servicesStr, qty: 1, price: fallbackTotal || 0 }];
+        }
+
+        async function syncFromGoogleSheet() {
+            if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_")) return;
+            const syncBtn = document.getElementById('btn-sync-sheet');
+            if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span class="hidden sm:inline">Syncing...</span>`;
+
+            try {
+                const res = await fetch(GOOGLE_SHEET_WEB_APP_URL);
+                const data = await res.json();
+                if (data.status === "success" && Array.isArray(data.records)) {
+                    const localRecords = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+                    
+                    // Merge Google Sheet records with local rawItems if available
+                    const merged = data.records.map(sheetRec => {
+                        const localMatch = localRecords.find(l => l.docNo === sheetRec.docNo);
+                        return {
+                            ...sheetRec,
+                            rawItems: (localMatch && localMatch.rawItems) 
+                                ? localMatch.rawItems 
+                                : parseServicesStringToItems(sheetRec.services, sheetRec.subtotal),
+                            notes: (localMatch && localMatch.notes) 
+                                ? localMatch.notes 
+                                : "50% advance required to confirm booking. Final 4K video files will be delivered via Google Drive upon full payment."
+                        };
+                    });
+
+                    localStorage.setItem('coa_billing_records', JSON.stringify(merged));
+                    renderRecordsTable();
+
+                    // Auto-update next Doc Number if client name is empty
+                    if (!document.getElementById('client-name').value) {
+                        document.getElementById('doc-number').value = `COA-2026-${String(merged.length + 1).padStart(3, '0')}`;
+                        updatePreview();
+                    }
+                }
+            } catch (err) {
+                console.warn("Could not fetch from Google Sheet (make sure doGet is deployed):", err);
+            } finally {
+                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Sync Sheet</span>`;
+            }
+        }
+
+        // ==========================================
+        // 4. SAVE TO GOOGLE SHEET & RE-DOWNLOAD PDF
+        // ==========================================
+        async function saveRecord(triggerPrint = false) {
+            const btnSave = document.getElementById('btn-save-record');
+            const originalText = btnSave.innerHTML;
+            btnSave.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+            btnSave.disabled = true;
+
+            const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+            const t = calculateTotals();
+            const docNo = document.getElementById('doc-number').value;
+
+            const newRecord = {
+                id: Date.now(),
+                date: document.getElementById('doc-date').value,
+                docNo: docNo,
+                type: currentDocType,
+                clientName: document.getElementById('client-name').value || "Unnamed Client",
+                clientPhone: document.getElementById('client-phone').value || "-",
+                projectTitle: document.getElementById('project-title').value || "Project",
+                services: items.map(i => `${i.desc} (x${i.qty}) - Rs.${i.price ?? i.rate ?? 0}`).join(" | "),
+                rawItems: JSON.parse(JSON.stringify(items)),
+                notes: document.getElementById('doc-notes').value,
+                subtotal: t.subtotal,
+                discount: t.discount,
+                total: t.total,
+                paid: t.advance,
+                balance: t.balance
+            };
+
+            const existingIndex = records.findIndex(r => r.docNo === docNo);
+            if (existingIndex > -1) {
+                records[existingIndex] = newRecord;
+            } else {
+                records.unshift(newRecord);
+            }
+            localStorage.setItem('coa_billing_records', JSON.stringify(records));
+            renderRecordsTable();
+
+            if (GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_")) {
+                try {
+                    await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newRecord)
+                    });
+                    if (!triggerPrint) {
+                        alert("✅ Saved to your Google Sheet & Local Log!");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("⚠️ Saved locally, but could not reach Google Sheet. Check internet or URL.");
+                }
+            }
+
+            btnSave.innerHTML = originalText;
+            btnSave.disabled = false;
+
+            if (triggerPrint) {
+                setTimeout(() => window.print(), 300);
+            }
+        }
+
+        function loadRecordToForm(idx, autoDownloadPdf = false) {
+            const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+            const r = records[idx];
+            if (!r) return;
+
+            document.getElementById('doc-number').value = r.docNo;
+            document.getElementById('doc-date').value = r.date;
+            document.getElementById('client-name').value = r.clientName;
+            document.getElementById('client-phone').value = r.clientPhone === '-' ? '' : r.clientPhone;
+            document.getElementById('project-title').value = r.projectTitle;
+            document.getElementById('doc-discount').value = r.discount || 0;
+            if (r.notes) document.getElementById('doc-notes').value = r.notes;
+            if (r.rawItems && r.rawItems.length > 0) {
+                items = JSON.parse(JSON.stringify(r.rawItems));
+            } else {
+                items = parseServicesStringToItems(r.services, r.subtotal);
+            }
+
+            setDocType(r.type);
+            document.getElementById('doc-advance').value = r.paid || 0;
+
+            renderItemInputs();
+            updatePreview();
+
+            if (autoDownloadPdf) {
+                setTimeout(() => {
+                    window.print();
+                }, 250);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function renderRecordsTable() {
+            const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+            const tbody = document.getElementById('records-table-body');
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-zinc-500">No records found yet. Click "Sync Sheet" if you have records in Google Sheets.</td></tr>`;
+                return;
+            }
+
+            records.forEach((r, idx) => {
+                const badgeClass = r.type === 'QUOTATION' 
+                    ? 'bg-amber-500/15 text-amber-400' 
+                    : 'bg-emerald-500/15 text-emerald-400';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-3 px-3">${r.date}</td>
+                    <td class="py-3 px-3 font-mono font-semibold text-white">${r.docNo}</td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${r.type}</span></td>
+                    <td class="py-3 px-3 font-medium text-white">${r.clientName}</td>
+                    <td class="py-3 px-3">${r.projectTitle}</td>
+                    <td class="py-3 px-3 text-right font-semibold">Rs. ${Number(r.total).toLocaleString()}</td>
+                    <td class="py-3 px-3 text-right text-emerald-400">Rs. ${Number(r.paid).toLocaleString()}</td>
+                    <td class="py-3 px-3 text-right text-amber-400">Rs. ${Number(r.balance).toLocaleString()}</td>
+                    <td class="py-3 px-3 text-center flex items-center justify-center gap-2">
+                        <button onclick="loadRecordToForm(${idx}, true)" class="px-2.5 py-1 rounded bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-500 text-emerald-300 hover:text-zinc-950 text-[10px] font-bold transition-colors flex items-center gap-1" title="Re-Download PDF">
+                            <i class="fa-solid fa-file-pdf"></i> PDF
+                        </button>
+                        <button onclick="loadRecordToForm(${idx}, false)" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-amber-500 text-zinc-200 hover:text-zinc-950 text-[10px] font-semibold transition-colors" title="Edit or Convert to Paid">
+                            Edit
+                        </button>
+                        <button onclick="deleteRecord(${idx})" class="text-zinc-500 hover:text-red-400 px-1" title="Delete from local view">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteRecord(idx) {
+            if (confirm("Delete this record from local list?")) {
+                const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+                records.splice(idx, 1);
+                localStorage.setItem('coa_billing_records', JSON.stringify(records));
+                renderRecordsTable();
+            }
+        }
+
+        function exportRecordsToExcel() {
+            const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
+            if (records.length === 0) {
+                alert("No records to export yet!");
+                return;
+            }
+            const headers = ["Date", "Document No", "Type", "Client Name", "Client Phone", "Project Title", "Services & Prices", "Subtotal (LKR)", "Discount (LKR)", "Total Amount (LKR)", "Paid Amount (LKR)", "Balance Due (LKR)"];
+            const csvRows = [headers.join(",")];
+            records.forEach(r => {
+                const row = [
+                    `"${r.date}"`, `"${r.docNo}"`, `"${r.type}"`,
+                    `"${r.clientName.replace(/"/g, '""')}"`, `"${r.clientPhone}"`,
+                    `"${r.projectTitle.replace(/"/g, '""')}"`, `"${r.services.replace(/"/g, '""')}"`,
+                    r.subtotal, r.discount, r.total, r.paid, r.balance
+                ];
+                csvRows.push(row.join(","));
+            });
+            const csvString = "\uFEFF" + csvRows.join("\n");
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `Creative_on_Air_Accounts_${today}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        renderItemInputs();
+        updatePreview();
+        renderRecordsTable();
+        if (sessionStorage.getItem('coa_admin_unlocked') === 'true') {
+            syncFromGoogleSheet();
+        }
+    </script>
+</body>
+</html>
