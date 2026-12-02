@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creative on Air — Billing & Quotation Studio (Private)</title>
+    <title>Creative on Air — Admin Studio (Billing & Website CMS)</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -23,6 +23,8 @@
         @media print {
             body { background: #ffffff !important; color: #111827 !important; }
             .no-print { display: none !important; }
+            #tab-billing { display: block !important; }
+            #tab-cms, #tab-home-settings { display: none !important; }
             #invoice-preview-wrapper {
                 position: static !important;
                 width: 100% !important;
@@ -50,7 +52,7 @@
                 <span class="brand-logo-fallback font-display font-extrabold text-2xl text-zinc-950">YG</span>
             </div>
             <h1 class="font-display font-bold text-xl text-white">Creative on Air Admin</h1>
-            <p class="text-xs text-zinc-400 mt-1 mb-6">Quotation & Invoice Generator • Google Sheets Sync</p>
+            <p class="text-xs text-zinc-400 mt-1 mb-6">Billing & Website Content Studio</p>
             
             <form onsubmit="unlockAdmin(event)" class="space-y-4">
                 <input type="password" id="admin-pass-input" placeholder="Enter Admin Password" required
@@ -64,12 +66,12 @@
         </div>
     </div>
 
-    <!-- MAIN BILLING & QUOTATION STUDIO -->
+    <!-- MAIN ADMIN STUDIO -->
     <div id="admin-app" class="hidden">
         
-        <!-- Top Bar -->
+        <!-- Top Navigation & Mode Switcher -->
         <header class="no-print sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
-            <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
                         <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Logo" referrerpolicy="no-referrer">
@@ -77,23 +79,33 @@
                     </div>
                     <div>
                         <span class="font-display font-bold text-sm text-white block leading-none">Creative on Air</span>
-                        <span id="sheet-status-badge" class="text-[10px] text-emerald-400 uppercase tracking-wider flex items-center gap-1 mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Sheet Connected
+                        <span class="text-[10px] text-emerald-400 uppercase tracking-wider flex items-center gap-1 mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud Connected
                         </span>
                     </div>
                 </div>
-                <div class="flex items-center gap-2.5">
-                    <button onclick="syncFromGoogleSheet()" id="btn-sync-sheet" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-amber-400 flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate"></i>
-                        <span class="hidden sm:inline">Sync Sheet</span>
+
+                <!-- Main Studio Tabs -->
+                <div class="flex flex-wrap items-center bg-zinc-900 p-1 rounded-xl border border-zinc-800 gap-1">
+                    <button id="nav-tab-billing" onclick="switchMainTab('billing')" class="px-3.5 py-2 rounded-lg bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Billing</span>
                     </button>
-                    <button onclick="resetNewForm()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300">
-                        + New Doc
+                    <button id="nav-tab-cms" onclick="switchMainTab('cms')" class="px-3.5 py-2 rounded-lg text-zinc-400 hover:text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-photo-film"></i>
+                        <span>Videos & Albums</span>
                     </button>
-                    <button onclick="exportRecordsToExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 transition-all">
-                        <i class="fa-solid fa-file-excel"></i>
-                        <span class="hidden sm:inline">Backup Excel (.CSV)</span>
+                    <button id="nav-tab-home" onclick="switchMainTab('home')" class="px-3.5 py-2 rounded-lg text-zinc-400 hover:text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Site & Visibility Settings</span>
                     </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="index.html?preview=admin" target="_blank" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye text-amber-400"></i>
+                        <span class="hidden sm:inline">Preview Site</span>
+                    </a>
                     <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-400 hover:text-white" title="Lock">
                         <i class="fa-solid fa-lock"></i>
                     </button>
@@ -101,242 +113,598 @@
             </div>
         </header>
 
-        <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            <!-- LEFT SIDE: DATA ENTRY FORM -->
-            <div class="no-print lg:col-span-5 space-y-6">
+        <!-- ===================================================================== -->
+        <!-- TAB 1: BILLING & QUOTATIONS                                           -->
+        <!-- ===================================================================== -->
+        <div id="tab-billing">
+            <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
-                <!-- Document Type Selector -->
-                <div class="glass-card rounded-2xl p-5">
-                    <label class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-3">1. Select Document Type</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button type="button" id="btn-type-quote" onclick="setDocType('QUOTATION')" 
-                            class="py-3 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-solid fa-file-lines"></i> Quotation (Estimate)
-                        </button>
-                        <button type="button" id="btn-type-paid" onclick="setDocType('FINAL INVOICE')" 
-                            class="py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-solid fa-circle-check"></i> Final Bill (PAID)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Client & Project Details -->
-                <div class="glass-card rounded-2xl p-5 space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Client & Project Info</h2>
+                <!-- LEFT SIDE: DATA ENTRY FORM -->
+                <div class="no-print lg:col-span-5 space-y-6">
                     
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Doc / Invoice No.</label>
-                            <input type="text" id="doc-number" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                        </div>
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Date</label>
-                            <input type="date" id="doc-date" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="text-[11px] text-zinc-400 block mb-1">Client Name / Company</label>
-                        <input type="text" id="client-name" placeholder="e.g. Minchi Hotel / Keshala Priyankara" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Client Phone / WhatsApp</label>
-                            <input type="text" id="client-phone" placeholder="077 123 4567" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                        </div>
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Project / Event Title</label>
-                            <input type="text" id="project-title" placeholder="e.g. Wedding Highlight & Reels" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Services / Items List -->
-                <div class="glass-card rounded-2xl p-5 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Services & Prices (LKR)</h2>
-                        <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-zinc-950 text-xs font-semibold transition-all">
-                            + Add Item
+                    <div class="flex items-center justify-between gap-2">
+                        <button onclick="resetNewForm()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300">
+                            + New Quotation / Bill
+                        </button>
+                        <button onclick="exportRecordsToExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600 text-emerald-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-file-excel"></i> Export Excel (.CSV)
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-2 px-2 text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
-                        <span class="col-span-6">Service Description</span>
-                        <span class="col-span-2 text-center">Qty</span>
-                        <span class="col-span-3 text-right">Price (LKR)</span>
-                        <span class="col-span-1"></span>
-                    </div>
-
-                    <div id="items-container" class="space-y-2.5"></div>
-
-                    <div class="pt-3 border-t border-zinc-800 grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Discount (LKR)</label>
-                            <input type="number" id="doc-discount" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                        </div>
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Advance / Paid Amount (LKR)</label>
-                            <input type="number" id="doc-advance" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    <div class="glass-card rounded-2xl p-5">
+                        <label class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-3">1. Select Document Type</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="btn-type-quote" onclick="setDocType('QUOTATION')" 
+                                class="py-3 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-file-lines"></i> Quotation (Estimate)
+                            </button>
+                            <button type="button" id="btn-type-paid" onclick="setDocType('FINAL INVOICE')" 
+                                class="py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-circle-check"></i> Final Bill (PAID)
+                            </button>
                         </div>
                     </div>
 
-                    <div>
-                        <label class="text-[11px] text-zinc-400 block mb-1">Notes / Payment Terms</label>
-                        <textarea id="doc-notes" rows="2" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">50% advance required to confirm booking. Final 4K video files will be delivered via Google Drive upon full payment.</textarea>
-                    </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="grid grid-cols-2 gap-3">
-                    <button type="button" id="btn-save-record" onclick="saveRecord(false)" class="py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all">
-                        <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save to Google Sheet
-                    </button>
-                    <button type="button" id="btn-save-pdf" onclick="saveRecord(true)" class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
-                        <i class="fa-solid fa-file-pdf"></i> Save & Download PDF
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- RIGHT SIDE: LIVE A4 DOCUMENT PREVIEW -->
-            <div id="invoice-preview-wrapper" class="lg:col-span-7">
-                <div id="invoice-paper" class="bg-white text-zinc-900 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-                    
-                    <div id="paid-stamp" class="hidden absolute top-36 right-10 border-4 border-emerald-600 text-emerald-600 font-display font-extrabold text-2xl px-5 py-1.5 rounded-xl uppercase tracking-widest opacity-80 transform -rotate-12 pointer-events-none">
-                        PAID IN FULL
-                    </div>
-
-                    <!-- Header: White Background with Black Curved Border Only -->
-                    <div class="flex justify-between items-start border-b-2 border-zinc-200 pb-6">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
-                                <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Creative on Air Logo" referrerpolicy="no-referrer">
-                                <span class="brand-logo-fallback font-display font-extrabold text-xl text-zinc-950">YG</span>
+                    <div class="glass-card rounded-2xl p-5 space-y-4">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Client & Project Info</h2>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Doc / Invoice No.</label>
+                                <input type="text" id="doc-number" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                             <div>
-                                <h2 class="font-display font-extrabold text-xl text-zinc-950 tracking-tight">CREATIVE ON AIR</h2>
-                                <p class="text-xs font-semibold text-amber-600">L.K. Yasmith Geesara — Video Production & Photography</p>
-                                <p class="text-[11px] text-zinc-500 mt-0.5">Akuressa, Sri Lanka • +94 77 798 1690 • geesara209903@gmail.com</p>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Date</label>
+                                <input type="date" id="doc-date" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                         </div>
-                        <div class="text-right">
-                            <span id="prev-doc-badge" class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs uppercase tracking-wider">
-                                QUOTATION
-                            </span>
-                            <p class="text-xs font-bold text-zinc-800 mt-2" id="prev-doc-number">#COA-2026-001</p>
-                            <p class="text-[11px] text-zinc-500" id="prev-doc-date">Date: 2026-12-02</p>
-                        </div>
-                    </div>
 
-                    <!-- Client Info -->
-                    <div class="grid grid-cols-2 gap-6 py-6 border-b border-zinc-200 text-xs">
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Prepared For:</span>
-                            <p class="font-bold text-sm text-zinc-900" id="prev-client-name">Client Name</p>
-                            <p class="text-zinc-600 mt-0.5" id="prev-client-phone">Phone / WhatsApp</p>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Client Name / Company</label>
+                            <input type="text" id="client-name" placeholder="e.g. Minchi Hotel / Keshala Priyankara" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-                        <div class="text-right">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Project / Event:</span>
-                            <p class="font-bold text-sm text-zinc-900" id="prev-project-title">Video Production Project</p>
-                            <p class="text-zinc-600 mt-0.5" id="prev-status-text">Status: Estimate / Pending Approval</p>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Client Phone / WhatsApp</label>
+                                <input type="text" id="client-phone" placeholder="077 123 4567" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Project / Event Title</label>
+                                <input type="text" id="project-title" placeholder="e.g. Wedding Highlight & Reels" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Items Table -->
-                    <div class="py-6">
-                        <table class="w-full text-left border-collapse">
+                    <div class="glass-card rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Services & Prices (LKR)</h2>
+                            <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-zinc-950 text-xs font-semibold transition-all">
+                                + Add Item
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-2 px-2 text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                            <span class="col-span-6">Service Description</span>
+                            <span class="col-span-2 text-center">Qty</span>
+                            <span class="col-span-3 text-right">Price (LKR)</span>
+                            <span class="col-span-1"></span>
+                        </div>
+
+                        <div id="items-container" class="space-y-2.5"></div>
+
+                        <div class="pt-3 border-t border-zinc-800 grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Discount (LKR)</label>
+                                <input type="number" id="doc-discount" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Advance / Paid Amount (LKR)</label>
+                                <input type="number" id="doc-advance" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Notes / Payment Terms</label>
+                            <textarea id="doc-notes" rows="2" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">50% advance required to confirm booking. Final 4K video files will be delivered via Google Drive upon full payment.</textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-save-record" onclick="saveRecord(false)" class="py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save to Google Sheet
+                        </button>
+                        <button type="button" id="btn-save-pdf" onclick="saveRecord(true)" class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
+                            <i class="fa-solid fa-file-pdf"></i> Save & Download PDF
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE: LIVE A4 DOCUMENT PREVIEW -->
+                <div id="invoice-preview-wrapper" class="lg:col-span-7">
+                    <div id="invoice-paper" class="bg-white text-zinc-900 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                        
+                        <div id="paid-stamp" class="hidden absolute top-36 right-10 border-4 border-emerald-600 text-emerald-600 font-display font-extrabold text-2xl px-5 py-1.5 rounded-xl uppercase tracking-widest opacity-80 transform -rotate-12 pointer-events-none">
+                            PAID IN FULL
+                        </div>
+
+                        <div class="flex justify-between items-start border-b-2 border-zinc-200 pb-6">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
+                                    <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Creative on Air Logo" referrerpolicy="no-referrer">
+                                    <span class="brand-logo-fallback font-display font-extrabold text-xl text-zinc-950">YG</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-extrabold text-xl text-zinc-950 tracking-tight">CREATIVE ON AIR</h2>
+                                    <p class="text-xs font-semibold text-amber-600">L.K. Yasmith Geesara — Video Production & Photography</p>
+                                    <p class="text-[11px] text-zinc-500 mt-0.5">Akuressa, Sri Lanka • +94 77 798 1690 • geesara209903@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span id="prev-doc-badge" class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs uppercase tracking-wider">
+                                    QUOTATION
+                                </span>
+                                <p class="text-xs font-bold text-zinc-800 mt-2" id="prev-doc-number">#COA-2026-001</p>
+                                <p class="text-[11px] text-zinc-500" id="prev-doc-date">Date: 2026-12-02</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6 py-6 border-b border-zinc-200 text-xs">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Prepared For:</span>
+                                <p class="font-bold text-sm text-zinc-900" id="prev-client-name">Client Name</p>
+                                <p class="text-zinc-600 mt-0.5" id="prev-client-phone">Phone / WhatsApp</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Project / Event:</span>
+                                <p class="font-bold text-sm text-zinc-900" id="prev-project-title">Video Production Project</p>
+                                <p class="text-zinc-600 mt-0.5" id="prev-status-text">Status: Estimate / Pending Approval</p>
+                            </div>
+                        </div>
+
+                        <div class="py-6">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b-2 border-zinc-900 text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                                        <th class="py-2.5 w-10">#</th>
+                                        <th class="py-2.5">Service Description</th>
+                                        <th class="py-2.5 text-center w-20">Qty</th>
+                                        <th class="py-2.5 text-right w-36">Price (LKR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prev-items-body" class="divide-y divide-zinc-200 text-xs text-zinc-800">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-end pt-2 pb-6 border-b border-zinc-200">
+                            <div class="w-64 space-y-2 text-xs">
+                                <div class="flex justify-between text-zinc-600">
+                                    <span>Subtotal:</span>
+                                    <span class="font-semibold" id="prev-subtotal">Rs. 0.00</span>
+                                </div>
+                                <div class="flex justify-between text-zinc-600">
+                                    <span>Discount:</span>
+                                    <span class="font-semibold text-red-600" id="prev-discount">- Rs. 0.00</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-sm text-zinc-950 pt-2 border-t border-zinc-300">
+                                    <span>Total Amount:</span>
+                                    <span id="prev-total">Rs. 0.00</span>
+                                </div>
+                                <div class="flex justify-between text-emerald-700 font-semibold">
+                                    <span>Amount Paid:</span>
+                                    <span id="prev-advance">Rs. 0.00</span>
+                                </div>
+                                <div class="flex justify-between font-extrabold text-sm bg-zinc-100 p-2.5 rounded-lg text-zinc-950">
+                                    <span>Balance Due:</span>
+                                    <span id="prev-balance">Rs. 0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-[11px] text-zinc-500">
+                            <div class="max-w-md">
+                                <strong class="text-zinc-700 block mb-1">Terms & Notes:</strong>
+                                <p id="prev-notes" class="leading-relaxed"></p>
+                            </div>
+                            <div class="text-center shrink-0">
+                                <div class="w-36 border-b border-zinc-400 mb-1.5 pt-6"></div>
+                                <p class="font-bold text-zinc-800">L.K. Yasmith Geesara</p>
+                                <p class="text-[10px]">Founder — Creative on Air</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+            <!-- SAVED BILLING RECORDS TABLE -->
+            <section class="no-print max-w-7xl mx-auto px-4 pb-16">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Saved Quotations & Invoices Log</h3>
+                            <p class="text-xs text-zinc-400">Synced with Google Sheet • Click <strong class="text-emerald-400">PDF</strong> to re-download any document, or <strong class="text-amber-400">Edit</strong> to convert a Quotation into a Final Paid Bill.</p>
+                        </div>
+                        <button onclick="syncBillingFromGoogleSheet()" id="btn-sync-billing" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-1.5 self-start sm:self-auto">
+                            <i class="fa-solid fa-rotate"></i> Refresh from Google Sheet
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="border-b-2 border-zinc-900 text-[11px] font-bold uppercase tracking-wider text-zinc-700">
-                                    <th class="py-2.5 w-10">#</th>
-                                    <th class="py-2.5">Service Description</th>
-                                    <th class="py-2.5 text-center w-20">Qty</th>
-                                    <th class="py-2.5 text-right w-36">Price (LKR)</th>
+                                <tr class="border-b border-zinc-800 text-zinc-400 uppercase text-[10px]">
+                                    <th class="py-3 px-3">Date</th>
+                                    <th class="py-3 px-3">Doc No</th>
+                                    <th class="py-3 px-3">Type</th>
+                                    <th class="py-3 px-3">Client</th>
+                                    <th class="py-3 px-3">Project</th>
+                                    <th class="py-3 px-3 text-right">Total (LKR)</th>
+                                    <th class="py-3 px-3 text-right">Paid (LKR)</th>
+                                    <th class="py-3 px-3 text-right">Balance</th>
+                                    <th class="py-3 px-3 text-center">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="prev-items-body" class="divide-y divide-zinc-200 text-xs text-zinc-800">
+                            <tbody id="records-table-body" class="divide-y divide-zinc-800/70 text-zinc-300">
                             </tbody>
                         </table>
                     </div>
-
-                    <!-- Totals -->
-                    <div class="flex justify-end pt-2 pb-6 border-b border-zinc-200">
-                        <div class="w-64 space-y-2 text-xs">
-                            <div class="flex justify-between text-zinc-600">
-                                <span>Subtotal:</span>
-                                <span class="font-semibold" id="prev-subtotal">Rs. 0.00</span>
-                            </div>
-                            <div class="flex justify-between text-zinc-600">
-                                <span>Discount:</span>
-                                <span class="font-semibold text-red-600" id="prev-discount">- Rs. 0.00</span>
-                            </div>
-                            <div class="flex justify-between font-bold text-sm text-zinc-950 pt-2 border-t border-zinc-300">
-                                <span>Total Amount:</span>
-                                <span id="prev-total">Rs. 0.00</span>
-                            </div>
-                            <div class="flex justify-between text-emerald-700 font-semibold">
-                                <span>Amount Paid:</span>
-                                <span id="prev-advance">Rs. 0.00</span>
-                            </div>
-                            <div class="flex justify-between font-extrabold text-sm bg-zinc-100 p-2.5 rounded-lg text-zinc-950">
-                                <span>Balance Due:</span>
-                                <span id="prev-balance">Rs. 0.00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Footer Notes & Signature -->
-                    <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-[11px] text-zinc-500">
-                        <div class="max-w-md">
-                            <strong class="text-zinc-700 block mb-1">Terms & Notes:</strong>
-                            <p id="prev-notes" class="leading-relaxed"></p>
-                        </div>
-                        <div class="text-center shrink-0">
-                            <div class="w-36 border-b border-zinc-400 mb-1.5 pt-6"></div>
-                            <p class="font-bold text-zinc-800">L.K. Yasmith Geesara</p>
-                            <p class="text-[10px]">Founder — Creative on Air</p>
-                        </div>
-                    </div>
-
                 </div>
-            </div>
-        </main>
+            </section>
+        </div>
 
-        <!-- SAVED RECORDS TABLE -->
-        <section class="no-print max-w-7xl mx-auto px-4 pb-16">
-            <div class="glass-card rounded-2xl p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <!-- ===================================================================== -->
+        <!-- TAB 2: MANAGE WEBSITE (VIDEOS & PHOTO ALBUMS CMS)                     -->
+        <!-- ===================================================================== -->
+        <div id="tab-cms" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-10">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Website Content Studio</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Manage Videos & Photo Albums</h1>
+                    <p class="text-xs text-zinc-400 mt-1">Tick <strong class="text-amber-400">"Feature on Home Page"</strong> (or click the <i class="fa-solid fa-house text-amber-400"></i> icon) to choose which items appear on your main Home Page.</p>
+                </div>
+                <button onclick="loadPortfolioCMSData()" id="btn-sync-cms" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-2 self-start sm:self-auto">
+                    <i class="fa-solid fa-rotate"></i> Refresh Website Data
+                </button>
+            </div>
+
+            <!-- TWO FORMS SIDE BY SIDE: ADD/EDIT VIDEO & ADD/EDIT PHOTO ALBUM -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- 1. ADD / EDIT VIDEO FORM -->
+                <div id="video-form-card" class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div>
+                                <h2 id="vid-form-heading" class="font-display font-bold text-lg text-white">Add New Video / Reel / BTS</h2>
+                                <p class="text-[11px] text-zinc-400">Paste any YouTube or YouTube Shorts link</p>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-cancel-vid-edit" onclick="cancelEditVideo()" class="hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form onsubmit="submitVideoForm(event)" class="space-y-4">
+                        <input type="hidden" id="cms-vid-edit-id" value="">
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Dedicated Page</label>
+                                <select id="cms-vid-section" onchange="updateVideoCategories()" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                    <option value="edits">Video Edits Page</option>
+                                    <option value="reels">Vertical Reels Page (9:16)</option>
+                                    <option value="bts">Behind The Scenes Page</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Category</label>
+                                <select id="cms-vid-category" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                    <option value="commercial|Commercial & Ads">Commercial & Ads</option>
+                                    <option value="wedding|Weddings & Events">Weddings & Events</option>
+                                    <option value="motion|Motion & Design">Motion & Design</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Video Title *</label>
+                            <input type="text" id="cms-vid-title" required placeholder="e.g. Weligama Hotel Commercial Reel" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">YouTube / Shorts Link *</label>
+                            <input type="url" id="cms-vid-url" required placeholder="https://youtu.be/... or https://youtube.com/shorts/..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Duration / Tag</label>
+                                <input type="text" id="cms-vid-duration" placeholder="e.g. 1:30 • 4K" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Software / Gear</label>
+                                <input type="text" id="cms-vid-tools" placeholder="Premiere Pro, Sony ZV-E10" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Short Description</label>
+                            <textarea id="cms-vid-desc" rows="2" placeholder="Describe the shoot, lighting, or editing style..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
+                        </div>
+
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 cursor-pointer select-none">
+                            <input type="checkbox" id="cms-vid-onhome" class="w-4 h-4 accent-amber-500 rounded">
+                            <span class="text-xs font-semibold text-zinc-200">Feature on Home Page (<code class="text-amber-400">index.html</code>)</span>
+                        </label>
+
+                        <button type="submit" id="btn-publish-video" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Video to Website
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. ADD / EDIT PHOTO ALBUM FORM -->
+                <div id="album-form-card" class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-regular fa-images"></i>
+                            </div>
+                            <div>
+                                <h2 id="alb-form-heading" class="font-display font-bold text-lg text-white">Add New Photo Album</h2>
+                                <p class="text-[11px] text-zinc-400">Copy links from Google Drive & paste all at once</p>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-cancel-alb-edit" onclick="cancelEditAlbum()" class="hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form onsubmit="submitAlbumForm(event)" class="space-y-4">
+                        <input type="hidden" id="cms-alb-edit-id" value="">
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Album Title *</label>
+                            <input type="text" id="cms-alb-title" required placeholder="e.g. Mirissa Sunset — Street & Portrait" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Album Category</label>
+                                <select id="cms-alb-category" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                    <option value="street|Street & Architecture">Street & Architecture</option>
+                                    <option value="events|Events & Portraits">Events & Portraits</option>
+                                    <option value="night|Night & Moody">Night & Moody</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-zinc-400 block mb-1">Location & Lens</label>
+                                <input type="text" id="cms-alb-location" placeholder="e.g. Galle Fort • Sigma 18-50mm" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Album Description</label>
+                            <input type="text" id="cms-alb-desc" placeholder="Brief story behind this photo collection..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Google Drive Photo Links * <span class="text-amber-400">(Comma or new line separated)</span></label>
+                            <textarea id="cms-alb-links" rows="3" required placeholder="https://drive.google.com/file/d/..., https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white font-mono"></textarea>
+                        </div>
+
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 cursor-pointer select-none">
+                            <input type="checkbox" id="cms-alb-onhome" checked class="w-4 h-4 accent-emerald-500 rounded">
+                            <span class="text-xs font-semibold text-zinc-200">Show on Home Page (<code class="text-emerald-400">index.html</code>)</span>
+                        </label>
+
+                        <button type="submit" id="btn-publish-album" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20">
+                            <i class="fa-solid fa-folder-plus"></i> Publish Photo Album to Website
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- CATEGORIZED VIDEOS & PHOTO ALBUMS MANAGER -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
+                
+                <!-- 1. VIDEOS ORGANIZED BY SECTION & CATEGORY -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base text-white">
+                            <i class="fa-solid fa-film text-amber-400 mr-2"></i> Published Videos
+                        </h3>
+                        <span id="cms-vid-count" class="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 border-b border-zinc-800 pb-3">
+                        <button onclick="setCMSVideoFilter('all', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-bold text-[11px]">All</button>
+                        <button onclick="setCMSVideoFilter('home', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-amber-400 hover:text-white text-[11px]"><i class="fa-solid fa-house mr-1"></i>Home Featured</button>
+                        <button onclick="setCMSVideoFilter('edits', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Video Edits</button>
+                        <button onclick="setCMSVideoFilter('reels', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Reels</button>
+                        <button onclick="setCMSVideoFilter('bts', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">BTS</button>
+                    </div>
+
+                    <div id="cms-videos-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+                        <p class="text-xs text-zinc-500 text-center py-6">Loading videos from Google Sheet...</p>
+                    </div>
+                </div>
+
+                <!-- 2. PHOTO ALBUMS ORGANIZED BY CATEGORY -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base text-white">
+                            <i class="fa-regular fa-images text-emerald-400 mr-2"></i> Published Photo Albums
+                        </h3>
+                        <span id="cms-alb-count" class="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 border-b border-zinc-800 pb-3">
+                        <button onclick="setCMSAlbumFilter('all', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-[11px]">All</button>
+                        <button onclick="setCMSAlbumFilter('home', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-emerald-400 hover:text-white text-[11px]"><i class="fa-solid fa-house mr-1"></i>Home Featured</button>
+                        <button onclick="setCMSAlbumFilter('street', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Street & Arch</button>
+                        <button onclick="setCMSAlbumFilter('events', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Events</button>
+                        <button onclick="setCMSAlbumFilter('night', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Night</button>
+                    </div>
+
+                    <div id="cms-albums-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+                        <p class="text-xs text-zinc-500 text-center py-6">Loading albums from Google Sheet...</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: SITE & VISIBILITY SETTINGS (HIDE/PUBLIC PAGES + HOME SETTINGS) -->
+        <!-- ===================================================================== -->
+        <div id="tab-home-settings" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-8">
+            <div class="border-b border-zinc-800 pb-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">No-Code Site Control</span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Page Visibility & Home Page Settings</h1>
+                <p class="text-xs text-zinc-400 mt-1">Control which pages are public or hidden while you update content, and edit Home Page details.</p>
+            </div>
+
+            <form onsubmit="saveHomeSettingsForm(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                
+                <!-- 1. SUB-PAGES VISIBILITY CONTROL (HIDE UNTIL READY) -->
+                <div class="space-y-4">
                     <div>
-                        <h3 class="font-display font-bold text-lg text-white">Saved Quotations & Invoices Log</h3>
-                        <p class="text-xs text-zinc-400">Synced with Google Sheet • Click <strong class="text-emerald-400">PDF</strong> to re-download any document, or <strong class="text-amber-400">Edit</strong> to convert a Quotation into a Final Paid Bill.</p>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1. Sub-Pages Visibility (Hide While Updating Content)</h3>
+                        <p class="text-[11px] text-zinc-400 mt-1">Uncheck any page to hide its tabs from visitors (shows "Updating Content" screen). Use <strong class="text-amber-400">Preview Page</strong> to inspect it yourself before making it Public.</p>
                     </div>
-                    <button onclick="syncFromGoogleSheet()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-1.5 self-start sm:self-auto">
-                        <i class="fa-solid fa-cloud-arrow-down"></i> Refresh from Google Sheet
-                    </button>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Video Edits Page -->
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Video Edits</span>
+                                    <span id="lbl-status-edits" class="text-[10px] font-semibold text-zinc-500">Hidden (Draft)</span>
+                                </div>
+                                <input type="checkbox" id="set-pub-edits" onchange="updateVisibilityLabels()" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                            </div>
+                            <a href="edits.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-eye"></i> Preview Page
+                            </a>
+                        </div>
+
+                        <!-- Reels Page -->
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Reels (9:16)</span>
+                                    <span id="lbl-status-reels" class="text-[10px] font-semibold text-zinc-500">Hidden (Draft)</span>
+                                </div>
+                                <input type="checkbox" id="set-pub-reels" onchange="updateVisibilityLabels()" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                            </div>
+                            <a href="reels.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-eye"></i> Preview Page
+                            </a>
+                        </div>
+
+                        <!-- BTS Page -->
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Behind The Scenes</span>
+                                    <span id="lbl-status-bts" class="text-[10px] font-semibold text-zinc-500">Hidden (Draft)</span>
+                                </div>
+                                <input type="checkbox" id="set-pub-bts" onchange="updateVisibilityLabels()" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                            </div>
+                            <a href="bts.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-eye"></i> Preview Page
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="border-b border-zinc-800 text-zinc-400 uppercase text-[10px]">
-                                <th class="py-3 px-3">Date</th>
-                                <th class="py-3 px-3">Doc No</th>
-                                <th class="py-3 px-3">Type</th>
-                                <th class="py-3 px-3">Client</th>
-                                <th class="py-3 px-3">Project</th>
-                                <th class="py-3 px-3 text-right">Total (LKR)</th>
-                                <th class="py-3 px-3 text-right">Paid (LKR)</th>
-                                <th class="py-3 px-3 text-right">Balance</th>
-                                <th class="py-3 px-3 text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="records-table-body" class="divide-y divide-zinc-800/70 text-zinc-300">
-                        </tbody>
-                    </table>
+                <!-- 2. Hero & Bio -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Hero Tagline & Bio</h3>
+                    <div>
+                        <label class="text-[11px] text-zinc-400 block mb-1">Subtitle / Roles</label>
+                        <input type="text" id="set-hero-roles" placeholder="Video Editor | Cinematographer | Photographer" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-zinc-400 block mb-1">Hero Bio Paragraph</label>
+                        <textarea id="set-hero-bio" rows="3" placeholder="Operating under Creative on Air — crafting cinematic wedding films..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
+                    </div>
                 </div>
-            </div>
-        </section>
+
+                <!-- 3. Stats Counter Numbers -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Animated Counter Numbers</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Years Experience (Number)</label>
+                            <input type="number" id="set-stat-years" placeholder="2" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Video Edits (Number)</label>
+                            <input type="number" id="set-stat-edits" placeholder="100" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Happy Clients (Number)</label>
+                            <input type="number" id="set-stat-clients" placeholder="50" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Portrait & CV Links -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Portrait Photo & CV Google Drive Links</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Hero Portrait Google Drive Link</label>
+                            <input type="url" id="set-portrait-url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">CV PDF Google Drive Link</label>
+                            <input type="url" id="set-cv-url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Promo Popup Settings -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">5. Special Offer Popup Poster</h3>
+                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                            <input type="checkbox" id="set-promo-enabled" checked class="w-4 h-4 accent-amber-500 rounded">
+                            <span>Enable Popup</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-zinc-400 block mb-1">Promo Poster Google Drive Image Link</label>
+                        <input type="url" id="set-promo-img" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Promo Title</label>
+                            <input type="text" id="set-promo-title" placeholder="Social Media Content Packages" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Promo Subtitle</label>
+                            <input type="text" id="set-promo-subtitle" placeholder="Starter & Pro Video Packages Available" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-save-home-settings" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-floppy-disk"></i> Save All Site & Visibility Settings
+                </button>
+            </form>
+        </div>
 
     </div>
 
@@ -345,16 +713,9 @@
         // 1. SETTINGS (LOGO, PASSWORD & GOOGLE SHEET)
         // ==========================================
         const ADMIN_PASSWORD = "coa2026";
-        
-        // ඔයාගේ 'cr logo.png' එකේ path එක හෝ Google Drive link එක:
         const LOGO_DRIVE_LINK = "cr logo.png";
-
-        // Google Apps Script Web App URL:
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
 
-        // ==========================================
-        // DIRECT LOGO LOADER
-        // ==========================================
         function setupBrandLogos(driveUrl) {
             if (!driveUrl) return;
             const match = driveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || driveUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -387,7 +748,8 @@
                 sessionStorage.setItem('coa_admin_unlocked', 'true');
                 document.getElementById('lock-screen').classList.add('hidden');
                 document.getElementById('admin-app').classList.remove('hidden');
-                syncFromGoogleSheet();
+                syncBillingFromGoogleSheet();
+                loadPortfolioCMSData();
             } else {
                 document.getElementById('pass-error').classList.remove('hidden');
             }
@@ -403,9 +765,31 @@
             document.getElementById('admin-app').classList.remove('hidden');
         }
 
-        // ==========================================
-        // 2. INITIALIZE FORM & ITEMS
-        // ==========================================
+        function switchMainTab(tabName) {
+            const tabs = {
+                billing: { el: document.getElementById('tab-billing'), btn: document.getElementById('nav-tab-billing') },
+                cms: { el: document.getElementById('tab-cms'), btn: document.getElementById('nav-tab-cms') },
+                home: { el: document.getElementById('tab-home-settings'), btn: document.getElementById('nav-tab-home') }
+            };
+
+            Object.keys(tabs).forEach(key => {
+                if (key === tabName) {
+                    tabs[key].el.classList.remove('hidden');
+                    tabs[key].btn.className = "px-3.5 py-2 rounded-lg bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-all";
+                } else {
+                    tabs[key].el.classList.add('hidden');
+                    tabs[key].btn.className = "px-3.5 py-2 rounded-lg text-zinc-400 hover:text-white font-bold text-xs flex items-center gap-1.5 transition-all";
+                }
+            });
+
+            if (tabName === 'cms' || tabName === 'home') {
+                loadPortfolioCMSData();
+            }
+        }
+
+        // =====================================================================
+        // PART A: BILLING & QUOTATION LOGIC
+        // =====================================================================
         let currentDocType = 'QUOTATION';
         let items = [
             { desc: "Full Event / Commercial Videography (Sony ZV-E10 4K)", qty: 1, price: 25000 },
@@ -547,14 +931,10 @@
             document.getElementById('prev-balance').textContent = formatLKR(t.balance);
         }
 
-        // ==========================================
-        // 3. SYNC FROM GOOGLE SHEET (Loads all past records from Sheet)
-        // ==========================================
         function parseServicesStringToItems(servicesStr, fallbackTotal) {
             if (!servicesStr) return [{ desc: "Media Production Services", qty: 1, price: fallbackTotal || 0 }];
             const parts = servicesStr.split("|").map(s => s.trim()).filter(Boolean);
             const parsed = parts.map(part => {
-                // Format: "Service Name (x1) - Rs.25000"
                 const match = part.match(/^(.*?)\s*\(x(\d+)\)\s*-\s*Rs\.?\s*([\d,.]+)/i);
                 if (match) {
                     return {
@@ -568,18 +948,16 @@
             return parsed.length > 0 ? parsed : [{ desc: servicesStr, qty: 1, price: fallbackTotal || 0 }];
         }
 
-        async function syncFromGoogleSheet() {
-            if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_")) return;
-            const syncBtn = document.getElementById('btn-sync-sheet');
-            if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span class="hidden sm:inline">Syncing...</span>`;
+        async function syncBillingFromGoogleSheet() {
+            if (!GOOGLE_SHEET_WEB_APP_URL) return;
+            const syncBtn = document.getElementById('btn-sync-billing');
+            if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Syncing...`;
 
             try {
-                const res = await fetch(GOOGLE_SHEET_WEB_APP_URL);
+                const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=billing`);
                 const data = await res.json();
                 if (data.status === "success" && Array.isArray(data.records)) {
                     const localRecords = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
-                    
-                    // Merge Google Sheet records with local rawItems if available
                     const merged = data.records.map(sheetRec => {
                         const localMatch = localRecords.find(l => l.docNo === sheetRec.docNo);
                         return {
@@ -596,22 +974,18 @@
                     localStorage.setItem('coa_billing_records', JSON.stringify(merged));
                     renderRecordsTable();
 
-                    // Auto-update next Doc Number if client name is empty
                     if (!document.getElementById('client-name').value) {
                         document.getElementById('doc-number').value = `COA-2026-${String(merged.length + 1).padStart(3, '0')}`;
                         updatePreview();
                     }
                 }
             } catch (err) {
-                console.warn("Could not fetch from Google Sheet (make sure doGet is deployed):", err);
+                console.warn("Billing sync note:", err);
             } finally {
-                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Sync Sheet</span>`;
+                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh from Google Sheet`;
             }
         }
 
-        // ==========================================
-        // 4. SAVE TO GOOGLE SHEET & RE-DOWNLOAD PDF
-        // ==========================================
         async function saveRecord(triggerPrint = false) {
             const btnSave = document.getElementById('btn-save-record');
             const originalText = btnSave.innerHTML;
@@ -623,6 +997,7 @@
             const docNo = document.getElementById('doc-number').value;
 
             const newRecord = {
+                action: "save_billing",
                 id: Date.now(),
                 date: document.getElementById('doc-date').value,
                 docNo: docNo,
@@ -649,21 +1024,19 @@
             localStorage.setItem('coa_billing_records', JSON.stringify(records));
             renderRecordsTable();
 
-            if (GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_")) {
-                try {
-                    await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-                        method: "POST",
-                        mode: "no-cors",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(newRecord)
-                    });
-                    if (!triggerPrint) {
-                        alert("✅ Saved to your Google Sheet & Local Log!");
-                    }
-                } catch (err) {
-                    console.error(err);
-                    alert("⚠️ Saved locally, but could not reach Google Sheet. Check internet or URL.");
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(newRecord)
+                });
+                if (!triggerPrint) {
+                    alert("✅ Saved to Google Sheet & Local Log!");
                 }
+            } catch (err) {
+                console.error(err);
+                alert("⚠️ Saved locally, check internet connection.");
             }
 
             btnSave.innerHTML = originalText;
@@ -699,9 +1072,7 @@
             updatePreview();
 
             if (autoDownloadPdf) {
-                setTimeout(() => {
-                    window.print();
-                }, 250);
+                setTimeout(() => window.print(), 250);
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -713,7 +1084,7 @@
             tbody.innerHTML = '';
 
             if (records.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-zinc-500">No records found yet. Click "Sync Sheet" if you have records in Google Sheets.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-zinc-500">No billing records yet.</td></tr>`;
                 return;
             }
 
@@ -738,7 +1109,7 @@
                         <button onclick="loadRecordToForm(${idx}, false)" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-amber-500 text-zinc-200 hover:text-zinc-950 text-[10px] font-semibold transition-colors" title="Edit or Convert to Paid">
                             Edit
                         </button>
-                        <button onclick="deleteRecord(${idx})" class="text-zinc-500 hover:text-red-400 px-1" title="Delete from local view">
+                        <button onclick="deleteRecord(${idx})" class="text-zinc-500 hover:text-red-400 px-1" title="Delete">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -784,11 +1155,503 @@
             document.body.removeChild(link);
         }
 
+        // =====================================================================
+        // PART B: WEBSITE CMS (CATEGORIZED ADD / EDIT / HOME / HIDE / DELETE)
+        // =====================================================================
+        let cachedCMSVideos = [];
+        let cachedCMSAlbums = [];
+        let currentCMSVideoFilter = 'all';
+        let currentCMSAlbumFilter = 'all';
+
+        function updateVideoCategories() {
+            const sec = document.getElementById('cms-vid-section').value;
+            const catSelect = document.getElementById('cms-vid-category');
+            if (sec === 'edits') {
+                catSelect.innerHTML = `
+                    <option value="commercial|Commercial & Ads">Commercial & Ads</option>
+                    <option value="wedding|Weddings & Events">Weddings & Events</option>
+                    <option value="motion|Motion & Design">Motion & Design</option>
+                `;
+            } else if (sec === 'reels') {
+                catSelect.innerHTML = `
+                    <option value="commercial|Commercial Reel">Commercial Reel</option>
+                    <option value="wedding|Wedding / Event Reel">Wedding / Event Reel</option>
+                    <option value="cinematic|Cinematic / Color Grade">Cinematic / Color Grade</option>
+                `;
+            } else {
+                catSelect.innerHTML = `
+                    <option value="bts|On-Set BTS">On-Set BTS</option>
+                    <option value="studio|Studio / Editing Breakdown">Studio / Editing Breakdown</option>
+                `;
+            }
+        }
+
+        function startEditVideo(id) {
+            const vid = cachedCMSVideos.find(v => String(v.id) === String(id));
+            if (!vid) return;
+
+            document.getElementById('cms-vid-edit-id').value = vid.id;
+            document.getElementById('cms-vid-section').value = vid.section;
+            updateVideoCategories();
+
+            const catVal = `${vid.category}|${vid.categoryLabel}`;
+            const catSelect = document.getElementById('cms-vid-category');
+            if ([...catSelect.options].some(o => o.value === catVal)) {
+                catSelect.value = catVal;
+            }
+
+            document.getElementById('cms-vid-title').value = vid.title;
+            document.getElementById('cms-vid-url').value = vid.youtubeUrl;
+            document.getElementById('cms-vid-duration').value = vid.duration || '';
+            document.getElementById('cms-vid-tools').value = (vid.tools || []).join(', ');
+            document.getElementById('cms-vid-desc').value = vid.description || '';
+            document.getElementById('cms-vid-onhome').checked = (vid.onHome === 'yes');
+
+            document.getElementById('vid-form-heading').textContent = "Edit Video Details";
+            document.getElementById('btn-cancel-vid-edit').classList.remove('hidden');
+            document.getElementById('btn-publish-video').innerHTML = `<i class="fa-solid fa-check"></i> Update Video`;
+            document.getElementById('video-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEditVideo() {
+            document.getElementById('cms-vid-edit-id').value = '';
+            document.getElementById('cms-vid-title').value = '';
+            document.getElementById('cms-vid-url').value = '';
+            document.getElementById('cms-vid-duration').value = '';
+            document.getElementById('cms-vid-tools').value = '';
+            document.getElementById('cms-vid-desc').value = '';
+            document.getElementById('cms-vid-onhome').checked = false;
+            document.getElementById('vid-form-heading').textContent = "Add New Video / Reel / BTS";
+            document.getElementById('btn-cancel-vid-edit').classList.add('hidden');
+            document.getElementById('btn-publish-video').innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Video to Website`;
+        }
+
+        async function submitVideoForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-publish-video');
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+            btn.disabled = true;
+
+            const editId = document.getElementById('cms-vid-edit-id').value;
+            const catParts = document.getElementById('cms-vid-category').value.split('|');
+
+            const payload = {
+                action: editId ? "update_video" : "add_video",
+                id: editId || undefined,
+                section: document.getElementById('cms-vid-section').value,
+                title: document.getElementById('cms-vid-title').value.trim(),
+                category: catParts[0],
+                categoryLabel: catParts[1],
+                duration: document.getElementById('cms-vid-duration').value.trim() || "HD",
+                tools: document.getElementById('cms-vid-tools').value.trim() || "Creative on Air",
+                youtubeUrl: document.getElementById('cms-vid-url').value.trim(),
+                description: document.getElementById('cms-vid-desc').value.trim(),
+                onHome: document.getElementById('cms-vid-onhome').checked ? "yes" : "no"
+            };
+
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                alert(editId ? "✅ Video updated!" : "✅ Video published to your website!");
+                cancelEditVideo();
+                setTimeout(loadPortfolioCMSData, 1200);
+            } catch (err) {
+                alert("❌ Error saving video. Please check your internet connection.");
+            } finally {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+            }
+        }
+
+        function startEditAlbum(id) {
+            const alb = cachedCMSAlbums.find(a => String(a.id) === String(id));
+            if (!alb) return;
+
+            document.getElementById('cms-alb-edit-id').value = alb.id;
+            document.getElementById('cms-alb-title').value = alb.title;
+
+            const catVal = `${alb.category}|${alb.categoryLabel}`;
+            const catSelect = document.getElementById('cms-alb-category');
+            if ([...catSelect.options].some(o => o.value === catVal)) {
+                catSelect.value = catVal;
+            }
+
+            document.getElementById('cms-alb-location').value = alb.location || '';
+            document.getElementById('cms-alb-desc').value = alb.description || '';
+            document.getElementById('cms-alb-links').value = alb.rawLinks || (alb.photos || []).map(p => p.url).join(',\n');
+            document.getElementById('cms-alb-onhome').checked = (alb.onHome === 'yes');
+
+            document.getElementById('alb-form-heading').textContent = "Edit Photo Album";
+            document.getElementById('btn-cancel-alb-edit').classList.remove('hidden');
+            document.getElementById('btn-publish-album').innerHTML = `<i class="fa-solid fa-check"></i> Update Photo Album`;
+            document.getElementById('album-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEditAlbum() {
+            document.getElementById('cms-alb-edit-id').value = '';
+            document.getElementById('cms-alb-title').value = '';
+            document.getElementById('cms-alb-location').value = '';
+            document.getElementById('cms-alb-desc').value = '';
+            document.getElementById('cms-alb-links').value = '';
+            document.getElementById('cms-alb-onhome').checked = true;
+            document.getElementById('alb-form-heading').textContent = "Add New Photo Album";
+            document.getElementById('btn-cancel-alb-edit').classList.add('hidden');
+            document.getElementById('btn-publish-album').innerHTML = `<i class="fa-solid fa-folder-plus"></i> Publish Photo Album to Website`;
+        }
+
+        async function submitAlbumForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-publish-album');
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving Album...`;
+            btn.disabled = true;
+
+            const editId = document.getElementById('cms-alb-edit-id').value;
+            const catParts = document.getElementById('cms-alb-category').value.split('|');
+
+            const payload = {
+                action: editId ? "update_album" : "add_album",
+                id: editId || undefined,
+                title: document.getElementById('cms-alb-title').value.trim(),
+                category: catParts[0],
+                categoryLabel: catParts[1],
+                location: document.getElementById('cms-alb-location').value.trim() || "Sri Lanka • Sony ZV-E10",
+                description: document.getElementById('cms-alb-desc').value.trim() || "Curated photography collection by Creative on Air.",
+                photoLinks: document.getElementById('cms-alb-links').value.trim(),
+                onHome: document.getElementById('cms-alb-onhome').checked ? "yes" : "no"
+            };
+
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                alert(editId ? "✅ Photo Album updated!" : "✅ Photo Album published to your website!");
+                cancelEditAlbum();
+                setTimeout(loadPortfolioCMSData, 1200);
+            } catch (err) {
+                alert("❌ Error saving album. Please check your internet connection.");
+            } finally {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+            }
+        }
+
+        async function loadPortfolioCMSData() {
+            const syncBtn = document.getElementById('btn-sync-cms');
+            if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
+
+            try {
+                const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio&includeHidden=true`);
+                const data = await res.json();
+                if (data.status === "success") {
+                    cachedCMSVideos = data.videos || [];
+                    cachedCMSAlbums = data.albums || [];
+                    renderCMSVideos();
+                    renderCMSAlbums();
+                    populateHomeSettingsForm(data.settings || {});
+                }
+            } catch (err) {
+                console.warn("CMS Load Error:", err);
+            } finally {
+                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh Website Data`;
+            }
+        }
+
+        function setCMSVideoFilter(filter, btn) {
+            currentCMSVideoFilter = filter;
+            document.querySelectorAll('.vid-cat-btn').forEach(b => {
+                b.className = 'vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]';
+            });
+            btn.className = 'vid-cat-btn px-3 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-bold text-[11px]';
+            renderCMSVideos();
+        }
+
+        function setCMSAlbumFilter(filter, btn) {
+            currentCMSAlbumFilter = filter;
+            document.querySelectorAll('.alb-cat-btn').forEach(b => {
+                b.className = 'alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]';
+            });
+            btn.className = 'alb-cat-btn px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-[11px]';
+            renderCMSAlbums();
+        }
+
+        function renderCMSVideos() {
+            const container = document.getElementById('cms-videos-list');
+            let filtered = cachedCMSVideos;
+            if (currentCMSVideoFilter === 'home') {
+                filtered = cachedCMSVideos.filter(v => v.onHome === 'yes');
+            } else if (currentCMSVideoFilter !== 'all') {
+                filtered = cachedCMSVideos.filter(v => v.section === currentCMSVideoFilter);
+            }
+            
+            document.getElementById('cms-vid-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No videos found in this category.</p>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(v => {
+                const groupKey = `${v.section.toUpperCase()} — ${v.categoryLabel || 'General'}`;
+                if (!grouped[groupKey]) grouped[groupKey] = [];
+                grouped[groupKey].push(v);
+            });
+
+            let html = '';
+            Object.keys(grouped).forEach(groupTitle => {
+                html += `<div class="space-y-2">
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-amber-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
+                
+                grouped[groupTitle].forEach(v => {
+                    const isHidden = v.status === 'hidden';
+                    const isOnHome = v.onHome === 'yes';
+                    const nextStatus = isHidden ? 'visible' : 'hidden';
+                    const nextHome = isOnHome ? 'no' : 'yes';
+
+                    html += `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950/80 border ${isHidden ? 'border-zinc-800/40 opacity-60' : 'border-zinc-800'}">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[10px] font-bold uppercase">${v.section}</span>
+                                    ${isOnHome ? `<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase"><i class="fa-solid fa-house mr-1"></i>Home</span>` : ''}
+                                    ${isHidden ? `<span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold uppercase"><i class="fa-solid fa-eye-slash mr-1"></i>Hidden</span>` : ''}
+                                </div>
+                                <h5 class="font-bold text-xs text-white truncate mt-1">${v.title}</h5>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleCMSHome('video', '${v.id}', '${nextHome}')" class="px-2.5 py-1.5 rounded-lg ${isOnHome ? 'bg-blue-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:text-blue-400'} text-[11px] font-semibold transition-colors" title="${isOnHome ? 'Remove from Home Page' : 'Feature on Home Page'}">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
+                                <button onclick="startEditVideo('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-amber-500 text-zinc-300 hover:text-zinc-950 text-[11px] font-semibold transition-colors" title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="toggleCMSVisibility('video', '${v.id}', '${nextStatus}')" class="px-2.5 py-1.5 rounded-lg ${isHidden ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-zinc-950' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'} text-[11px] font-semibold transition-colors" title="${isHidden ? 'Show on Website' : 'Hide from Website'}">
+                                    <i class="fa-solid ${isHidden ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                                </button>
+                                <button onclick="deleteCMSItem('video', '${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white text-[11px] transition-colors" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderCMSAlbums() {
+            const container = document.getElementById('cms-albums-list');
+            let filtered = cachedCMSAlbums;
+            if (currentCMSAlbumFilter === 'home') {
+                filtered = cachedCMSAlbums.filter(a => a.onHome === 'yes');
+            } else if (currentCMSAlbumFilter !== 'all') {
+                filtered = cachedCMSAlbums.filter(a => a.category === currentCMSAlbumFilter);
+            }
+
+            document.getElementById('cms-alb-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No photo albums found in this category.</p>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(a => {
+                const groupKey = a.categoryLabel || 'Albums';
+                if (!grouped[groupKey]) grouped[groupKey] = [];
+                grouped[groupKey].push(a);
+            });
+
+            let html = '';
+            Object.keys(grouped).forEach(groupTitle => {
+                html += `<div class="space-y-2">
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-emerald-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
+                
+                grouped[groupTitle].forEach(a => {
+                    const isHidden = a.status === 'hidden';
+                    const isOnHome = a.onHome === 'yes';
+                    const nextStatus = isHidden ? 'visible' : 'hidden';
+                    const nextHome = isOnHome ? 'no' : 'yes';
+
+                    html += `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950/80 border ${isHidden ? 'border-zinc-800/40 opacity-60' : 'border-zinc-800'}">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase">${a.photos.length} Photos</span>
+                                    ${isOnHome ? `<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase"><i class="fa-solid fa-house mr-1"></i>Home</span>` : ''}
+                                    ${isHidden ? `<span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold uppercase"><i class="fa-solid fa-eye-slash mr-1"></i>Hidden</span>` : ''}
+                                </div>
+                                <h5 class="font-bold text-xs text-white truncate mt-1">${a.title}</h5>
+                                <p class="text-[10px] text-zinc-400 truncate">${a.location}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleCMSHome('album', '${a.id}', '${nextHome}')" class="px-2.5 py-1.5 rounded-lg ${isOnHome ? 'bg-blue-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:text-blue-400'} text-[11px] font-semibold transition-colors" title="${isOnHome ? 'Remove from Home Page' : 'Show on Home Page'}">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
+                                <button onclick="startEditAlbum('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-amber-500 text-zinc-300 hover:text-zinc-950 text-[11px] font-semibold transition-colors" title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="toggleCMSVisibility('album', '${a.id}', '${nextStatus}')" class="px-2.5 py-1.5 rounded-lg ${isHidden ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-zinc-950' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'} text-[11px] font-semibold transition-colors" title="${isHidden ? 'Show on Website' : 'Hide from Website'}">
+                                    <i class="fa-solid ${isHidden ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                                </button>
+                                <button onclick="deleteCMSItem('album', '${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white text-[11px] transition-colors" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        async function toggleCMSHome(type, id, newHomeStatus) {
+            const action = type === 'video' ? 'toggle_video_home' : 'toggle_album_home';
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: action, id: id, onHome: newHomeStatus })
+                });
+                setTimeout(loadPortfolioCMSData, 900);
+            } catch (err) {
+                alert("Error updating Home Page status.");
+            }
+        }
+
+        async function toggleCMSVisibility(type, id, newStatus) {
+            const action = type === 'video' ? 'toggle_video_status' : 'toggle_album_status';
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: action, id: id, status: newStatus })
+                });
+                setTimeout(loadPortfolioCMSData, 900);
+            } catch (err) {
+                alert("Error updating visibility.");
+            }
+        }
+
+        async function deleteCMSItem(type, id) {
+            if (!confirm(`Are you sure you want to permanently delete this ${type}?`)) return;
+            const action = type === 'video' ? 'delete_video' : 'delete_album';
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: action, id: id })
+                });
+                alert(`🗑️ Deleted! Refreshing list...`);
+                setTimeout(loadPortfolioCMSData, 1000);
+            } catch (err) {
+                alert("Error deleting item.");
+            }
+        }
+
+        // =====================================================================
+        // PART C: SITE & VISIBILITY SETTINGS EDITOR
+        // =====================================================================
+        function updateVisibilityLabels() {
+            const items = [
+                { chk: 'set-pub-edits', lbl: 'lbl-status-edits' },
+                { chk: 'set-pub-reels', lbl: 'lbl-status-reels' },
+                { chk: 'set-pub-bts', lbl: 'lbl-status-bts' }
+            ];
+            items.forEach(item => {
+                const isChecked = document.getElementById(item.chk).checked;
+                const lblEl = document.getElementById(item.lbl);
+                if (isChecked) {
+                    lblEl.textContent = "Public (Live)";
+                    lblEl.className = "text-[10px] font-bold text-emerald-400";
+                } else {
+                    lblEl.textContent = "Hidden (Draft)";
+                    lblEl.className = "text-[10px] font-semibold text-zinc-500";
+                }
+            });
+        }
+
+        function populateHomeSettingsForm(s) {
+            if (!s) return;
+            document.getElementById('set-pub-edits').checked = (s.pubEdits === 'true');
+            document.getElementById('set-pub-reels').checked = (s.pubReels === 'true');
+            document.getElementById('set-pub-bts').checked = (s.pubBts === 'true');
+            updateVisibilityLabels();
+
+            if (s.heroRoles) document.getElementById('set-hero-roles').value = s.heroRoles;
+            if (s.heroBio) document.getElementById('set-hero-bio').value = s.heroBio;
+            if (s.statYears) document.getElementById('set-stat-years').value = s.statYears;
+            if (s.statEdits) document.getElementById('set-stat-edits').value = s.statEdits;
+            if (s.statClients) document.getElementById('set-stat-clients').value = s.statClients;
+            if (s.portraitUrl) document.getElementById('set-portrait-url').value = s.portraitUrl;
+            if (s.cvUrl) document.getElementById('set-cv-url').value = s.cvUrl;
+            if (s.promoEnabled !== undefined) document.getElementById('set-promo-enabled').checked = (s.promoEnabled === 'true');
+            if (s.promoImg) document.getElementById('set-promo-img').value = s.promoImg;
+            if (s.promoTitle) document.getElementById('set-promo-title').value = s.promoTitle;
+            if (s.promoSubtitle) document.getElementById('set-promo-subtitle').value = s.promoSubtitle;
+        }
+
+        async function saveHomeSettingsForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-save-home-settings');
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving Settings...`;
+            btn.disabled = true;
+
+            const settings = {
+                pubEdits: document.getElementById('set-pub-edits').checked ? "true" : "false",
+                pubReels: document.getElementById('set-pub-reels').checked ? "true" : "false",
+                pubBts: document.getElementById('set-pub-bts').checked ? "true" : "false",
+                heroRoles: document.getElementById('set-hero-roles').value.trim(),
+                heroBio: document.getElementById('set-hero-bio').value.trim(),
+                statYears: document.getElementById('set-stat-years').value.trim(),
+                statEdits: document.getElementById('set-stat-edits').value.trim(),
+                statClients: document.getElementById('set-stat-clients').value.trim(),
+                portraitUrl: document.getElementById('set-portrait-url').value.trim(),
+                cvUrl: document.getElementById('set-cv-url').value.trim(),
+                promoEnabled: document.getElementById('set-promo-enabled').checked ? "true" : "false",
+                promoImg: document.getElementById('set-promo-img').value.trim(),
+                promoTitle: document.getElementById('set-promo-title').value.trim(),
+                promoSubtitle: document.getElementById('set-promo-subtitle').value.trim()
+            };
+
+            try {
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "save_home_settings", settings: settings })
+                });
+                alert("✅ All Site & Visibility Settings Saved!");
+            } catch (err) {
+                alert("❌ Error saving settings.");
+            } finally {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+            }
+        }
+
+        // Initialize on load
         renderItemInputs();
         updatePreview();
         renderRecordsTable();
         if (sessionStorage.getItem('coa_admin_unlocked') === 'true') {
-            syncFromGoogleSheet();
+            syncBillingFromGoogleSheet();
+            loadPortfolioCMSData();
         }
     </script>
 </body>

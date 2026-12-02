@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind The Scenes | L.K. Yasmith Geesara — Creative on Air</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f59e0b'/><text x='50' y='67' font-family='sans-serif' font-weight='800' font-size='48' fill='%2309090b' text-anchor='middle'>YG</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: #f4f4f5; }
+        .glass-nav { background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .glass-card { background: linear-gradient(145deg, rgba(22, 22, 28, 0.85), rgba(14, 14, 18, 0.95)); border: 1px solid rgba(255, 255, 255, 0.07); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(245, 158, 11, 0.4); transform: translateY(-4px); }
+
+        #coa-preloader {
+            position: fixed; inset: 0; z-index: 999999; background-color: #09090b;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s ease;
+        }
+        #coa-preloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+        .preloader-ring {
+            position: absolute; inset: -10px; border-radius: 26px; border: 2px solid transparent;
+            border-top-color: #f59e0b; border-right-color: rgba(251, 191, 36, 0.35);
+            animation: spinRing 1.2s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+        }
+        @keyframes spinRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .preloader-bar-fill { width: 0%; animation: loadProgress 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes loadProgress { 0% { width: 0%; } 60% { width: 80%; } 100% { width: 100%; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="coa-preloader">
+        <div class="absolute w-64 h-64 bg-amber-500/15 blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="relative mb-6">
+            <div class="preloader-ring"></div>
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-zinc-950 font-display font-extrabold text-3xl shadow-2xl shadow-amber-500/30">YG</div>
+        </div>
+        <div class="text-center z-10 px-4">
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">Behind The Scenes</h2>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-400 mt-1.5 flex items-center justify-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> Creative on Air
+            </p>
+        </div>
+        <div class="w-48 h-1 bg-zinc-800/90 rounded-full overflow-hidden mt-7 z-10">
+            <div class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 preloader-bar-fill rounded-full"></div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-zinc-950 font-display font-extrabold text-lg">YG</div>
+                <div>
+                    <span class="font-display font-bold text-white text-sm sm:text-base block leading-tight">Yasmith Geesara</span>
+                    <span class="text-[11px] uppercase tracking-widest text-amber-400">Creative on Air</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="edits.html" class="hover:text-white">Video Edits</a>
+                <a href="reels.html" class="hover:text-white">Reels</a>
+                <a href="bts.html" class="text-amber-400 font-semibold">Behind The Scenes</a>
+            </nav>
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200">
+                <i class="fa-solid fa-arrow-left mr-1.5 text-amber-400"></i> Back to Home
+            </a>
+        </div>
+    </header>
+
+    <section class="pt-14 pb-20 px-4 max-w-6xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">On Set & In The Studio</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2 mb-3">Behind The Scenes</h1>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mb-12">A raw look at how we set up lighting, gimbal movements, and editing timelines behind every Creative on Air production.</p>
+
+        <div id="bts-unified-grid" class="columns-2 sm:columns-3 lg:columns-4 gap-5 space-y-5"></div>
+    </section>
+
+    <div id="bts-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div id="bts-modal-box" class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl transition-all">
+            <div id="bts-player" class="aspect-video bg-black w-full"></div>
+            <div class="p-4 flex justify-between items-center gap-3">
+                <div>
+                    <span id="bts-modal-title" class="font-display font-bold text-sm text-white block"></span>
+                    <span id="bts-modal-gear" class="text-[11px] text-amber-400"></span>
+                </div>
+                <button onclick="closeBtsModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white shrink-0">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
+        const PAGE_KEY = "pubBts";
+
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('coa-preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('fade-out');
+                    setTimeout(() => preloader.remove(), 650);
+                }, 900);
+            }
+        });
+
+        let btsVideos = [
+            {
+                title: "Stage Show Multi-Cam & Gimbal Setup",
+                tools: ["Sony ZV-E10", "DJI RS 4 Mini"],
+                youtubeUrl: "https://youtu.be/lQ7WZuD3UEo"
+            },
+            {
+                title: "Quick Gimbal Movement BTS",
+                tools: ["DJI RS 4 Mini", "On Location"],
+                youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share"
+            },
+            {
+                title: "Commercial Shoot Lighting & Framing",
+                tools: ["Sigma 18-50mm f/2.8"],
+                youtubeUrl: "https://youtu.be/jiSioHckhJo"
+            }
+        ];
+
+        function getYtId(url) {
+            if (!url) return null;
+            const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+            return m ? m[1] : null;
+        }
+
+        function renderBTS() {
+            const unifiedGrid = document.getElementById('bts-unified-grid');
+            if (!unifiedGrid) return;
+            unifiedGrid.innerHTML = '';
+
+            btsVideos.forEach(v => {
+                const ytId = getYtId(v.youtubeUrl);
+                const isVertical = v.youtubeUrl.toLowerCase().includes("/shorts/");
+                const gearText = Array.isArray(v.tools) ? v.tools.join(" + ") : (v.gear || "Creative on Air");
+
+                const card = document.createElement('div');
+                card.className = 'break-inside-avoid glass-card rounded-2xl overflow-hidden cursor-pointer group shadow-xl';
+                card.onclick = () => openBtsModal(v.title, gearText, ytId, isVertical);
+
+                const aspectClass = isVertical ? 'aspect-[9/16]' : 'aspect-video';
+
+                card.innerHTML = `
+                    <div class="relative ${aspectClass} bg-zinc-950 overflow-hidden">
+                        <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+                        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[10px] font-bold uppercase text-amber-400 border border-white/10">
+                            ${isVertical ? '9:16' : '16:9'}
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md group-hover:bg-amber-500 text-white group-hover:text-zinc-950 flex items-center justify-center shadow-lg transition-all group-hover:scale-110">
+                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3.5">
+                        <h3 class="font-display font-bold text-xs sm:text-sm text-white group-hover:text-amber-400 transition-colors leading-snug">${v.title}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-amber-400/90 mt-1"><i class="fa-solid fa-camera mr-1"></i> ${gearText}</p>
+                    </div>
+                `;
+                unifiedGrid.appendChild(card);
+            });
+        }
+
+        function openBtsModal(title, gearText, ytId, isVertical) {
+            const modalBox = document.getElementById('bts-modal-box');
+            const player = document.getElementById('bts-player');
+
+            if (isVertical) {
+                modalBox.className = 'bg-zinc-900 border border-zinc-800 rounded-3xl max-w-[360px] w-full overflow-hidden shadow-2xl transition-all';
+                player.className = 'aspect-[9/16] bg-black w-full';
+            } else {
+                modalBox.className = 'bg-zinc-900 border border-zinc-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl transition-all';
+                player.className = 'aspect-video bg-black w-full';
+            }
+
+            player.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            document.getElementById('bts-modal-title').textContent = title;
+            document.getElementById('bts-modal-gear').textContent = gearText;
+
+            const m = document.getElementById('bts-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function closeBtsModal() {
+            document.getElementById('bts-player').innerHTML = '';
+            const m = document.getElementById('bts-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        window.addEventListener('click', (e) => { if (e.target === document.getElementById('bts-modal')) closeBtsModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBtsModal(); });
+
+        function showAdminPreviewBadge() {
+            const banner = document.createElement('div');
+            banner.className = "fixed bottom-4 left-4 z-50 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-xl flex items-center gap-2";
+            banner.innerHTML = `<i class="fa-solid fa-eye"></i> Admin Preview Mode`;
+            document.body.appendChild(banner);
+        }
+
+        function showComingSoonScreen() {
+            document.body.innerHTML = `
+                <div class="min-h-screen bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Creative on Air</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-2 mb-3">Updating Behind The Scenes</h1>
+                    <p class="text-zinc-400 text-sm max-w-md mb-7">We are currently curating and uploading fresh behind-the-scenes clips. Check back soon!</p>
+                    <a href="index.html" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">
+                        ← Back to Home
+                    </a>
+                </div>
+            `;
+        }
+
+        async function initPage() {
+            const isAdmin = sessionStorage.getItem('coa_admin_unlocked') === 'true' || window.location.search.includes('preview=admin');
+            if (isAdmin) {
+                sessionStorage.setItem('coa_admin_unlocked', 'true');
+                showAdminPreviewBadge();
+            }
+
+            renderBTS();
+
+            try {
+                const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio`);
+                const data = await res.json();
+                if (data.status === "success") {
+                    const s = data.settings || {};
+                    if (!isAdmin && s[PAGE_KEY] !== "true") {
+                        showComingSoonScreen();
+                        return;
+                    }
+                    if (Array.isArray(data.videos)) {
+                        const cloudBTS = data.videos.filter(v => v.section === "bts");
+                        if (cloudBTS.length > 0) {
+                            btsVideos = [...cloudBTS, ...btsVideos];
+                            renderBTS();
+                        }
+                    }
+                }
+            } catch (e) { console.warn("Cloud fetch note:", e); }
+        }
+
+        initPage();
+    </script>
+</body>
+</html>
