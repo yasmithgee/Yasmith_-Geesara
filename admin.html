@@ -360,15 +360,20 @@
         <!-- ===================================================================== -->
         <div id="tab-cms" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-10">
             
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-zinc-800 pb-5">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Website Content Studio</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Manage Videos & Photo Albums</h1>
-                    <p class="text-xs text-zinc-400 mt-1">Tick <strong class="text-amber-400">"Feature on Home Page"</strong> (or click the <i class="fa-solid fa-house text-amber-400"></i> icon) to choose which items appear on your main Home Page.</p>
+                    <p class="text-xs text-zinc-400 mt-1">Import default <code class="text-amber-400">index.html</code> items into your sheet to Edit/Hide/Delete them from here, or add new ones.</p>
                 </div>
-                <button onclick="loadPortfolioCMSData()" id="btn-sync-cms" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-2 self-start sm:self-auto">
-                    <i class="fa-solid fa-rotate"></i> Refresh Website Data
-                </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="importIndexDefaultsToSheet()" id="btn-import-defaults" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white text-xs font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-file-import"></i> Import index.html Defaults
+                    </button>
+                    <button onclick="loadPortfolioCMSData()" id="btn-sync-cms" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> Refresh Data
+                    </button>
+                </div>
             </div>
 
             <!-- TWO FORMS SIDE BY SIDE: ADD/EDIT VIDEO & ADD/EDIT PHOTO ALBUM -->
@@ -576,7 +581,7 @@
 
             <form onsubmit="saveHomeSettingsForm(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
                 
-                <!-- 1. SUB-PAGES VISIBILITY CONTROL (HIDE UNTIL READY) -->
+                <!-- 1. SUB-PAGES VISIBILITY CONTROL -->
                 <div class="space-y-4">
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1. Sub-Pages Visibility (Hide While Updating Content)</h3>
@@ -584,7 +589,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <!-- Video Edits Page -->
                         <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -598,7 +602,6 @@
                             </a>
                         </div>
 
-                        <!-- Reels Page -->
                         <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -612,7 +615,6 @@
                             </a>
                         </div>
 
-                        <!-- BTS Page -->
                         <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -715,6 +717,175 @@
         const ADMIN_PASSWORD = "coa2026";
         const LOGO_DRIVE_LINK = "cr logo.png";
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
+
+        // ==========================================
+        // DEFAULT INDEX.HTML VIDEOS & PHOTO ALBUMS (For One-Click Import into CMS)
+        // ==========================================
+        const INDEX_DEFAULT_VIDEOS = [
+            {
+                section: "edits",
+                title: "Class — Cinematic Highlight Video",
+                category: "commercial",
+                categoryLabel: "Commercial & Ads",
+                duration: "2:08 • 24fps Cinema",
+                tools: "Premiere Pro, Sony ZV-E10",
+                youtubeUrl: "https://youtu.be/_K5rS5TyHZg",
+                description: "Energetic event recap of the 2026 Grade 5 Scholarship Exam Prize-Giving Ceremony, capturing trophy displays, stage speeches, student award presentations, traditional cultural dance performances, proud parent reactions, and celebratory crowd moments.",
+                onHome: "yes"
+            },
+            {
+                section: "edits",
+                title: "Shop — Safras Shop promotion",
+                category: "commercial",
+                categoryLabel: "Commercial & Ads",
+                duration: "6:50 • Vertical",
+                tools: "DaVinci Resolve, DJI RS 4 Mini, Cinema LUTs",
+                youtubeUrl: "https://youtu.be/jiSioHckhJo",
+                description: "Dynamic commercial feature capturing the grand opening of Safras Machinery in Weligama—blending detailed product walkthroughs, multi-brand tool showcases, on-camera leadership insights, and sleek lower-third titles.",
+                onHome: "yes"
+            },
+            {
+                section: "edits",
+                title: "Dance Academy — Stage Show Intro & Breakdown",
+                category: "motion",
+                categoryLabel: "Motion & Design",
+                duration: "2:01 • Multi-Layer Edit",
+                tools: "After Effects, Premiere Pro, Beat Sync",
+                youtubeUrl: "https://youtu.be/lQ7WZuD3UEo",
+                description: "Cinematic event intro capturing the spirit of Narthanale 2026—blending dramatic slow-motion traditional rituals, rhythmic drum sequences, energetic dance rehearsals, and bespoke 3D logo reveals.",
+                onHome: "yes"
+            },
+            {
+                section: "edits",
+                title: "Romantic Pre-Shoot — Highlight Film",
+                category: "wedding",
+                categoryLabel: "Weddings & Events",
+                duration: "4:20 • 24fps Cinema",
+                tools: "Premiere Pro, Sony ZV-E10, Color Grading",
+                youtubeUrl: "https://youtu.be/xf4mdfLZZag",
+                description: "Story-driven couple pre-shoot combining natural candid moments, slow-motion portraits, and emotional music pacing.",
+                onHome: "yes"
+            },
+            {
+                section: "reels",
+                title: "Grand Shop Opening — Brand Launch Recap",
+                category: "commercial",
+                categoryLabel: "Commercial Reel",
+                duration: "1:00 • Vertical",
+                tools: "Premiere Pro, DJI RS 4 Mini, Motion Titles",
+                youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share",
+                description: "Fast-paced event recap capturing ribbon-cutting highlights, customer reactions, product showcases, and branded lower-third graphics.",
+                onHome: "yes"
+            },
+            {
+                section: "edits",
+                title: "Tuition class Ads",
+                category: "motion",
+                categoryLabel: "Motion & Design",
+                duration: "1:00",
+                tools: "Photoshop, Premiere Pro, After Effects",
+                youtubeUrl: "https://youtu.be/rPJIYHYFyBs",
+                description: "Engaging promotional video for an island-wide Grade 4 & 5 Online Maths class, showcasing teacher achievements, session timings, and clean call-to-action titles.",
+                onHome: "yes"
+            }
+        ];
+
+        const INDEX_DEFAULT_ALBUMS = [
+            {
+                title: "Galle Fort — Street & Architecture",
+                category: "street",
+                categoryLabel: "Street & Architecture",
+                location: "Galle Fort • Sony ZV-E10",
+                description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
+                photoLinks: "https://drive.google.com/file/d/1KuG-3fYNG7MlOy6yVKyQiByFHIcN6V6N/view?usp=drive_link, https://drive.google.com/file/d/1wVlWGMYcEwfZbYiwITh9EGKcvToCrVJo/view?usp=drive_link, https://drive.google.com/file/d/1sNHWQe5WnwkV-vYlJcBrHoapCrpgc97G/view?usp=drive_link, https://drive.google.com/file/d/1pN-pBNXZ5QaLLYor0xGgOnCgbJ1rUCLA/view?usp=drive_link, https://drive.google.com/file/d/1CDnbXZDlOTBo09ixb0MYd4GdjORIeJA0/view?usp=drive_link, https://drive.google.com/file/d/1_MgpYaLH-6QG1MlWc1MC-gDh6gXBamGF/view?usp=drive_link, https://drive.google.com/file/d/1sXWUy-gANhqhk4aA1mz8hi_c46K7EQES/view?usp=drive_link, https://drive.google.com/file/d/17Wqy8TUqhg3yXY1QrhJzm9RmlD4Hdmxg/view?usp=drive_link, https://drive.google.com/file/d/1y8o592mTLQ7thbX4yz_hixS9OPGmAss1/view?usp=drive_link, https://drive.google.com/file/d/1Aq01Rf-3moIeb0loxn6nz6C-9JBJHKbC/view?usp=drive_link, https://drive.google.com/file/d/1QkuyZ1UiSF4NI-IbXaR2yEXMAteiD7hS/view?usp=drive_link, https://drive.google.com/file/d/1L6QaWUJIhO4OjLzy9OCNMFA7b6nJbBE6/view?usp=drive_link",
+                onHome: "yes"
+            },
+            {
+                title: "Street Photography",
+                category: "street",
+                categoryLabel: "Street",
+                location: "Train • Sony ZV-E10",
+                description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
+                photoLinks: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link, https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link, https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link, https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link, https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link",
+                onHome: "yes"
+            },
+            {
+                title: "Stage Show & Cultural",
+                category: "events",
+                categoryLabel: "Events & Portraits",
+                location: "Live Stage • 70-200mm f/2.8",
+                description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
+                photoLinks: "https://drive.google.com/file/d/1QG_akvV_tYHML5YCScP2fwJ1_pG_lv8n/view?usp=drive_link, https://drive.google.com/file/d/11sHaiIrpqvj_n_fCxoVJ0sCRrppFf6By/view?usp=drive_link, https://drive.google.com/file/d/1KNRWK_22fJkGFREUBZbStVWGsYBYA7JL/view?usp=drive_link, https://drive.google.com/file/d/1rL74xc0xYmlyAqcQpdLr3bw8ybsD9qEx/view?usp=drive_link, https://drive.google.com/file/d/1f8shaZkEqPpqcuXlqMtHBtaaGdIEzx1E/view?usp=drive_link, https://drive.google.com/file/d/1fdmMx_6VvSC_VyGCWa1ed1prG7LQmFG-/view?usp=drive_link, https://drive.google.com/file/d/1sEtdZGLv92U4koPHItJvsdI0NnWlvV0S/view?usp=drive_link, https://drive.google.com/file/d/1uj9ZzuwksjJJ9kWSOSoOKVAy1eoeu2cB/view?usp=drive_link, https://drive.google.com/file/d/1ejo-kfDKyVdBNTrz1XoETCCrhHm7E0lt/view?usp=drive_link, https://drive.google.com/file/d/1Il7LoKPzYkbYViVzbgk6YW7FsJqVDUSS/view?usp=drive_link, https://drive.google.com/file/d/1NPY38j6ojIbiP7DxV6JNqS-duDTikM0o/view?usp=drive_link, https://drive.google.com/file/d/1GBR4MxaknmtbOnIwNQJPtn_5Dbrjg00E/view?usp=drive_link",
+                onHome: "yes"
+            },
+            {
+                title: "Galle Fort —Morning Vibe",
+                category: "street",
+                categoryLabel: "Street & Architecture",
+                location: "Galle Fort • Sony ZV-E10",
+                description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
+                photoLinks: "https://drive.google.com/file/d/19VxYnUGfrYxSOG9L_oRRhL89Qm69528d/view?usp=drive_link, https://drive.google.com/file/d/1xL8yIxszcclpfuE6Yza4Jf14at-6wHD5/view?usp=drive_link, https://drive.google.com/file/d/1PnQQUNTsAKJNl7fG0PQdORhq_xPynns_/view?usp=drive_link, https://drive.google.com/file/d/16yYmWAVPrUKk01ju3AlkLaMUYoXx9UQI/view?usp=drive_link, https://drive.google.com/file/d/10AOD8U2d77aarNaFpEWBHGnPUKU445ur/view?usp=drive_link, https://drive.google.com/file/d/1C-GMu6_GaYeoV4wCwpvKJuBK5Sz1QkDZ/view?usp=drive_link, https://drive.google.com/file/d/1XTsSRBjANkb61rUr88OSgGxOR_lCw0yt/view?usp=drive_link, https://drive.google.com/file/d/1OSTEs7bKWQ45-a2GXj0d47epsEcJS1Ri/view?usp=drive_link, https://drive.google.com/file/d/1z4RxPOWgg7e8QuiuvDuBXHPUksaBTXaX/view?usp=drive_link, https://drive.google.com/file/d/1_VLu8uykJl03djEplFLQ5GY1iepILAJc/view?usp=drive_link, https://drive.google.com/file/d/1RVLURWt7ESx5gmzOrwVAGlm8MhGnaoHL/view?usp=drive_link, https://drive.google.com/file/d/17DUW7MdbS5cKEdE_f-4uNAM1_6lKHKZ5/view?usp=drive_link, https://drive.google.com/file/d/1uIsu-5hUo8wOBiTScxd8jgvLq6j8vaBh/view?usp=drive_link, https://drive.google.com/file/d/1WJYrmal6rkZ7hjmPMWkNB6JkK24_Pb-S/view?usp=drive_link, https://drive.google.com/file/d/12IoKmVa-rQ3kA4o8Fpt3Ap7npWTxQ2iT/view?usp=drive_link, https://drive.google.com/file/d/1FKX-QEqhjfDpiEgwnHKcAXGDbJ5hUhke/view?usp=drive_link, https://drive.google.com/file/d/1l379hJd9gQ3Lbg6xHPUOTOnSvoogGmFY/view?usp=drive_link, https://drive.google.com/file/d/1C_mui-wRcvHwEAtaw3XImabzStLw7DQV/view?usp=drive_link, https://drive.google.com/file/d/1uFFZ_OvwyORBVmdAQtxxMQJHCdOfbsSA/view?usp=drive_link, https://drive.google.com/file/d/1qfPLjIs-p2S9-iUhrJh4ZKy5lUUjD6fn/view?usp=drive_link, https://drive.google.com/file/d/1wnAIXH91rjx68V-PzDQm0uWtiTlsbV1Z/view?usp=drive_link, https://drive.google.com/file/d/1rgXXlzL71evOFgmS331Lc2uEWIvKmv7W/view?usp=drive_link, https://drive.google.com/file/d/1WLhaIuDBuGNroVvMBvkTxnGR_6ubTtu6/view?usp=drive_link, https://drive.google.com/file/d/1K_sSOZbYuwEVwPODPCmKelFvGh5V5oK7/view?usp=drive_link, https://drive.google.com/file/d/14j3qVupaO-HzZpdj-BsXIj14CXnCiHZL/view?usp=drive_link, https://drive.google.com/file/d/1IcFF0xJObCu7fwOhHfmmRJLMEWVswr1v/view?usp=drive_link, https://drive.google.com/file/d/1nf4AYtMpTibMrDsCwzU_bgz9wto7iRyr/view?usp=drive_link, https://drive.google.com/file/d/1y4ljd3cTVrOG79iWVocw5Nf6jZptbI8E/view?usp=drive_link, https://drive.google.com/file/d/1k0-h_0N4ooy6FT9GoxTnkDm0YVyeJL5G/view?usp=drive_link",
+                onHome: "yes"
+            },
+            {
+                title: "Monochrome",
+                category: "night",
+                categoryLabel: "Night & Moody",
+                location: "Long Exposure",
+                description: "Slow-shutter, light trails, and low-key monochrome photography experiments.",
+                photoLinks: "https://drive.google.com/file/d/1ilf7p2q6ylMgzJV82epU1ku5Qrz5vErB/view?usp=drive_link, https://drive.google.com/file/d/1KpxrqqZrFUf1gxu4zFTY1MCUB14nGWb7/view?usp=drive_link, https://drive.google.com/file/d/13mdkdGDU04tFBa8k_EogX_hNfizscW6-/view?usp=drive_link, https://drive.google.com/file/d/1Lfp8lJZeVRsCIZhhlkjeDhEpqyZWeFrn/view?usp=drive_link",
+                onHome: "yes"
+            }
+        ];
+
+        async function importIndexDefaultsToSheet() {
+            if (!confirm("Import default videos & photo albums from index.html into your Google Sheet so you can edit/hide/manage them here?")) return;
+            const btn = document.getElementById('btn-import-defaults');
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Importing...`;
+            btn.disabled = true;
+
+            try {
+                const existingTitles = new Set([
+                    ...cachedCMSVideos.map(v => v.title.trim().toLowerCase()),
+                    ...cachedCMSAlbums.map(a => a.title.trim().toLowerCase())
+                ]);
+
+                for (let i = 0; i < INDEX_DEFAULT_VIDEOS.length; i++) {
+                    const v = INDEX_DEFAULT_VIDEOS[i];
+                    if (!existingTitles.has(v.title.trim().toLowerCase())) {
+                        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ action: "add_video", ...v })
+                        });
+                        await new Promise(r => setTimeout(r, 250));
+                    }
+                }
+
+                for (let j = 0; j < INDEX_DEFAULT_ALBUMS.length; j++) {
+                    const a = INDEX_DEFAULT_ALBUMS[j];
+                    if (!existingTitles.has(a.title.trim().toLowerCase())) {
+                        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ action: "add_album", ...a })
+                        });
+                        await new Promise(r => setTimeout(r, 250));
+                    }
+                }
+
+                alert("✅ Default index.html videos & albums imported into your Google Sheet!");
+                setTimeout(loadPortfolioCMSData, 1200);
+            } catch (err) {
+                alert("❌ Error importing defaults.");
+            } finally {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+            }
+        }
 
         function setupBrandLogos(driveUrl) {
             if (!driveUrl) return;
@@ -1072,7 +1243,9 @@
             updatePreview();
 
             if (autoDownloadPdf) {
-                setTimeout(() => window.print(), 250);
+                setTimeout(() => {
+                    window.print();
+                }, 250);
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -1361,7 +1534,7 @@
             } catch (err) {
                 console.warn("CMS Load Error:", err);
             } finally {
-                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh Website Data`;
+                if (syncBtn) syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh Data`;
             }
         }
 
@@ -1395,7 +1568,7 @@
             document.getElementById('cms-vid-count').textContent = filtered.length;
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No videos found in this category.</p>`;
+                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No videos found here. Click "Import index.html Defaults" above or add a new video.</p>`;
                 return;
             }
 
@@ -1461,7 +1634,7 @@
             document.getElementById('cms-alb-count').textContent = filtered.length;
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No photo albums found in this category.</p>`;
+                container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No photo albums found here. Click "Import index.html Defaults" above or add a new album.</p>`;
                 return;
             }
 
