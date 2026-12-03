@@ -1979,11 +1979,8 @@
 
                 // 1. Apply Home Page Settings from Admin Panel
                 const s = data.settings || {};
-                // Hide sub-page links on Home Page until published in Admin Panel
-const isAdminPreview = sessionStorage.getItem('coa_admin_unlocked') === 'true' || window.location.search.includes('preview=admin');
-if (isAdminPreview) {
-    sessionStorage.setItem('coa_admin_unlocked', 'true');
-} else {
+                const isAdminPreview = sessionStorage.getItem('coa_admin_unlocked') === 'true' || window.location.search.includes('preview=admin');
+if (!isAdminPreview) {
     if (s.pubEdits !== "true") {
         document.querySelectorAll('a[href="edits.html"]').forEach(el => el.style.display = 'none');
     }
@@ -1994,6 +1991,7 @@ if (isAdminPreview) {
         document.querySelectorAll('a[href="bts.html"]').forEach(el => el.style.display = 'none');
     }
 }
+
                 if (s.heroRoles) {
                     const el = document.getElementById('hero-roles-text');
                     if (el) el.textContent = s.heroRoles;
@@ -2027,8 +2025,8 @@ if (isAdminPreview) {
                     if (s.promoSubtitle) PROMO_CONFIG.subtitle = s.promoSubtitle;
                 }
 
-                // 2. Load ONLY Videos marked "onHome === 'yes'" into Selected Video Work
-                if (Array.isArray(data.videos)) {
+                // 2. Load ONLY Videos marked "onHome === 'yes'" into Selected Video Work (No duplicates)
+                if (Array.isArray(data.videos) && data.videos.length > 0) {
                     const homeFeaturedVideos = data.videos
                         .filter(v => v.onHome === "yes")
                         .map(v => ({
@@ -2045,19 +2043,17 @@ if (isAdminPreview) {
                             whatsappUrl: `https://wa.me/94777981690?text=${encodeURIComponent("Hi Yasmith, I saw your video '" + v.title + "' and would like to inquire.")}`
                         }));
 
-                    if (homeFeaturedVideos.length > 0) {
-                        projectsData.unshift(...homeFeaturedVideos);
-                        renderProjects('all');
-                    }
+                    projectsData.length = 0;
+                    projectsData.push(...homeFeaturedVideos);
+                    renderProjects('all');
                 }
 
-                // 3. Load ONLY Photo Albums marked "onHome === 'yes'" into Photography Albums
-                if (Array.isArray(data.albums)) {
+                // 3. Load ONLY Photo Albums marked "onHome === 'yes'" into Photography Albums (No duplicates)
+                if (Array.isArray(data.albums) && data.albums.length > 0) {
                     const homeFeaturedAlbums = data.albums.filter(a => a.onHome === "yes");
-                    if (homeFeaturedAlbums.length > 0) {
-                        photoAlbumsData.unshift(...homeFeaturedAlbums);
-                        renderPhotoAlbums('all');
-                    }
+                    photoAlbumsData.length = 0;
+                    photoAlbumsData.push(...homeFeaturedAlbums);
+                    renderPhotoAlbums('all');
                 }
             } catch (err) {
                 console.warn("Home cloud sync note:", err);

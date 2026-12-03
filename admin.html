@@ -839,7 +839,7 @@
         ];
 
         async function importIndexDefaultsToSheet() {
-            if (!confirm("Import default videos & photo albums from index.html into your Google Sheet so you can edit/hide/manage them here?")) return;
+            if (!confirm("Import default videos & photo albums from index.html into your Google Sheet?")) return;
             const btn = document.getElementById('btn-import-defaults');
             const orig = btn.innerHTML;
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Importing...`;
@@ -847,40 +847,48 @@
 
             try {
                 const existingTitles = new Set([
-                    ...cachedCMSVideos.map(v => v.title.trim().toLowerCase()),
-                    ...cachedCMSAlbums.map(a => a.title.trim().toLowerCase())
+                    ...cachedCMSVideos.map(v => (v.title || "").trim().toLowerCase()),
+                    ...cachedCMSAlbums.map(a => (a.title || "").trim().toLowerCase())
                 ]);
 
-                for (let i = 0; i < INDEX_DEFAULT_VIDEOS.length; i++) {
-                    const v = INDEX_DEFAULT_VIDEOS[i];
+                const tasks = [];
+
+                INDEX_DEFAULT_VIDEOS.forEach(v => {
                     if (!existingTitles.has(v.title.trim().toLowerCase())) {
-                        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-                            method: "POST",
-                            mode: "no-cors",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ action: "add_video", ...v })
-                        });
-                        await new Promise(r => setTimeout(r, 250));
+                        tasks.push(
+                            fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                                method: "POST",
+                                mode: "no-cors",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ action: "add_video", ...v })
+                            })
+                        );
                     }
-                }
+                });
 
-                for (let j = 0; j < INDEX_DEFAULT_ALBUMS.length; j++) {
-                    const a = INDEX_DEFAULT_ALBUMS[j];
+                INDEX_DEFAULT_ALBUMS.forEach(a => {
                     if (!existingTitles.has(a.title.trim().toLowerCase())) {
-                        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-                            method: "POST",
-                            mode: "no-cors",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ action: "add_album", ...a })
-                        });
-                        await new Promise(r => setTimeout(r, 250));
+                        tasks.push(
+                            fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                                method: "POST",
+                                mode: "no-cors",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ action: "add_album", ...a })
+                            })
+                        );
                     }
-                }
+                });
 
-                alert("✅ Default index.html videos & albums imported into your Google Sheet!");
-                setTimeout(loadPortfolioCMSData, 1200);
+                if (tasks.length === 0) {
+                    alert("ℹ️ All default items are already in your Google Sheet!");
+                } else {
+                    await Promise.allSettled(tasks);
+                    alert(`✅ Imported ${tasks.length} default items into Google Sheet!`);
+                    setTimeout(loadPortfolioCMSData, 1500);
+                }
             } catch (err) {
-                alert("❌ Error importing defaults.");
+                console.error(err);
+                alert("⚠️ Import finished with a warning. Click Refresh Data.");
             } finally {
                 btn.innerHTML = orig;
                 btn.disabled = false;
