@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth dark">
 <head>
@@ -112,23 +113,7 @@
             }
         });
 
-        let btsVideos = [
-            {
-                title: "Stage Show Multi-Cam & Gimbal Setup",
-                tools: ["Sony ZV-E10", "DJI RS 4 Mini"],
-                youtubeUrl: "https://youtu.be/lQ7WZuD3UEo"
-            },
-            {
-                title: "Quick Gimbal Movement BTS",
-                tools: ["DJI RS 4 Mini", "On Location"],
-                youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share"
-            },
-            {
-                title: "Commercial Shoot Lighting & Framing",
-                tools: ["Sigma 18-50mm f/2.8"],
-                youtubeUrl: "https://youtu.be/jiSioHckhJo"
-            }
-        ];
+        let btsVideos = [];
 
         function getYtId(url) {
             if (!url) return null;
@@ -140,6 +125,11 @@
             const unifiedGrid = document.getElementById('bts-unified-grid');
             if (!unifiedGrid) return;
             unifiedGrid.innerHTML = '';
+
+            if (btsVideos.length === 0) {
+                unifiedGrid.innerHTML = `<p class="text-center text-zinc-400 text-sm py-12">No new behind-the-scenes clips published yet.</p>`;
+                return;
+            }
 
             btsVideos.forEach(v => {
                 const ytId = getYtId(v.youtubeUrl);
@@ -233,8 +223,6 @@
                 showAdminPreviewBadge();
             }
 
-            renderBTS();
-
             try {
                 const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio`);
                 const data = await res.json();
@@ -245,11 +233,17 @@
                         return;
                     }
                     if (Array.isArray(data.videos)) {
-                        const cloudBTS = data.videos.filter(v => v.section === "bts");
-                        if (cloudBTS.length > 0) {
-                            btsVideos = [...cloudBTS, ...btsVideos];
-                            renderBTS();
-                        }
+                        const seenKeys = new Set();
+                        btsVideos = data.videos
+                            .filter(v => String(v.section || "").trim().toLowerCase() === "bts")
+                            .filter(v => {
+                                const vidId = getYtId(v.youtubeUrl);
+                                const key = vidId ? `yt_${vidId}` : `title_${(v.title || "").trim().toLowerCase()}`;
+                                if (seenKeys.has(key)) return false;
+                                seenKeys.add(key);
+                                return true;
+                            });
+                        renderBTS();
                     }
                 }
             } catch (e) { console.warn("Cloud fetch note:", e); }

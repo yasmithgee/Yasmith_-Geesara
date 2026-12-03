@@ -106,23 +106,7 @@
             }
         });
 
-        let reelsData = [
-            {
-                title: "Grand Shop Opening Reel",
-                categoryLabel: "Commercial",
-                youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share"
-            },
-            {
-                title: "Cinematic Color Grade Test",
-                categoryLabel: "S-Log2 Grade",
-                youtubeUrl: "https://youtu.be/jiSioHckhJo"
-            },
-            {
-                title: "Tuition Class Promo Reel",
-                categoryLabel: "Ad Edit",
-                youtubeUrl: "https://youtu.be/rPJIYHYFyBs"
-            }
-        ];
+        let reelsData = [];
 
         function getYtId(url) {
             if (!url) return null;
@@ -134,6 +118,12 @@
             const grid = document.getElementById('reels-grid');
             if (!grid) return;
             grid.innerHTML = '';
+
+            if (reelsData.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-zinc-400 text-sm py-12">No new reels published yet.</p>`;
+                return;
+            }
+
             reelsData.forEach(reel => {
                 const ytId = getYtId(reel.youtubeUrl);
                 const tag = reel.categoryLabel || reel.tag || "Reel";
@@ -202,8 +192,6 @@
                 showAdminPreviewBadge();
             }
 
-            renderReels();
-
             try {
                 const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio`);
                 const data = await res.json();
@@ -214,11 +202,17 @@
                         return;
                     }
                     if (Array.isArray(data.videos)) {
-                        const cloudReels = data.videos.filter(v => v.section === "reels");
-                        if (cloudReels.length > 0) {
-                            reelsData = [...cloudReels, ...reelsData];
-                            renderReels();
-                        }
+                        const seenKeys = new Set();
+                        reelsData = data.videos
+                            .filter(v => String(v.section || "").trim().toLowerCase() === "reels")
+                            .filter(v => {
+                                const vidId = getYtId(v.youtubeUrl);
+                                const key = vidId ? `yt_${vidId}` : `title_${(v.title || "").trim().toLowerCase()}`;
+                                if (seenKeys.has(key)) return false;
+                                seenKeys.add(key);
+                                return true;
+                            });
+                        renderReels();
                     }
                 }
             } catch (e) { console.warn("Cloud fetch note:", e); }

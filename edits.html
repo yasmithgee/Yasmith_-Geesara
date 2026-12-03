@@ -107,6 +107,7 @@
 
     <script>
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
+        const PAGE_KEY = "pubEdits";
 
         window.addEventListener('load', function() {
             const preloader = document.getElementById('coa-preloader');
@@ -118,69 +119,67 @@
             }
         });
 
-        // Default fallback videos (Admin panel එකෙන් දාන අලුත් videos මේකට උඩින් ඉබේම එකතු වේ)
-        let allEdits = [
-            {
-                title: "Class — Cinematic Highlight Video",
-                category: "commercial",
-                categoryLabel: "Commercial & Ads",
-                duration: "2:08",
-                tools: ["Premiere Pro", "Sony ZV-E10"],
-                youtubeUrl: "https://youtu.be/_K5rS5TyHZg",
-                description: "Grade 5 Scholarship Exam Prize-Giving Ceremony cinematic highlight edit."
-            },
-            {
-                title: "Safras Machinery — Grand Opening",
-                category: "commercial",
-                categoryLabel: "Commercial & Ads",
-                duration: "6:50",
-                tools: ["DaVinci Resolve", "DJI RS 4 Mini"],
-                youtubeUrl: "https://youtu.be/jiSioHckhJo",
-                description: "Commercial feature & product walkthrough for Safras Machinery Weligama."
-            },
-            {
-                title: "Narthanale 2026 — Stage Show Intro",
-                category: "motion",
-                categoryLabel: "Motion & VFX",
-                duration: "2:01",
-                tools: ["After Effects", "Element 3D"],
-                youtubeUrl: "https://youtu.be/lQ7WZuD3UEo",
-                description: "Rhythmic drum sequence, slow-motion rituals, and 3D logo reveal."
-            },
-            {
-                title: "Romantic Pre-Shoot Highlight",
-                category: "wedding",
-                categoryLabel: "Weddings & Events",
-                duration: "4:20",
-                tools: ["Premiere Pro", "Color Grading"],
-                youtubeUrl: "https://youtu.be/xf4mdfLZZag",
-                description: "Emotional couple pre-shoot with slow-motion candid moments."
-            }
-        ];
-
+        let allEdits = [];
         let currentCat = 'all';
 
         function getYtId(url) {
             if (!url) return null;
-            const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
-            return m ? m[1] : null;
+            const m = String(url).match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+            return m ? m[1].toLowerCase() : null;
+        }
+
+        function normalizeTitle(title) {
+            return String(title || "").replace(/\s+/g, " ").trim().toLowerCase();
+        }
+
+        function deduplicateVideos(list) {
+            const seenYtIds = new Set();
+            const seenTitles = new Set();
+            const unique = [];
+
+            for (const item of list) {
+                const ytId = getYtId(item.youtubeUrl);
+                const normTitle = normalizeTitle(item.title);
+
+                if (ytId && seenYtIds.has(ytId)) continue;
+                if (normTitle && seenTitles.has(normTitle)) continue;
+
+                if (ytId) seenYtIds.add(ytId);
+                if (normTitle) seenTitles.add(normTitle);
+                unique.push(item);
+            }
+            return unique;
         }
 
         function renderEdits(cat = currentCat) {
             currentCat = cat;
             const grid = document.getElementById('edits-grid');
+            if (!grid) return;
             grid.innerHTML = '';
-            const list = cat === 'all' ? allEdits : allEdits.filter(e => e.category === cat);
+
+            const list = cat === 'all'
+                ? allEdits
+                : allEdits.filter(e => String(e.category || '').trim().toLowerCase() === cat);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-zinc-400 text-sm py-10">No video edits found in this category.</p>`;
+                return;
+            }
+
             list.forEach(item => {
                 const ytId = getYtId(item.youtubeUrl);
                 const label = item.categoryLabel || item.label || "Video Edit";
                 const desc = item.description || item.desc || "";
+                const thumbSrc = ytId
+                    ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`
+                    : "";
+
                 const card = document.createElement('div');
                 card.className = 'glass-card rounded-2xl overflow-hidden cursor-pointer group';
                 card.onclick = () => playVideo(item);
                 card.innerHTML = `
                     <div class="relative aspect-video bg-zinc-950 overflow-hidden">
-                        <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">
+                        ${thumbSrc ? `<img src="${thumbSrc}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500">` : ""}
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 text-[11px] font-medium text-amber-400">${label}</span>
                         <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/70 text-[11px] font-mono text-zinc-200">${item.duration || 'HD'}</span>
                         <div class="absolute inset-0 flex items-center justify-center">
@@ -211,7 +210,9 @@
 
         function playVideo(item) {
             const ytId = getYtId(item.youtubeUrl);
-            document.getElementById('player-box').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            document.getElementById('player-box').innerHTML = ytId
+                ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                : "";
             document.getElementById('modal-video-title').textContent = item.title;
             document.getElementById('modal-video-desc').textContent = item.description || item.desc || "";
             const modal = document.getElementById('video-modal');
@@ -227,23 +228,59 @@
         window.addEventListener('click', (e) => { if (e.target === document.getElementById('video-modal')) closeVideo(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideo(); });
 
-        // Fetch live videos from Google Sheet
-        async function loadCloudEdits() {
+        function showAdminPreviewBadge() {
+            const banner = document.createElement('div');
+            banner.className = "fixed bottom-4 left-4 z-50 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs shadow-xl flex items-center gap-2";
+            banner.innerHTML = `<i class="fa-solid fa-eye"></i> Admin Preview Mode`;
+            document.body.appendChild(banner);
+        }
+
+        function showComingSoonScreen() {
+            document.body.innerHTML = `
+                <div class="min-h-screen bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Creative on Air</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-2 mb-3">Updating New Content</h1>
+                    <p class="text-zinc-400 text-sm max-w-md mb-7">We are currently curating and uploading fresh video edits to this gallery. Check back soon!</p>
+                    <a href="index.html" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">
+                        ← Back to Home
+                    </a>
+                </div>
+            `;
+        }
+
+        async function initPage() {
+            const isAdmin = sessionStorage.getItem('coa_admin_unlocked') === 'true' || window.location.search.includes('preview=admin');
+            if (isAdmin) {
+                sessionStorage.setItem('coa_admin_unlocked', 'true');
+                showAdminPreviewBadge();
+            }
+
             try {
                 const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio`);
                 const data = await res.json();
-                if (data.status === "success" && Array.isArray(data.videos)) {
-                    const cloudEdits = data.videos.filter(v => v.section === "edits");
-                    if (cloudEdits.length > 0) {
-                        allEdits = [...cloudEdits, ...allEdits];
+                if (data.status === "success") {
+                    const s = data.settings || {};
+                    if (!isAdmin && s[PAGE_KEY] !== "true") {
+                        showComingSoonScreen();
+                        return;
+                    }
+                    if (Array.isArray(data.videos)) {
+                        const editOnly = data.videos.filter(
+                            v => String(v.section || "").trim().toLowerCase() === "edits"
+                        );
+                        allEdits = deduplicateVideos(editOnly);
                         renderEdits(currentCat);
                     }
                 }
-            } catch (e) { console.warn("Using default edits"); }
+            } catch (e) {
+                console.warn("Cloud fetch note:", e);
+            }
         }
 
-        renderEdits();
-        loadCloudEdits();
+        initPage();
     </script>
 </body>
 </html>
