@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Albums | L.K. Yasmith Geesara — Creative on Air</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f59e0b'/><text x='50' y='67' font-family='sans-serif' font-weight='800' font-size='48' fill='%2309090b' text-anchor='middle'>YG</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: #f4f4f5; }
+        .glass-nav { background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .glass-card { background: linear-gradient(145deg, rgba(22, 22, 28, 0.85), rgba(14, 14, 18, 0.95)); border: 1px solid rgba(255, 255, 255, 0.07); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(245, 158, 11, 0.4); transform: translateY(-4px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-zinc-950 font-display font-extrabold text-lg">YG</div>
+                <div>
+                    <span class="font-display font-bold text-white text-sm sm:text-base block leading-tight">Yasmith Geesara</span>
+                    <span class="text-[11px] uppercase tracking-widest text-amber-400">Creative on Air</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="edits.html" class="hover:text-white">Video Edits</a>
+                <a href="photos.html" class="text-amber-400 font-semibold">Photo Albums</a>
+                <a href="index.html#education" class="hover:text-white">Education & Qualifications</a>
+                <a href="index.html#contact" class="hover:text-white">Contact</a>
+            </nav>
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200">
+                <i class="fa-solid fa-arrow-left mr-1.5 text-amber-400"></i> Back to Home
+            </a>
+        </div>
+    </header>
+
+    <section class="pt-14 pb-20 px-4 max-w-6xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Through The Lens • Full Archive</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2 mb-3">All Photography Albums</h1>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mb-8">Browse complete photo collections across street, architecture, events, portraits, and night photography.</p>
+
+        <div id="photos-filter-bar" class="flex flex-wrap gap-2 mb-10">
+            <button onclick="filterPhotos('all', this)" class="p-filter px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs">All Albums</button>
+            <button onclick="filterPhotos('street-architecture', this)" class="p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs">Street & Architecture</button>
+            <button onclick="filterPhotos('events-portraits', this)" class="p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs">Events & Portraits</button>
+            <button onclick="filterPhotos('night-moody', this)" class="p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs">Night & Moody</button>
+        </div>
+
+        <div id="all-albums-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- Album Collection Modal -->
+    <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-lg">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="album-modal-category" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Category</span>
+                        <span class="text-zinc-600">•</span>
+                        <span id="album-modal-count" class="text-[11px] text-zinc-400 font-medium">0 Photos</span>
+                    </div>
+                    <h3 id="album-modal-title" class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">Album Title</h3>
+                </div>
+                <button onclick="closeAlbumModal()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6">
+                <p id="album-modal-desc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed"></p>
+                <div id="album-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Photo Lightbox -->
+    <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
+        <button onclick="closePhotoLightbox()" class="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button onclick="navigatePhoto(-1)" class="absolute left-3 sm:left-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zinc-900/90 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/10 flex items-center justify-center">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="navigatePhoto(1)" class="absolute right-3 sm:right-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zinc-900/90 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/10 flex items-center justify-center">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="relative max-h-[78vh] w-auto overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-zinc-950">
+                <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[78vh] w-auto object-contain">
+            </div>
+            <div class="mt-4 text-center max-w-xl px-4">
+                <span id="lightbox-counter" class="text-[11px] font-bold uppercase tracking-widest text-amber-400">1 / 1</span>
+                <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-white mt-0.5"></h3>
+                <p id="lightbox-meta" class="text-xs text-zinc-400 mt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
+        const PAGE_KEY = "pubPhotos";
+
+        let albumsList = [];
+        let currentCat = "all";
+        let activePhotos = [];
+        let activeTitle = "";
+        let lightboxIdx = 0;
+
+        function slugifyCategory(label) {
+            return String(label || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "general";
+        }
+
+        function extractDriveFileID(url) {
+            if (!url) return null;
+            const match = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        function getDriveImageUrls(driveUrl, size = 1200) {
+            const fileId = extractDriveFileID(driveUrl);
+            if (fileId) {
+                return {
+                    primary: `https://lh3.googleusercontent.com/d/${fileId}=w${size}`,
+                    fallback: `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`
+                };
+            }
+            return { primary: driveUrl, fallback: driveUrl };
+        }
+
+        function renderAlbums(cat = currentCat) {
+            currentCat = cat;
+            const grid = document.getElementById("all-albums-grid");
+            grid.innerHTML = "";
+            const normCat = slugifyCategory(cat);
+            const filtered = cat === "all"
+                ? albumsList
+                : albumsList.filter(a => slugifyCategory(a.category) === normCat || slugifyCategory(a.categoryLabel) === normCat);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-zinc-400 text-sm py-12">No photo albums found in this category.</p>`;
+                return;
+            }
+
+            filtered.forEach(album => {
+                const photos = (album.photos || []).filter(p => p.url && p.url.trim() !== "");
+                const cover = photos[0] ? getDriveImageUrls(photos[0].url, 900) : null;
+                const card = document.createElement("div");
+                card.className = "glass-card rounded-2xl overflow-hidden cursor-pointer group";
+                card.onclick = () => openAlbumModal(album);
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden border-b border-zinc-800/80">
+                        ${cover ? `<img src="${cover.primary}" onerror="this.onerror=null; this.src='${cover.fallback}';" alt="${album.title}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">` : ""}
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/70 text-[10px] font-bold uppercase text-amber-400">${album.categoryLabel || "Album"}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/70 text-[11px] font-semibold text-white">${photos.length} Photos</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-amber-400 transition-colors">${album.title}</h3>
+                            <p class="text-[11px] text-zinc-300 mt-0.5">${album.location || ""}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 text-xs text-zinc-400 line-clamp-1">${album.description || ""}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function bindFilterButtons() {
+            document.querySelectorAll(".p-filter").forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll(".p-filter").forEach(b => {
+                        b.className = "p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs";
+                    });
+                    btn.className = "p-filter px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs";
+                    renderAlbums(btn.dataset.cat || "all");
+                };
+            });
+        }
+
+        function filterPhotos(cat, btn) {
+            document.querySelectorAll(".p-filter").forEach(b => {
+                b.className = "p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs";
+            });
+            btn.className = "p-filter px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs";
+            renderAlbums(cat);
+        }
+
+        function openAlbumModal(album) {
+            activePhotos = (album.photos || []).filter(p => p.url && p.url.trim() !== "");
+            activeTitle = album.title;
+            document.getElementById("album-modal-category").textContent = album.categoryLabel || "Album";
+            document.getElementById("album-modal-title").textContent = album.title;
+            document.getElementById("album-modal-count").textContent = `${activePhotos.length} Photos`;
+            document.getElementById("album-modal-desc").textContent = album.description || "";
+
+            const pGrid = document.getElementById("album-photos-grid");
+            pGrid.innerHTML = activePhotos.map((p, idx) => {
+                const u = getDriveImageUrls(p.url, 800);
+                return `
+                    <div onclick="openLightbox(${idx})" class="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-950 border border-white/10 cursor-pointer group">
+                        <img src="${u.primary}" onerror="this.onerror=null; this.src='${u.fallback}';" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                `;
+            }).join("");
+
+            const m = document.getElementById("album-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeAlbumModal() {
+            const m = document.getElementById("album-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function openLightbox(idx) {
+            lightboxIdx = idx;
+            updateLightbox();
+            const lb = document.getElementById("photo-lightbox");
+            lb.classList.remove("hidden");
+            lb.classList.add("flex");
+        }
+
+        function updateLightbox() {
+            const p = activePhotos[lightboxIdx];
+            if (!p) return;
+            const u = getDriveImageUrls(p.url, 1600);
+            const img = document.getElementById("lightbox-img");
+            img.onerror = function() { this.onerror = null; this.src = u.fallback; };
+            img.src = u.primary;
+            document.getElementById("lightbox-counter").textContent = `${lightboxIdx + 1} / ${activePhotos.length}`;
+            document.getElementById("lightbox-title").textContent = `${activeTitle} — Photo ${lightboxIdx + 1}`;
+            document.getElementById("lightbox-meta").textContent = activeTitle;
+        }
+
+        function navigatePhoto(step) {
+            if (!activePhotos.length) return;
+            lightboxIdx = (lightboxIdx + step + activePhotos.length) % activePhotos.length;
+            updateLightbox();
+        }
+
+        function closePhotoLightbox() {
+            const lb = document.getElementById("photo-lightbox");
+            lb.classList.add("hidden");
+            lb.classList.remove("flex");
+        }
+
+        function showComingSoonScreen() {
+            document.body.innerHTML = `
+                <div class="min-h-screen bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-regular fa-images"></i>
+                    </div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Creative on Air</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-2 mb-3">Updating Photo Albums</h1>
+                    <p class="text-zinc-400 text-sm max-w-md mb-7">We are currently curating and uploading fresh photo collections. Check back soon!</p>
+                    <a href="index.html" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">← Back to Home</a>
+                </div>
+            `;
+        }
+
+        async function initPhotosPage() {
+            const isAdmin = sessionStorage.getItem("coa_admin_unlocked") === "true" || window.location.search.includes("preview=admin");
+            if (isAdmin) sessionStorage.setItem("coa_admin_unlocked", "true");
+
+            try {
+                const res = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?action=portfolio`);
+                const data = await res.json();
+                if (data.status === "success") {
+                    const s = data.settings || {};
+                    if (!isAdmin && s[PAGE_KEY] === "false") {
+                        showComingSoonScreen();
+                        return;
+                    }
+                    if (s.albumCategories) {
+                        const cats = s.albumCategories.split(",").map(x => x.trim()).filter(Boolean);
+                        const bar = document.getElementById("photos-filter-bar");
+                        if (bar && cats.length > 0) {
+                            bar.innerHTML = `<button data-cat="all" class="p-filter px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs">All Albums</button>` +
+                                cats.map(c => `<button data-cat="${slugifyCategory(c)}" class="p-filter px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 text-xs">${c}</button>`).join("");
+                            bindFilterButtons();
+                        }
+                    }
+                    if (Array.isArray(data.albums)) {
+                        const seen = new Set();
+                        albumsList = data.albums.filter(a => {
+                            const key = String(a.title || "").trim().toLowerCase();
+                            if (seen.has(key)) return false;
+                            seen.add(key);
+                            return true;
+                        });
+                        renderAlbums("all");
+                    }
+                }
+            } catch (e) {
+                console.warn("Photos fetch note:", e);
+            }
+        }
+
+        initPhotosPage();
+        
+    </script>
+    <script>
+        (function() {
+            const warningModal = document.getElementById('security-warning-modal');
+            const warningMsg = document.getElementById('security-warning-msg');
+
+            function triggerSecurityWarning(customReason) {
+                if (customReason) {
+                    warningMsg.innerHTML = `<strong class="text-red-400 block mb-1.5">${customReason}</strong>All photographs and visual works are protected by copyright under <strong class="text-white">L.K. Yasmith Geesara (Creative on Air)</strong>. Unauthorized downloading or capturing is prohibited.`;
+                }
+                document.body.classList.add('security-blur');
+                warningModal.classList.remove('hidden');
+                warningModal.classList.add('flex');
+            }
+
+            window.dismissSecurityWarning = function() {
+                document.body.classList.remove('security-blur');
+                warningModal.classList.add('hidden');
+                warningModal.classList.remove('flex');
+            };
+
+            document.addEventListener('contextmenu', function(e) {
+                if (e.target.tagName === 'IMG' || e.target.closest('#albums-grid') || e.target.closest('#album-modal') || e.target.closest('#photo-lightbox')) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Right-Click & Image Saving Disabled!");
+                }
+            });
+
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'PrintScreen') {
+                    navigator.clipboard && navigator.clipboard.writeText('Protected Content - Creative on Air');
+                    triggerSecurityWarning("⚠️ Screenshot Attempt Detected!");
+                }
+                if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'u')) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Saving or Copying Source Code is Disabled!");
+                }
+                if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+                    e.preventDefault();
+                    triggerSecurityWarning("⚠️ Developer Tools Restricted!");
+                }
+                if (e.shiftKey && e.metaKey && e.key.toLowerCase() === 's') {
+                    triggerSecurityWarning("⚠️ Screen Capture Attempt Detected!");
+                }
+            });
+
+            window.addEventListener('blur', function() {
+                const isLightboxOpen = !document.getElementById('photo-lightbox').classList.contains('hidden');
+                const isAlbumOpen = !document.getElementById('album-modal').classList.contains('hidden');
+                if (isLightboxOpen || isAlbumOpen) {
+                    document.body.classList.add('security-blur');
+                }
+            });
+
+            window.addEventListener('focus', function() {
+                if (warningModal.classList.contains('hidden')) {
+                    document.body.classList.remove('security-blur');
+                }
+            });
+
+            function applyWatermarks() {
+                const targets = document.querySelectorAll('#albums-grid .aspect-\\[4\\/3\\], #album-photos-grid > div, #photo-lightbox .relative');
+                targets.forEach(container => {
+                    if (!container.querySelector('.coa-watermark-overlay')) {
+                        const overlay = document.createElement('div');
+                        overlay.className = 'coa-watermark-overlay';
+                        overlay.innerHTML = `<span class="coa-watermark-text">© Creative on Air</span>`;
+                        container.appendChild(overlay);
+                    }
+                });
+            }
+
+            applyWatermarks();
+            const observer = new MutationObserver(applyWatermarks);
+            observer.observe(document.body, { childList: true, subtree: true });
+        })();
+    </script>
+</body>
+</html>

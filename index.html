@@ -354,9 +354,8 @@
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
                 <a href="index.html#services" class="hover:text-white transition-colors">Services</a>
                 <a href="edits.html" class="hover:text-amber-400 transition-colors">Video Edits</a>
-                <a href="reels.html" class="hover:text-amber-400 transition-colors">Reels</a>
-                <a href="bts.html" class="hover:text-amber-400 transition-colors">Behind The Scenes</a>
-                <a href="index.html#photography" class="hover:text-white transition-colors">Photos</a>
+                <a href="photos.html" class="hover:text-amber-400 transition-colors">Photos</a>
+                <a href="index.html#education" class="hover:text-amber-400 transition-colors">Education & Qualifications</a>
                 <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
             </nav>
 
@@ -382,15 +381,10 @@
                 <span>Video Edits</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
-            <a href="reels.html" class="block text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center justify-between">
-                <span>Reels (9:16)</span>
+            <a href="photos.html" class="block text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center justify-between">
+                <span>Photo Albums</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
-            <a href="bts.html" class="block text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center justify-between">
-                <span>Behind The Scenes</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-            <a href="index.html#photography" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Photo Albums</a>
             <a href="index.html#about" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">About & Production Gear</a>
             <a href="index.html#education" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Education & Qualifications</a>
             <a href="index.html#contact" class="block text-sm font-medium text-zinc-300 hover:text-amber-400">Contact</a>
@@ -602,6 +596,19 @@
                     <i class="fa-solid fa-arrow-right text-xs text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
                 </a>
 
+                <a href="photos.html" class="glass-card rounded-2xl p-5 flex items-center justify-between group">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-regular fa-images"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-white group-hover:text-amber-400 transition-colors">All Photo Albums</h4>
+                            <p class="text-[11px] text-zinc-400">Browse full photography archive</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-xs text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
+                </a>
+
                 <a href="reels.html" class="glass-card rounded-2xl p-5 flex items-center justify-between group">
                     <div class="flex items-center gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center">
@@ -610,19 +617,6 @@
                         <div>
                             <h4 class="font-display font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Cinematic Reels</h4>
                             <p class="text-[11px] text-zinc-400">9:16 vertical storytelling</p>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-right text-xs text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
-                </a>
-
-                <a href="bts.html" class="glass-card rounded-2xl p-5 flex items-center justify-between group">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <i class="fa-solid fa-camera-retro"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Behind The Scenes</h4>
-                            <p class="text-[11px] text-zinc-400">On-set gear & BTS clips</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-arrow-right text-xs text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
@@ -642,9 +636,9 @@
 
                 <div class="flex flex-wrap gap-2">
                     <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Videos</button>
-                    <button data-filter="commercial" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Commercial & Ads</button>
-                    <button data-filter="wedding" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Weddings & Events</button>
-                    <button data-filter="motion" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Motion & Design</button>
+                    <button data-filter="commercial-ads" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Commercial & Ads</button>
+                    <button data-filter="weddings-events" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Weddings & Events</button>
+                    <button data-filter="motion-design" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Motion & Design</button>
                 </div>
             </div>
 
@@ -682,14 +676,22 @@
                 <!-- Album Category Filter Buttons -->
                 <div class="flex flex-wrap gap-2">
                     <button data-photo-filter="all" class="photo-filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Albums</button>
-                    <button data-photo-filter="street" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Street & Architecture</button>
-                    <button data-photo-filter="events" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Events & Portraits</button>
-                    <button data-photo-filter="night" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Night & Moody</button>
+                    <button data-photo-filter="street-architecture" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Street & Architecture</button>
+                    <button data-photo-filter="events-portraits" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Events & Portraits</button>
+                    <button data-photo-filter="night-moody" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">Night & Moody</button>
                 </div>
             </div>
 
             <!-- Photo Albums Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="albums-grid"></div>
+
+            <!-- View All Photo Albums CTA -->
+            <div class="mt-12 text-center reveal">
+                <a href="photos.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/20">
+                    <span>View All Photo Albums</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -935,6 +937,7 @@
                 <p>© 2026 L.K. Yasmith Geesara | <span class="text-zinc-300 font-medium">Creative on Air</span>. All rights reserved.</p>
                 <div class="flex items-center gap-5">
                     <a href="edits.html" class="hover:text-amber-400 transition-colors">Video Edits</a>
+                    <a href="photos.html" class="hover:text-amber-400 transition-colors">Photo Albums</a>
                     <a href="reels.html" class="hover:text-amber-400 transition-colors">Reels</a>
                     <a href="bts.html" class="hover:text-amber-400 transition-colors">Behind The Scenes</a>
                 </div>
@@ -1196,6 +1199,14 @@
         let CV_DRIVE_LINK = "https://drive.google.com/file/d/1-N4g5rFEy6atVK5i5tgctakgSXcB_hAG/view?usp=drive_link";
         const PORTRAIT_DRIVE_LINK = "https://drive.google.com/file/d/1eGe-cgs_4uxwYpBCUD6asMQgu2H3rH-_/view?usp=drive_link";
 
+        function slugifyCategory(label) {
+            return String(label || "")
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "general";
+        }
+
         function extractDriveFileID(url) {
             if (!url) return null;
             const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1246,7 +1257,7 @@
             {
                 id: 1,
                 title: "Class — Cinematic Highlight Video",
-                category: "commercial",
+                category: "commercial-ads",
                 categoryLabel: "Commercial & Ads",
                 duration: "2:08 • 24fps Cinema",
                 tools: ["Premiere Pro", "Sony ZV-E10"],
@@ -1259,7 +1270,7 @@
             {
                 id: 2,
                 title: "Shop — Safras Shop promotion",
-                category: "commercial",
+                category: "commercial-ads",
                 categoryLabel: "Commercial & Ads",
                 duration: "6:50 • Vertical",
                 tools: ["DaVinci Resolve", "DJI RS 4 Mini", "Cinema LUTs"],
@@ -1272,7 +1283,7 @@
             {
                 id: 3,
                 title: "Dance Academy — Stage Show Intro & Breakdown",
-                category: "motion",
+                category: "motion-design",
                 categoryLabel: "Motion & Design",
                 duration: "2:01 • Multi-Layer Edit",
                 tools: ["After Effects", "Premiere Pro", "Beat Sync"],
@@ -1285,7 +1296,7 @@
             {
                 id: 4,
                 title: "Romantic Pre-Shoot — Highlight Film",
-                category: "wedding",
+                category: "weddings-events",
                 categoryLabel: "Weddings & Events",
                 duration: "4:20 • 24fps Cinema",
                 tools: ["Premiere Pro", "Sony ZV-E10", "Color Grading"],
@@ -1298,7 +1309,7 @@
             {
                 id: 5,
                 title: "Grand Shop Opening — Brand Launch Recap",
-                category: "commercial",
+                category: "commercial-ads",
                 categoryLabel: "Commercial & Ads",
                 duration: "1:00 • Vertical",
                 tools: ["Premiere Pro", "DJI RS 4 Mini", "Motion Titles"],
@@ -1311,7 +1322,7 @@
             {
                 id: 6,
                 title: "Tuition class Ads",
-                category: "motion",
+                category: "motion-design",
                 categoryLabel: "Motion & Design",
                 duration: "1:00",
                 tools: ["Photoshop", "Premiere Pro", "After Effects"],
@@ -1327,7 +1338,7 @@
             {
                 id: 1,
                 title: "Galle Fort — Street & Architecture",
-                category: "street",
+                category: "street-architecture",
                 categoryLabel: "Street & Architecture",
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
@@ -1349,8 +1360,8 @@
             {
                 id: 2,
                 title: "Street Photography",
-                category: "street",
-                categoryLabel: "Street",
+                category: "street-architecture",
+                categoryLabel: "Street & Architecture",
                 location: "Train • Sony ZV-E10",
                 description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
                 photos: parseDriveLinks(`
@@ -1364,7 +1375,7 @@
             {
                 id: 3,
                 title: "Stage Show & Cultural",
-                category: "events",
+                category: "events-portraits",
                 categoryLabel: "Events & Portraits",
                 location: "Live Stage • 70-200mm f/2.8",
                 description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
@@ -1386,7 +1397,7 @@
             {
                 id: 4,
                 title: "Galle Fort —Morning Vibe",
-                category: "street",
+                category: "street-architecture",
                 categoryLabel: "Street & Architecture",
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
@@ -1397,7 +1408,7 @@
             {
                 id: 5,
                 title: "Monochrome",
-                category: "night",
+                category: "night-moody",
                 categoryLabel: "Night & Moody",
                 location: "Long Exposure",
                 description: "Slow-shutter, light trails, and low-key monochrome photography experiments.",
@@ -1412,8 +1423,8 @@
 
         function extractYouTubeID(url) {
             if (!url) return null;
-            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
-            const match = url.match(regExp);
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i;
+            const match = String(url).trim().match(regExp);
             return match ? match[1] : null;
         }
 
@@ -1421,15 +1432,16 @@
 
         function renderProjects(filter = 'all') {
             projectsGrid.innerHTML = '';
+            const normFilter = slugifyCategory(filter);
             const filtered = filter === 'all' 
                 ? projectsData 
-                : projectsData.filter(p => p.category === filter);
+                : projectsData.filter(p => slugifyCategory(p.category) === normFilter || slugifyCategory(p.categoryLabel) === normFilter);
 
             filtered.forEach(project => {
                 const ytId = extractYouTubeID(project.youtubeUrl);
                 const thumbHtml = ytId 
                     ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${project.title}" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500">`
-                    : `<i class="fa-solid ${project.icon} absolute -right-4 -bottom-4 text-7xl text-white/[0.04] group-hover:scale-110 transition-transform duration-500"></i>`;
+                    : `<i class="fa-solid ${project.icon || 'fa-video'} absolute -right-4 -bottom-4 text-7xl text-white/[0.04] group-hover:scale-110 transition-transform duration-500"></i>`;
 
                 const card = document.createElement('div');
                 card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
@@ -1437,7 +1449,7 @@
 
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-48 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between overflow-hidden border-b border-zinc-800/80">
+                        <div class="relative h-48 bg-gradient-to-br ${project.gradient || 'from-amber-900/60 via-zinc-900 to-zinc-950'} p-6 flex flex-col justify-between overflow-hidden border-b border-zinc-800/80">
                             ${thumbHtml}
                             <div class="flex items-center justify-between z-10">
                                 <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[11px] font-medium text-zinc-200">
@@ -1473,17 +1485,20 @@
 
         renderProjects('all');
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-amber-500', 'text-zinc-950');
-                    b.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+        function bindVideoFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-zinc-950');
+                        b.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                    });
+                    btn.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                    btn.classList.add('bg-amber-500', 'text-zinc-950');
+                    renderProjects(btn.dataset.filter);
                 });
-                btn.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
-                btn.classList.add('bg-amber-500', 'text-zinc-950');
-                renderProjects(btn.dataset.filter);
             });
-        });
+        }
+        bindVideoFilterButtons();
 
         const albumsGrid = document.getElementById('albums-grid');
         let activeAlbumPhotos = [];
@@ -1492,9 +1507,10 @@
 
         function renderPhotoAlbums(filter = 'all') {
             albumsGrid.innerHTML = '';
+            const normFilter = slugifyCategory(filter);
             const filtered = filter === 'all' 
                 ? photoAlbumsData 
-                : photoAlbumsData.filter(a => a.category === filter);
+                : photoAlbumsData.filter(a => slugifyCategory(a.category) === normFilter || slugifyCategory(a.categoryLabel) === normFilter);
 
             filtered.forEach(album => {
                 const validPhotos = (album.photos || []).filter(p => p.url && p.url.trim() !== '');
@@ -1565,17 +1581,20 @@
 
         renderPhotoAlbums('all');
 
-        document.querySelectorAll('.photo-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.photo-filter-btn').forEach(b => {
-                    b.classList.remove('bg-amber-500', 'text-zinc-950');
-                    b.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+        function bindPhotoFilterButtons() {
+            document.querySelectorAll('.photo-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.photo-filter-btn').forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-zinc-950');
+                        b.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                    });
+                    btn.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+                    btn.classList.add('bg-amber-500', 'text-zinc-950');
+                    renderPhotoAlbums(btn.dataset.photoFilter);
                 });
-                btn.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
-                btn.classList.add('bg-amber-500', 'text-zinc-950');
-                renderPhotoAlbums(btn.dataset.photoFilter);
             });
-        });
+        }
+        bindPhotoFilterButtons();
 
         const albumModal = document.getElementById('album-modal');
         const albumPhotosGrid = document.getElementById('album-photos-grid');
@@ -1980,17 +1999,48 @@
                 // 1. Apply Home Page Settings from Admin Panel
                 const s = data.settings || {};
                 const isAdminPreview = sessionStorage.getItem('coa_admin_unlocked') === 'true' || window.location.search.includes('preview=admin');
-if (!isAdminPreview) {
-    if (s.pubEdits !== "true") {
-        document.querySelectorAll('a[href="edits.html"]').forEach(el => el.style.display = 'none');
-    }
-    if (s.pubReels !== "true") {
-        document.querySelectorAll('a[href="reels.html"]').forEach(el => el.style.display = 'none');
-    }
-    if (s.pubBts !== "true") {
-        document.querySelectorAll('a[href="bts.html"]').forEach(el => el.style.display = 'none');
-    }
-}
+                if (!isAdminPreview) {
+                    if (s.pubEdits !== "true") {
+                        document.querySelectorAll('a[href="edits.html"]').forEach(el => el.style.display = 'none');
+                    }
+                    if (s.pubReels !== "true") {
+                        document.querySelectorAll('a[href="reels.html"]').forEach(el => el.style.display = 'none');
+                    }
+                    if (s.pubBts !== "true") {
+                        document.querySelectorAll('a[href="bts.html"]').forEach(el => el.style.display = 'none');
+                    }
+                    if (s.pubPhotos === "false") {
+                        document.querySelectorAll('a[href="photos.html"]').forEach(el => el.style.display = 'none');
+                    }
+                }
+
+                // Dynamic Video Filter Buttons
+                if (s.videoCategories) {
+                    const vCats = s.videoCategories.split(",").map(x => x.trim()).filter(Boolean);
+                    const workFilterWrap = document.querySelector('#work .flex.flex-wrap.gap-2');
+                    if (workFilterWrap && vCats.length > 0) {
+                        workFilterWrap.innerHTML = `<button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Videos</button>` +
+                            vCats.map(label => {
+                                const slug = slugifyCategory(label);
+                                return `<button data-filter="${slug}" class="filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">${label}</button>`;
+                            }).join('');
+                        bindVideoFilterButtons();
+                    }
+                }
+
+                // Dynamic Photo Album Filter Buttons
+                if (s.albumCategories) {
+                    const aCats = s.albumCategories.split(",").map(x => x.trim()).filter(Boolean);
+                    const photoFilterWrap = document.querySelector('#photography .flex.flex-wrap.gap-2');
+                    if (photoFilterWrap && aCats.length > 0) {
+                        photoFilterWrap.innerHTML = `<button data-photo-filter="all" class="photo-filter-btn px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-xs transition-all">All Albums</button>` +
+                            aCats.map(label => {
+                                const slug = slugifyCategory(label);
+                                return `<button data-photo-filter="${slug}" class="photo-filter-btn px-4 py-2 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white font-semibold text-xs transition-all">${label}</button>`;
+                            }).join('');
+                        bindPhotoFilterButtons();
+                    }
+                }
 
                 if (s.heroRoles) {
                     const el = document.getElementById('hero-roles-text');
@@ -2027,12 +2077,20 @@ if (!isAdminPreview) {
 
                 // 2. Load ONLY Videos marked "onHome === 'yes'" into Selected Video Work (No duplicates)
                 if (Array.isArray(data.videos) && data.videos.length > 0) {
+                    const seenVidKeys = new Set();
                     const homeFeaturedVideos = data.videos
                         .filter(v => v.onHome === "yes")
+                        .filter(v => {
+                            const ytId = extractYouTubeID(v.youtubeUrl);
+                            const key = ytId ? `yt_${ytId.toLowerCase()}` : `t_${String(v.title || "").trim().toLowerCase()}`;
+                            if (seenVidKeys.has(key)) return false;
+                            seenVidKeys.add(key);
+                            return true;
+                        })
                         .map(v => ({
                             id: v.id,
                             title: v.title,
-                            category: v.category || "commercial",
+                            category: slugifyCategory(v.category || v.categoryLabel || "commercial"),
                             categoryLabel: v.categoryLabel || "Featured",
                             duration: v.duration || "HD",
                             tools: v.tools || ["Creative on Air"],
@@ -2050,7 +2108,16 @@ if (!isAdminPreview) {
 
                 // 3. Load ONLY Photo Albums marked "onHome === 'yes'" into Photography Albums (No duplicates)
                 if (Array.isArray(data.albums) && data.albums.length > 0) {
-                    const homeFeaturedAlbums = data.albums.filter(a => a.onHome === "yes");
+                    const seenAlbKeys = new Set();
+                    const homeFeaturedAlbums = data.albums
+                        .filter(a => a.onHome === "yes")
+                        .filter(a => {
+                            const key = `a_${String(a.title || "").trim().toLowerCase()}`;
+                            if (seenAlbKeys.has(key)) return false;
+                            seenAlbKeys.add(key);
+                            return true;
+                        });
+
                     photoAlbumsData.length = 0;
                     photoAlbumsData.push(...homeFeaturedAlbums);
                     renderPhotoAlbums('all');
@@ -2284,3 +2351,5 @@ if (!isAdminPreview) {
     <!-- ========================================== -->
 </body>
 </html>
+
+

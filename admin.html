@@ -411,9 +411,9 @@
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Category</label>
                                 <select id="cms-vid-category" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                                    <option value="commercial|Commercial & Ads">Commercial & Ads</option>
-                                    <option value="wedding|Weddings & Events">Weddings & Events</option>
-                                    <option value="motion|Motion & Design">Motion & Design</option>
+                                    <option value="commercial-ads|Commercial & Ads">Commercial & Ads</option>
+                                    <option value="weddings-events|Weddings & Events">Weddings & Events</option>
+                                    <option value="motion-design|Motion & Design">Motion & Design</option>
                                 </select>
                             </div>
                         </div>
@@ -484,9 +484,9 @@
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Album Category</label>
                                 <select id="cms-alb-category" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
-                                    <option value="street|Street & Architecture">Street & Architecture</option>
-                                    <option value="events|Events & Portraits">Events & Portraits</option>
-                                    <option value="night|Night & Moody">Night & Moody</option>
+                                    <option value="street-architecture|Street & Architecture">Street & Architecture</option>
+                                    <option value="events-portraits|Events & Portraits">Events & Portraits</option>
+                                    <option value="night-moody|Night & Moody">Night & Moody</option>
                                 </select>
                             </div>
                             <div>
@@ -576,7 +576,7 @@
             <div class="border-b border-zinc-800 pb-5">
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-400">No-Code Site Control</span>
                 <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Page Visibility & Home Page Settings</h1>
-                <p class="text-xs text-zinc-400 mt-1">Control which pages are public or hidden while you update content, and edit Home Page details.</p>
+                <p class="text-xs text-zinc-400 mt-1">Control which pages are public or hidden while you update content, add custom categories, and edit Home Page details.</p>
             </div>
 
             <form onsubmit="saveHomeSettingsForm(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
@@ -588,7 +588,7 @@
                         <p class="text-[11px] text-zinc-400 mt-1">Uncheck any page to hide its tabs from visitors (shows "Updating Content" screen). Use <strong class="text-amber-400">Preview Page</strong> to inspect it yourself before making it Public.</p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -598,6 +598,19 @@
                                 <input type="checkbox" id="set-pub-edits" onchange="updateVisibilityLabels()" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
                             </div>
                             <a href="edits.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-eye"></i> Preview Page
+                            </a>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Photo Albums</span>
+                                    <span id="lbl-status-photos" class="text-[10px] font-bold text-emerald-400">Public (Live)</span>
+                                </div>
+                                <input type="checkbox" id="set-pub-photos" checked onchange="updateVisibilityLabels()" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                            </div>
+                            <a href="photos.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
                                 <i class="fa-solid fa-eye"></i> Preview Page
                             </a>
                         </div>
@@ -626,6 +639,38 @@
                             <a href="bts.html?preview=admin" target="_blank" class="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[11px] text-amber-400 font-semibold flex items-center justify-center gap-1.5 transition-colors">
                                 <i class="fa-solid fa-eye"></i> Preview Page
                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1B. CUSTOM CATEGORIES FOR VIDEOS & PHOTO ALBUMS -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1B. Custom Categories (Videos & Photo Albums)</h3>
+                        <p class="text-[11px] text-zinc-400 mt-1">Add or remove categories here. They automatically update Video/Album dropdowns and Website filter buttons.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                            <span class="text-xs font-bold text-amber-400 block">Video Categories</span>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-vid-cat-input" placeholder="e.g. Tuition Class / Food" class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                <button type="button" onclick="addCustomCategory('video')" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs">
+                                    + Add
+                                </button>
+                            </div>
+                            <div id="admin-vid-cat-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
+                            <span class="text-xs font-bold text-emerald-400 block">Photo Album Categories</span>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-alb-cat-input" placeholder="e.g. Travel / Studio / Nature" class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                <button type="button" onclick="addCustomCategory('album')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs">
+                                    + Add
+                                </button>
+                            </div>
+                            <div id="admin-alb-cat-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
                         </div>
                     </div>
                 </div>
@@ -719,13 +764,112 @@
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
 
         // ==========================================
+        // CUSTOM CATEGORIES STATE (VIDEOS & PHOTO ALBUMS)
+        // ==========================================
+        let customVideoCategories = ["Commercial & Ads", "Weddings & Events", "Motion & Design"];
+        let customAlbumCategories = ["Street & Architecture", "Events & Portraits", "Night & Moody"];
+
+        function slugifyCategory(label) {
+            return String(label || "")
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "general";
+        }
+
+        function renderAdminCategoryTags() {
+            const vidBox = document.getElementById('admin-vid-cat-tags');
+            const albBox = document.getElementById('admin-alb-cat-tags');
+
+            if (vidBox) {
+                vidBox.innerHTML = customVideoCategories.map((cat, idx) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-200">
+                        <span>${cat}</span>
+                        <button type="button" onclick="removeCustomCategory('video', ${idx})" class="text-zinc-500 hover:text-red-400 text-[10px]">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `).join('');
+            }
+
+            if (albBox) {
+                albBox.innerHTML = customAlbumCategories.map((cat, idx) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-200">
+                        <span>${cat}</span>
+                        <button type="button" onclick="removeCustomCategory('album', ${idx})" class="text-zinc-500 hover:text-red-400 text-[10px]">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `).join('');
+            }
+
+            syncCategoryDropdowns();
+        }
+
+        function syncCategoryDropdowns() {
+            const vidSelect = document.getElementById('cms-vid-category');
+            if (vidSelect) {
+                const currentVal = vidSelect.value;
+                vidSelect.innerHTML = customVideoCategories
+                    .map(label => `<option value="${slugifyCategory(label)}|${label}">${label}</option>`)
+                    .join('');
+                if (currentVal && [...vidSelect.options].some(o => o.value === currentVal)) {
+                    vidSelect.value = currentVal;
+                }
+            }
+
+            const albSelect = document.getElementById('cms-alb-category');
+            if (albSelect) {
+                const currentAlbVal = albSelect.value;
+                albSelect.innerHTML = customAlbumCategories
+                    .map(label => `<option value="${slugifyCategory(label)}|${label}">${label}</option>`)
+                    .join('');
+                if (currentAlbVal && [...albSelect.options].some(o => o.value === currentAlbVal)) {
+                    albSelect.value = currentAlbVal;
+                }
+            }
+        }
+
+        function addCustomCategory(type) {
+            if (type === 'video') {
+                const inp = document.getElementById('new-vid-cat-input');
+                const val = (inp.value || "").trim();
+                if (!val) return;
+                if (!customVideoCategories.some(c => c.toLowerCase() === val.toLowerCase())) {
+                    customVideoCategories.push(val);
+                }
+                inp.value = "";
+            } else {
+                const inp = document.getElementById('new-alb-cat-input');
+                const val = (inp.value || "").trim();
+                if (!val) return;
+                if (!customAlbumCategories.some(c => c.toLowerCase() === val.toLowerCase())) {
+                    customAlbumCategories.push(val);
+                }
+                inp.value = "";
+            }
+            renderAdminCategoryTags();
+        }
+
+        function removeCustomCategory(type, index) {
+            if (type === 'video') {
+                if (customVideoCategories.length <= 1) return alert("At least 1 video category is required.");
+                customVideoCategories.splice(index, 1);
+            } else {
+                if (customAlbumCategories.length <= 1) return alert("At least 1 album category is required.");
+                customAlbumCategories.splice(index, 1);
+            }
+            renderAdminCategoryTags();
+        }
+
+        // ==========================================
         // DEFAULT INDEX.HTML VIDEOS & PHOTO ALBUMS (For One-Click Import into CMS)
         // ==========================================
         const INDEX_DEFAULT_VIDEOS = [
             {
                 section: "edits",
                 title: "Class — Cinematic Highlight Video",
-                category: "commercial",
+                category: "commercial-ads",
                 categoryLabel: "Commercial & Ads",
                 duration: "2:08 • 24fps Cinema",
                 tools: "Premiere Pro, Sony ZV-E10",
@@ -736,7 +880,7 @@
             {
                 section: "edits",
                 title: "Shop — Safras Shop promotion",
-                category: "commercial",
+                category: "commercial-ads",
                 categoryLabel: "Commercial & Ads",
                 duration: "6:50 • Vertical",
                 tools: "DaVinci Resolve, DJI RS 4 Mini, Cinema LUTs",
@@ -747,7 +891,7 @@
             {
                 section: "edits",
                 title: "Dance Academy — Stage Show Intro & Breakdown",
-                category: "motion",
+                category: "motion-design",
                 categoryLabel: "Motion & Design",
                 duration: "2:01 • Multi-Layer Edit",
                 tools: "After Effects, Premiere Pro, Beat Sync",
@@ -758,7 +902,7 @@
             {
                 section: "edits",
                 title: "Romantic Pre-Shoot — Highlight Film",
-                category: "wedding",
+                category: "weddings-events",
                 categoryLabel: "Weddings & Events",
                 duration: "4:20 • 24fps Cinema",
                 tools: "Premiere Pro, Sony ZV-E10, Color Grading",
@@ -769,8 +913,8 @@
             {
                 section: "reels",
                 title: "Grand Shop Opening — Brand Launch Recap",
-                category: "commercial",
-                categoryLabel: "Commercial Reel",
+                category: "commercial-ads",
+                categoryLabel: "Commercial & Ads",
                 duration: "1:00 • Vertical",
                 tools: "Premiere Pro, DJI RS 4 Mini, Motion Titles",
                 youtubeUrl: "https://youtube.com/shorts/mykHP_phdds?feature=share",
@@ -780,7 +924,7 @@
             {
                 section: "edits",
                 title: "Tuition class Ads",
-                category: "motion",
+                category: "motion-design",
                 categoryLabel: "Motion & Design",
                 duration: "1:00",
                 tools: "Photoshop, Premiere Pro, After Effects",
@@ -793,7 +937,7 @@
         const INDEX_DEFAULT_ALBUMS = [
             {
                 title: "Galle Fort — Street & Architecture",
-                category: "street",
+                category: "street-architecture",
                 categoryLabel: "Street & Architecture",
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
@@ -802,8 +946,8 @@
             },
             {
                 title: "Street Photography",
-                category: "street",
-                categoryLabel: "Street",
+                category: "street-architecture",
+                categoryLabel: "Street & Architecture",
                 location: "Train • Sony ZV-E10",
                 description: "Raw, unscripted street photography capturing fleeting everyday moments, authentic emotions, and dramatic natural light across bustling cityscapes.",
                 photoLinks: "https://drive.google.com/file/d/1vu6pWb4mvbPPA8BHn1WtATmNiLefSuqc/view?usp=drive_link, https://drive.google.com/file/d/1q5ANVytAkB5dkZlkcnLYlht8Ip8_nA9K/view?usp=drive_link, https://drive.google.com/file/d/12pKgkI2unEYU2b99afM4vX4BCvQWiGYz/view?usp=drive_link, https://drive.google.com/file/d/14j3uGRsJyo0v8IXjnhi6oM2zF278ZWlC/view?usp=drive_link, https://drive.google.com/file/d/15WoNJiFoahAuFtq3B-5dSLLXS3l9_Hp9/view?usp=drive_link",
@@ -811,7 +955,7 @@
             },
             {
                 title: "Stage Show & Cultural",
-                category: "events",
+                category: "events-portraits",
                 categoryLabel: "Events & Portraits",
                 location: "Live Stage • 70-200mm f/2.8",
                 description: "Expressive low-light stage photography and monochrome studio portraits capturing traditional performance energy and dramatic rim lighting.",
@@ -820,7 +964,7 @@
             },
             {
                 title: "Galle Fort —Morning Vibe",
-                category: "street",
+                category: "street-architecture",
                 categoryLabel: "Street & Architecture",
                 location: "Galle Fort • Sony ZV-E10",
                 description: "A curated street and architectural photography collection exploring colonial ramparts, coastal light, and candid walks through Galle Fort.",
@@ -829,7 +973,7 @@
             },
             {
                 title: "Monochrome",
-                category: "night",
+                category: "night-moody",
                 categoryLabel: "Night & Moody",
                 location: "Long Exposure",
                 description: "Slow-shutter, light trails, and low-key monochrome photography experiments.",
@@ -1345,26 +1489,7 @@
         let currentCMSAlbumFilter = 'all';
 
         function updateVideoCategories() {
-            const sec = document.getElementById('cms-vid-section').value;
-            const catSelect = document.getElementById('cms-vid-category');
-            if (sec === 'edits') {
-                catSelect.innerHTML = `
-                    <option value="commercial|Commercial & Ads">Commercial & Ads</option>
-                    <option value="wedding|Weddings & Events">Weddings & Events</option>
-                    <option value="motion|Motion & Design">Motion & Design</option>
-                `;
-            } else if (sec === 'reels') {
-                catSelect.innerHTML = `
-                    <option value="commercial|Commercial Reel">Commercial Reel</option>
-                    <option value="wedding|Wedding / Event Reel">Wedding / Event Reel</option>
-                    <option value="cinematic|Cinematic / Color Grade">Cinematic / Color Grade</option>
-                `;
-            } else {
-                catSelect.innerHTML = `
-                    <option value="bts|On-Set BTS">On-Set BTS</option>
-                    <option value="studio|Studio / Editing Breakdown">Studio / Editing Breakdown</option>
-                `;
-            }
+            syncCategoryDropdowns();
         }
 
         function startEditVideo(id) {
@@ -1373,13 +1498,17 @@
 
             document.getElementById('cms-vid-edit-id').value = vid.id;
             document.getElementById('cms-vid-section').value = vid.section;
-            updateVideoCategories();
+            syncCategoryDropdowns();
 
-            const catVal = `${vid.category}|${vid.categoryLabel}`;
+            const catVal = `${slugifyCategory(vid.category || vid.categoryLabel)}|${vid.categoryLabel || vid.category}`;
             const catSelect = document.getElementById('cms-vid-category');
-            if ([...catSelect.options].some(o => o.value === catVal)) {
-                catSelect.value = catVal;
+            if (![...catSelect.options].some(o => o.value === catVal) && (vid.categoryLabel || vid.category)) {
+                const opt = document.createElement('option');
+                opt.value = catVal;
+                opt.textContent = vid.categoryLabel || vid.category;
+                catSelect.appendChild(opt);
             }
+            catSelect.value = catVal;
 
             document.getElementById('cms-vid-title').value = vid.title;
             document.getElementById('cms-vid-url').value = vid.youtubeUrl;
@@ -1455,12 +1584,17 @@
 
             document.getElementById('cms-alb-edit-id').value = alb.id;
             document.getElementById('cms-alb-title').value = alb.title;
+            syncCategoryDropdowns();
 
-            const catVal = `${alb.category}|${alb.categoryLabel}`;
+            const catVal = `${slugifyCategory(alb.category || alb.categoryLabel)}|${alb.categoryLabel || alb.category}`;
             const catSelect = document.getElementById('cms-alb-category');
-            if ([...catSelect.options].some(o => o.value === catVal)) {
-                catSelect.value = catVal;
+            if (![...catSelect.options].some(o => o.value === catVal) && (alb.categoryLabel || alb.category)) {
+                const opt = document.createElement('option');
+                opt.value = catVal;
+                opt.textContent = alb.categoryLabel || alb.category;
+                catSelect.appendChild(opt);
             }
+            catSelect.value = catVal;
 
             document.getElementById('cms-alb-location').value = alb.location || '';
             document.getElementById('cms-alb-desc').value = alb.description || '';
@@ -1636,7 +1770,7 @@
             if (currentCMSAlbumFilter === 'home') {
                 filtered = cachedCMSAlbums.filter(a => a.onHome === 'yes');
             } else if (currentCMSAlbumFilter !== 'all') {
-                filtered = cachedCMSAlbums.filter(a => a.category === currentCMSAlbumFilter);
+                filtered = cachedCMSAlbums.filter(a => slugifyCategory(a.category || a.categoryLabel).includes(currentCMSAlbumFilter));
             }
 
             document.getElementById('cms-alb-count').textContent = filtered.length;
@@ -1750,6 +1884,7 @@
         function updateVisibilityLabels() {
             const items = [
                 { chk: 'set-pub-edits', lbl: 'lbl-status-edits' },
+                { chk: 'set-pub-photos', lbl: 'lbl-status-photos' },
                 { chk: 'set-pub-reels', lbl: 'lbl-status-reels' },
                 { chk: 'set-pub-bts', lbl: 'lbl-status-bts' }
             ];
@@ -1769,9 +1904,20 @@
         function populateHomeSettingsForm(s) {
             if (!s) return;
             document.getElementById('set-pub-edits').checked = (s.pubEdits === 'true');
+            document.getElementById('set-pub-photos').checked = (s.pubPhotos !== 'false');
             document.getElementById('set-pub-reels').checked = (s.pubReels === 'true');
             document.getElementById('set-pub-bts').checked = (s.pubBts === 'true');
             updateVisibilityLabels();
+
+            if (s.videoCategories) {
+                const parsedV = s.videoCategories.split(",").map(x => x.trim()).filter(Boolean);
+                if (parsedV.length > 0) customVideoCategories = parsedV;
+            }
+            if (s.albumCategories) {
+                const parsedA = s.albumCategories.split(",").map(x => x.trim()).filter(Boolean);
+                if (parsedA.length > 0) customAlbumCategories = parsedA;
+            }
+            renderAdminCategoryTags();
 
             if (s.heroRoles) document.getElementById('set-hero-roles').value = s.heroRoles;
             if (s.heroBio) document.getElementById('set-hero-bio').value = s.heroBio;
@@ -1795,8 +1941,11 @@
 
             const settings = {
                 pubEdits: document.getElementById('set-pub-edits').checked ? "true" : "false",
+                pubPhotos: document.getElementById('set-pub-photos').checked ? "true" : "false",
                 pubReels: document.getElementById('set-pub-reels').checked ? "true" : "false",
                 pubBts: document.getElementById('set-pub-bts').checked ? "true" : "false",
+                videoCategories: customVideoCategories.join(", "),
+                albumCategories: customAlbumCategories.join(", "),
                 heroRoles: document.getElementById('set-hero-roles').value.trim(),
                 heroBio: document.getElementById('set-hero-bio').value.trim(),
                 statYears: document.getElementById('set-stat-years').value.trim(),
@@ -1827,6 +1976,7 @@
         }
 
         // Initialize on load
+        renderAdminCategoryTags();
         renderItemInputs();
         updatePreview();
         renderRecordsTable();
@@ -1837,3 +1987,4 @@
     </script>
 </body>
 </html>
+
