@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -19,9 +20,21 @@
         body { background-color: #09090b; color: #f4f4f5; }
         .glass-card { background: #121216; border: 1px solid rgba(255, 255, 255, 0.08); }
 
+        /* Zig-zag bottom receipt edge */
+        .receipt-zigzag {
+            height: 14px;
+            width: 100%;
+            background:
+                linear-gradient(-45deg, transparent 50%, #ffffff 50%),
+                linear-gradient(45deg, transparent 50%, #ffffff 50%);
+            background-size: 16px 14px;
+            background-repeat: repeat-x;
+            background-position: left top;
+        }
+
         @page { size: A4 portrait; margin: 12mm; }
         @media print {
-            body { background: #ffffff !important; color: #111827 !important; }
+            body { background: #ffffff !important; color: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .no-print { display: none !important; }
             #tab-billing { display: block !important; }
             #tab-cms, #tab-home-settings { display: none !important; }
@@ -34,10 +47,18 @@
                 padding: 0 !important;
                 margin: 0 !important;
             }
-            #invoice-paper {
+            #invoice-paper, #ereceipt-paper {
                 box-shadow: none !important;
-                border: none !important;
                 padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .receipt-zigzag {
+                background:
+                    linear-gradient(-45deg, #e5e7eb 50%, #ffffff 50%),
+                    linear-gradient(45deg, #e5e7eb 50%, #ffffff 50%) !important;
+                background-size: 16px 14px !important;
+                background-repeat: repeat-x !important;
             }
         }
     </style>
@@ -114,7 +135,7 @@
         </header>
 
         <!-- ===================================================================== -->
-        <!-- TAB 1: BILLING & QUOTATIONS                                           -->
+        <!-- TAB 1: BILLING, QUOTATIONS & E-RECEIPTS                               -->
         <!-- ===================================================================== -->
         <div id="tab-billing">
             <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -141,6 +162,10 @@
                             <button type="button" id="btn-type-paid" onclick="setDocType('FINAL INVOICE')" 
                                 class="py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
                                 <i class="fa-solid fa-circle-check"></i> Final Bill (PAID)
+                            </button>
+                            <button type="button" id="btn-type-ereceipt" onclick="setDocType('E-RECEIPT')" 
+                                class="col-span-2 py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-receipt text-emerald-400"></i> E-Receipt (Payment Receipt + Website QR)
                             </button>
                         </div>
                     </div>
@@ -221,8 +246,9 @@
 
                 </div>
 
-                <!-- RIGHT SIDE: LIVE A4 DOCUMENT PREVIEW -->
+                <!-- RIGHT SIDE: LIVE DOCUMENT / E-RECEIPT PREVIEW -->
                 <div id="invoice-preview-wrapper" class="lg:col-span-7">
+                    <!-- A4 QUOTATION / FINAL INVOICE PREVIEW -->
                     <div id="invoice-paper" class="bg-white text-zinc-900 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
                         
                         <div id="paid-stamp" class="hidden absolute top-36 right-10 border-4 border-emerald-600 text-emerald-600 font-display font-extrabold text-2xl px-5 py-1.5 rounded-xl uppercase tracking-widest opacity-80 transform -rotate-12 pointer-events-none">
@@ -316,6 +342,65 @@
                         </div>
 
                     </div>
+
+                    <!-- E-RECEIPT VIEW (CENTERED CREATIVE ON AIR HEADER + RECEIPT + WEBSITE QR + ZIGZAG EDGE) -->
+                    <div id="ereceipt-paper" class="hidden max-w-md mx-auto drop-shadow-2xl">
+                        <div class="bg-white text-zinc-900 rounded-t-2xl overflow-hidden border-x border-t border-zinc-200">
+                            <!-- Centered Creative on Air Header -->
+                           <!-- GREEN BACKGROUND + CENTERED CREATIVE ON AIR HEADER -->
+<div class="bg-[#0db476] text-white px-6 pt-8 pb-6 border-b border-emerald-400/30 flex flex-col items-center text-center">
+    <div class="w-16 h-16 rounded-2xl bg-white border-2 border-white/80 flex items-center justify-center overflow-hidden shadow-md mb-3">
+        <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Creative on Air Logo" referrerpolicy="no-referrer">
+        <span class="brand-logo-fallback font-display font-extrabold text-xl text-zinc-950">YG</span>
+    </div>
+    <h3 class="font-display font-extrabold text-lg text-white tracking-tight leading-tight">CREATIVE ON AIR</h3>
+    <p class="text-xs font-semibold text-emerald-100 mt-0.5">L.K. Yasmith Geesara — Video Production &amp; Photography</p>
+    <p class="text-[11px] text-emerald-50/90 mt-0.5">Akuressa, Sri Lanka • +94 77 798 1690 • geesara209903@gmail.com</p>
+</div>
+
+                            <!-- Receipt Details -->
+                            <div class="p-7 space-y-6 text-xs">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div>
+                                        <span class="text-[10px] text-zinc-400 block mb-1">Billed to</span>
+                                        <p id="er-client-name" class="font-bold text-sm text-zinc-900">Valued Client</p>
+                                        <p id="er-client-phone" class="text-zinc-500 mt-0.5"></p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-[10px] text-zinc-400 block mb-1">Payment date</span>
+                                        <p id="er-date" class="font-bold text-sm text-zinc-900"></p>
+                                        <p id="er-doc-no" class="text-[10px] font-mono text-zinc-500 mt-0.5"></p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-zinc-50 rounded-xl p-4 border border-zinc-200/80 space-y-3">
+                                    <div class="flex justify-between text-[11px] text-zinc-400 font-semibold border-b border-zinc-200 pb-2">
+                                        <span>Service</span>
+                                        <span>Price</span>
+                                    </div>
+                                    <div id="er-items-list" class="space-y-2 text-zinc-800"></div>
+                                    <div class="pt-2.5 border-t border-zinc-200 flex justify-between items-center font-bold text-sm text-zinc-950">
+                                        <span>Amount paid</span>
+                                        <span id="er-paid-amount">Rs. 0.00</span>
+                                    </div>
+                                </div>
+
+                                <!-- Website QR Code + Thank You Message -->
+                                <div class="pt-1 flex flex-col items-center justify-center text-center">
+                                    <div id="ereceipt-qr-box" class="p-2.5 bg-white border border-zinc-200 rounded-xl inline-block"></div>
+                                    <p class="text-[10px] text-zinc-500 mt-2">Scan to visit our website:</p>
+                                    <p class="text-[11px] font-semibold text-emerald-700 break-all">https://yasmithgee.github.io/Yasmith_-Geesara/</p>
+
+                                    <div class="mt-5 pt-4 border-t border-dashed border-zinc-200 w-full">
+                                        <p class="font-display font-extrabold text-sm text-zinc-900">Thank you for choosing us!</p>
+                                        <p class="text-[10px] text-zinc-400 mt-0.5">Official Electronic Payment Receipt — Creative on Air</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Serrated / Zig-Zag Bottom Receipt Edge -->
+                        <div class="receipt-zigzag"></div>
+                    </div>
                 </div>
             </main>
 
@@ -324,8 +409,8 @@
                 <div class="glass-card rounded-2xl p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                         <div>
-                            <h3 class="font-display font-bold text-lg text-white">Saved Quotations & Invoices Log</h3>
-                            <p class="text-xs text-zinc-400">Synced with Google Sheet • Click <strong class="text-emerald-400">PDF</strong> to re-download any document, or <strong class="text-amber-400">Edit</strong> to convert a Quotation into a Final Paid Bill.</p>
+                            <h3 class="font-display font-bold text-lg text-white">Saved Quotations, Invoices & E-Receipts Log</h3>
+                            <p class="text-xs text-zinc-400">Synced with Google Sheet • Click <strong class="text-emerald-400">PDF</strong> to re-download any document, or <strong class="text-amber-400">Edit</strong> to convert a Quotation into a Final Paid Bill or E-Receipt.</p>
                         </div>
                         <button onclick="syncBillingFromGoogleSheet()" id="btn-sync-billing" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-400 flex items-center gap-1.5 self-start sm:self-auto">
                             <i class="fa-solid fa-rotate"></i> Refresh from Google Sheet
@@ -757,10 +842,11 @@
 
     <script>
         // ==========================================
-        // 1. SETTINGS (LOGO, PASSWORD & GOOGLE SHEET)
+        // 1. SETTINGS (LOGO, PASSWORD, QR & GOOGLE SHEET)
         // ==========================================
         const ADMIN_PASSWORD = "coa2026";
         const LOGO_DRIVE_LINK = "cr logo.png";
+        const WEBSITE_QR_URL = "https://yasmithgee.github.io/Yasmith_-Geesara/";
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
 
         // ==========================================
@@ -1111,7 +1197,7 @@
         }
 
         // =====================================================================
-        // PART A: BILLING & QUOTATION LOGIC
+        // PART A: BILLING, QUOTATION & E-RECEIPT LOGIC
         // =====================================================================
         let currentDocType = 'QUOTATION';
         let items = [
@@ -1123,6 +1209,20 @@
         document.getElementById('doc-date').value = today;
         const initialRecords = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
         document.getElementById('doc-number').value = `COA-2026-${String(initialRecords.length + 1).padStart(3, '0')}`;
+
+        function renderReceiptQR() {
+            const box = document.getElementById('ereceipt-qr-box');
+            if (!box || typeof QRCode === 'undefined') return;
+            box.innerHTML = '';
+            new QRCode(box, {
+                text: WEBSITE_QR_URL,
+                width: 96,
+                height: 96,
+                colorDark: "#111827",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
 
         function resetNewForm() {
             const recs = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
@@ -1143,25 +1243,44 @@
             currentDocType = type;
             const btnQuote = document.getElementById('btn-type-quote');
             const btnPaid = document.getElementById('btn-type-paid');
+            const btnReceipt = document.getElementById('btn-type-ereceipt');
+            const invoicePaper = document.getElementById('invoice-paper');
+            const ereceiptPaper = document.getElementById('ereceipt-paper');
             const badge = document.getElementById('prev-doc-badge');
             const stamp = document.getElementById('paid-stamp');
 
+            const inactiveClass = "py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+            btnQuote.className = inactiveClass;
+            btnPaid.className = inactiveClass;
+            btnReceipt.className = "col-span-2 py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+
             if (type === 'QUOTATION') {
+                invoicePaper.classList.remove('hidden');
+                ereceiptPaper.classList.add('hidden');
                 btnQuote.className = "py-3 px-4 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
-                btnPaid.className = "py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
                 badge.textContent = "QUOTATION";
                 badge.className = "inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs uppercase tracking-wider";
                 stamp.classList.add('hidden');
                 document.getElementById('prev-status-text').textContent = "Status: Estimate / Pending Approval";
-            } else {
+            } else if (type === 'FINAL INVOICE') {
+                invoicePaper.classList.remove('hidden');
+                ereceiptPaper.classList.add('hidden');
                 btnPaid.className = "py-3 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
-                btnQuote.className = "py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all";
                 badge.textContent = "FINAL INVOICE (PAID)";
                 badge.className = "inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-display font-extrabold text-xs uppercase tracking-wider";
                 stamp.classList.remove('hidden');
                 document.getElementById('prev-status-text').textContent = "Status: Completed & Paid in Full";
                 const totals = calculateTotals();
                 document.getElementById('doc-advance').value = totals.total;
+            } else {
+                invoicePaper.classList.add('hidden');
+                ereceiptPaper.classList.remove('hidden');
+                btnReceipt.className = "col-span-2 py-3 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
+                const totals = calculateTotals();
+                if ((parseFloat(document.getElementById('doc-advance').value) || 0) === 0 && totals.total > 0) {
+                    document.getElementById('doc-advance').value = totals.total;
+                }
+                renderReceiptQR();
             }
             updatePreview();
         }
@@ -1225,11 +1344,17 @@
         }
 
         function updatePreview() {
-            document.getElementById('prev-doc-number').textContent = "#" + (document.getElementById('doc-number').value || 'COA-001');
-            document.getElementById('prev-doc-date').textContent = "Date: " + document.getElementById('doc-date').value;
-            document.getElementById('prev-client-name').textContent = document.getElementById('client-name').value || "Valued Client";
-            document.getElementById('prev-client-phone').textContent = document.getElementById('client-phone').value || "";
-            document.getElementById('prev-project-title').textContent = document.getElementById('project-title').value || "Media Production Project";
+            const docNoVal = document.getElementById('doc-number').value || 'COA-001';
+            const dateVal = document.getElementById('doc-date').value;
+            const clientVal = document.getElementById('client-name').value || "Valued Client";
+            const phoneVal = document.getElementById('client-phone').value || "";
+            const projVal = document.getElementById('project-title').value || "Media Production Project";
+
+            document.getElementById('prev-doc-number').textContent = "#" + docNoVal;
+            document.getElementById('prev-doc-date').textContent = "Date: " + dateVal;
+            document.getElementById('prev-client-name').textContent = clientVal;
+            document.getElementById('prev-client-phone').textContent = phoneVal;
+            document.getElementById('prev-project-title').textContent = projVal;
             document.getElementById('prev-notes').textContent = document.getElementById('doc-notes').value;
 
             const tbody = document.getElementById('prev-items-body');
@@ -1252,6 +1377,27 @@
             document.getElementById('prev-total').textContent = formatLKR(t.total);
             document.getElementById('prev-advance').textContent = formatLKR(t.advance);
             document.getElementById('prev-balance').textContent = formatLKR(t.balance);
+
+            // Sync E-Receipt Preview
+            document.getElementById('er-client-name').textContent = clientVal;
+            document.getElementById('er-client-phone').textContent = phoneVal;
+            document.getElementById('er-date').textContent = dateVal;
+            document.getElementById('er-doc-no').textContent = "#" + docNoVal;
+            document.getElementById('er-paid-amount').textContent = formatLKR(t.advance > 0 ? t.advance : t.total);
+
+            const erList = document.getElementById('er-items-list');
+            if (erList) {
+                erList.innerHTML = items.map(item => {
+                    const p = item.price !== undefined ? item.price : (item.rate || 0);
+                    return `
+                        <div class="flex justify-between items-start gap-3">
+                            <span class="font-medium text-zinc-800">${item.desc || 'Service Item'} ${item.qty > 1 ? `(x${item.qty})` : ''}</span>
+                            <span class="font-semibold text-zinc-900 shrink-0">${formatLKR(p)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            renderReceiptQR();
         }
 
         function parseServicesStringToItems(servicesStr, fallbackTotal) {
@@ -1388,7 +1534,7 @@
                 items = parseServicesStringToItems(r.services, r.subtotal);
             }
 
-            setDocType(r.type);
+            setDocType(r.type || 'QUOTATION');
             document.getElementById('doc-advance').value = r.paid || 0;
 
             renderItemInputs();
@@ -1979,6 +2125,7 @@
         renderAdminCategoryTags();
         renderItemInputs();
         updatePreview();
+        renderReceiptQR();
         renderRecordsTable();
         if (sessionStorage.getItem('coa_admin_unlocked') === 'true') {
             syncBillingFromGoogleSheet();
@@ -1987,4 +2134,3 @@
     </script>
 </body>
 </html>
-
