@@ -1245,9 +1245,31 @@
         ];
 
         const today = new Date().toISOString().split('T')[0];
+
+        function getNextDocNumber(records = []) {
+            const currentYear = new Date().getFullYear();
+            let maxNum = 0;
+
+            if (Array.isArray(records)) {
+                records.forEach(r => {
+                    const docStr = String(r.docNo || "");
+                    const match = docStr.match(/(\d+)\s*$/);
+                    if (match) {
+                        const n = parseInt(match[1], 10);
+                        if (!isNaN(n) && n > maxNum) {
+                            maxNum = n;
+                        }
+                    }
+                });
+            }
+
+            const nextSeq = String(maxNum + 1).padStart(3, '0');
+            return `COA-${currentYear}-${nextSeq}`;
+        }
+
         document.getElementById('doc-date').value = today;
         const initialRecords = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
-        document.getElementById('doc-number').value = `COA-2026-${String(initialRecords.length + 1).padStart(3, '0')}`;
+        document.getElementById('doc-number').value = getNextDocNumber(initialRecords);
 
         function renderReceiptQR() {
             const box = document.getElementById('ereceipt-qr-box');
@@ -1265,7 +1287,7 @@
 
         function resetNewForm() {
             const recs = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
-            document.getElementById('doc-number').value = `COA-2026-${String(recs.length + 1).padStart(3, '0')}`;
+            document.getElementById('doc-number').value = getNextDocNumber(recs);
             document.getElementById('doc-date').value = new Date().toISOString().split('T')[0];
             document.getElementById('client-name').value = '';
             document.getElementById('client-phone').value = '';
@@ -1531,7 +1553,7 @@
                     renderRecordsTable();
 
                     if (!document.getElementById('client-name').value) {
-                        document.getElementById('doc-number').value = `COA-2026-${String(merged.length + 1).padStart(3, '0')}`;
+                        document.getElementById('doc-number').value = getNextDocNumber(merged);
                         updatePreview();
                     }
                 }
