@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -69,7 +71,6 @@
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
-            /* E-Receipt Auto-Fit Receipt Size */
             #ereceipt-paper {
                 width: 360px !important;
                 max-width: 360px !important;
@@ -200,7 +201,7 @@
                             </button>
                             <button type="button" id="btn-type-ereceipt" onclick="setDocType('E-RECEIPT')" 
                                 class="col-span-2 py-3 px-4 rounded-xl bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-solid fa-receipt text-emerald-400"></i> E-Receipt (Payment Receipt + Website QR)
+                                <i class="fa-solid fa-receipt text-emerald-400"></i> E-Receipt (Full Payment + Receipt PDF + Website QR)
                             </button>
                         </div>
                     </div>
@@ -256,7 +257,7 @@
                         <div class="pt-3 border-t border-zinc-800 grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Discount (LKR)</label>
-                                <input type="number" id="doc-discount" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                                <input type="number" id="doc-discount" value="0" min="0" oninput="updatePreview(true)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Advance / Paid Amount (LKR)</label>
@@ -1311,9 +1312,7 @@
                 ereceiptPaper.classList.remove('hidden');
                 btnReceipt.className = "col-span-2 py-3 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all";
                 const totals = calculateTotals();
-                if ((parseFloat(document.getElementById('doc-advance').value) || 0) === 0 && totals.total > 0) {
-                    document.getElementById('doc-advance').value = totals.total;
-                }
+                document.getElementById('doc-advance').value = totals.total;
                 renderReceiptQR();
             }
             updatePreview();
@@ -1344,21 +1343,25 @@
         function addItemRow() {
             items.push({ desc: "", qty: 1, price: 0 });
             renderItemInputs();
-            updatePreview();
+            updatePreview(true);
         }
 
         function removeItem(idx) {
             if (items.length > 1) {
                 items.splice(idx, 1);
                 renderItemInputs();
-                updatePreview();
+                updatePreview(true);
             }
         }
 
         function updateItem(idx, field, val) {
-            if (field === 'desc') items[idx].desc = val;
-            else items[idx][field] = parseFloat(val) || 0;
-            updatePreview();
+            if (field === 'desc') {
+                items[idx].desc = val;
+                updatePreview(false);
+            } else {
+                items[idx][field] = parseFloat(val) || 0;
+                updatePreview(true);
+            }
         }
 
         function formatLKR(num) {
@@ -1377,12 +1380,18 @@
             return { subtotal, discount, total, advance, balance };
         }
 
-        function updatePreview() {
+        function updatePreview(autoFillPaid = false) {
             const docNoVal = document.getElementById('doc-number').value || 'COA-001';
             const dateVal = document.getElementById('doc-date').value;
             const clientVal = document.getElementById('client-name').value || "Valued Client";
             const phoneVal = document.getElementById('client-phone').value || "";
             const projVal = document.getElementById('project-title').value || "Media Production Project";
+
+            let t = calculateTotals();
+            if (autoFillPaid && (currentDocType === 'E-RECEIPT' || currentDocType === 'FINAL INVOICE')) {
+                document.getElementById('doc-advance').value = t.total;
+                t = calculateTotals();
+            }
 
             document.getElementById('prev-doc-number').textContent = "#" + docNoVal;
             document.getElementById('prev-doc-date').textContent = "Date: " + dateVal;
@@ -1405,7 +1414,6 @@
                 tbody.appendChild(tr);
             });
 
-            const t = calculateTotals();
             document.getElementById('prev-subtotal').textContent = formatLKR(t.subtotal);
             document.getElementById('prev-discount').textContent = "- " + formatLKR(t.discount);
             document.getElementById('prev-total').textContent = formatLKR(t.total);
@@ -1417,7 +1425,7 @@
             document.getElementById('er-client-phone').textContent = phoneVal;
             document.getElementById('er-date').textContent = dateVal;
             document.getElementById('er-doc-no').textContent = "#" + docNoVal;
-            document.getElementById('er-paid-amount').textContent = formatLKR(t.advance > 0 ? t.advance : t.total);
+            document.getElementById('er-paid-amount').textContent = formatLKR(t.advance);
 
             const erList = document.getElementById('er-items-list');
             if (erList) {
@@ -1432,6 +1440,37 @@
                 }).join('');
             }
             renderReceiptQR();
+        }
+
+        async function downloadCustomReceiptPDF(docNo) {
+            const receiptEl = document.getElementById('ereceipt-paper');
+            if (!receiptEl || typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+                window.print();
+                return;
+            }
+
+            renderReceiptQR();
+            await new Promise(resolve => setTimeout(resolve, 180));
+
+            const canvas = await html2canvas(receiptEl, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: null
+            });
+
+            const widthMm = 90;
+            const heightMm = (canvas.height * widthMm) / canvas.width;
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({
+                orientation: heightMm > widthMm ? 'portrait' : 'landscape',
+                unit: 'mm',
+                format: [widthMm, heightMm]
+            });
+
+            const imgData = canvas.toDataURL('image/png');
+            pdf.addImage(imgData, 'PNG', 0, 0, widthMm, heightMm, undefined, 'FAST');
+            pdf.save(`E-Receipt_${docNo || 'Creative_on_Air'}.pdf`);
         }
 
         function parseServicesStringToItems(servicesStr, fallbackTotal) {
@@ -1491,9 +1530,13 @@
 
         async function saveRecord(triggerPrint = false) {
             const btnSave = document.getElementById('btn-save-record');
+            const btnPdf = document.getElementById('btn-save-pdf');
             const originalText = btnSave.innerHTML;
+            const originalPdfText = btnPdf.innerHTML;
             btnSave.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+            btnPdf.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Processing...`;
             btnSave.disabled = true;
+            btnPdf.disabled = true;
 
             const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
             const t = calculateTotals();
@@ -1543,10 +1586,16 @@
             }
 
             btnSave.innerHTML = originalText;
+            btnPdf.innerHTML = originalPdfText;
             btnSave.disabled = false;
+            btnPdf.disabled = false;
 
             if (triggerPrint) {
-                setTimeout(() => window.print(), 300);
+                if (currentDocType === 'E-RECEIPT') {
+                    await downloadCustomReceiptPDF(docNo);
+                } else {
+                    setTimeout(() => window.print(), 300);
+                }
             }
         }
 
@@ -1572,12 +1621,14 @@
             document.getElementById('doc-advance').value = r.paid || 0;
 
             renderItemInputs();
-            updatePreview();
+            updatePreview(false);
 
             if (autoDownloadPdf) {
-                setTimeout(() => {
-                    window.print();
-                }, 250);
+                if ((r.type || 'QUOTATION') === 'E-RECEIPT') {
+                    setTimeout(() => downloadCustomReceiptPDF(r.docNo), 250);
+                } else {
+                    setTimeout(() => window.print(), 250);
+                }
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -2158,7 +2209,7 @@
         // Initialize on load
         renderAdminCategoryTags();
         renderItemInputs();
-        updatePreview();
+        updatePreview(false);
         renderReceiptQR();
         renderRecordsTable();
         if (sessionStorage.getItem('coa_admin_unlocked') === 'true') {
